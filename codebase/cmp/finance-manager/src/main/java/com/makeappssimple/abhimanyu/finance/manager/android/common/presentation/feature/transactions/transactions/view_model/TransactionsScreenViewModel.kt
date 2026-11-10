@@ -239,6 +239,7 @@ internal class TransactionsScreenViewModel(
                         listItem
                             .toTransactionListItemData(
                                 getReadableDateAndTime = dateTimeKit::getReadableDateAndTime,
+                                getLocalDate = dateTimeKit::getLocalDate,
                             )
                             .copy(
                                 isDeleteButtonEnabled = false,

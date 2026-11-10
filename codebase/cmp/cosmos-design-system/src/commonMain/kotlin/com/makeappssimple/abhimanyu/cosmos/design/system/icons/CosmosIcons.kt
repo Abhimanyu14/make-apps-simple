@@ -25,6 +25,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_a
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_attach_money_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_backup_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_calculate_rounded_filled_24dp
+import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_calendar_month_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_category_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_check_circle_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_check_rounded_filled_24dp
@@ -74,6 +75,9 @@ public object CosmosIcons {
     )
     public val Calculate: CosmosIconResource = CosmosIconResource.Drawable(
         resource = Res.drawable.cosmos_icon_calculate_rounded_filled_24dp,
+    )
+    public val CalendarMonth: CosmosIconResource = CosmosIconResource.Drawable(
+        resource = Res.drawable.cosmos_icon_calendar_month_rounded_filled_24dp,
     )
     public val Category: CosmosIconResource = CosmosIconResource.Drawable(
         resource = Res.drawable.cosmos_icon_category_rounded_filled_24dp,

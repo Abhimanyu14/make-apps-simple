@@ -18,6 +18,7 @@ package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.compon
 
 import androidx.compose.runtime.Immutable
 import com.makeappssimple.abhimanyu.core.kotlin.extensions.isNotNull
+import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosColor
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.constants.EmojiConstants
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionData
@@ -37,6 +38,7 @@ internal data class TransactionListItemData(
     val isRefundButtonVisible: Boolean = false,
     val isSelected: Boolean = false,
     val transactionId: Int = 0,
+    val transactionLocalDate: MyLocalDate = MyLocalDate.MIN,
     val amountColor: CosmosColor = CosmosColor.OnBackground,
     val amountText: String = "",
     val dateAndTimeText: String = "",
@@ -51,6 +53,7 @@ internal fun TransactionData.toTransactionListItemData(
     getReadableDateAndTime: (
         timestamp: Long,
     ) -> String,
+    getLocalDate: (timestamp: Long) -> MyLocalDate = ::MyLocalDate,
 ): TransactionListItemData {
     val amountText: String = when (transaction.transactionType) {
         TransactionType.Income,
@@ -86,6 +89,7 @@ internal fun TransactionData.toTransactionListItemData(
     }
     return TransactionListItemData(
         transactionId = transaction.id,
+        transactionLocalDate = getLocalDate(transaction.transactionTimestamp),
         amountColor = transaction.getAmountTextColor(),
         amountText = amountText,
         dateAndTimeText = dateAndTimeText,

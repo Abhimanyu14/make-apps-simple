@@ -310,6 +310,8 @@ internal object FinanceManagerStrings {
         "Duplicate Transaction Successful 🙂"
     const val finance_manager_screen_transactions_filter_button_content_description: String =
         "Filter"
+    const val finance_manager_screen_transactions_go_to_date_button_content_description: String =
+        "Go To Date"
     const val finance_manager_screen_transactions_floating_action_button_content_description: String =
         "Add Transaction"
     const val finance_manager_screen_transactions_search_button_content_description: String =

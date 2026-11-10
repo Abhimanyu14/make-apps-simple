@@ -34,19 +34,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.action_button.CosmosActionButton
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.action_button.CosmosActionButtonData
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.action_button.CosmosActionButtonEvent
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.button.CosmosCircularFloatingActionButton
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.button.CosmosIconButton
+import com.makeappssimple.abhimanyu.cosmos.design.system.components.date_picker.CosmosDatePicker
+import com.makeappssimple.abhimanyu.cosmos.design.system.components.date_picker.CosmosDatePickerData
+import com.makeappssimple.abhimanyu.cosmos.design.system.components.date_picker.CosmosDatePickerEvent
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.icon.CosmosIcon
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.spacer.CosmosNavigationBarsAndImeSpacer
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.spacer.CosmosVerticalSpacer
@@ -346,12 +355,34 @@ internal fun TransactionsScreenUI(
                 .fillMaxSize()
                 .cosmosNavigationBarLandscapeSpacer(),
         ) {
+            var isGoToDatePickerVisible by remember {
+                mutableStateOf(
+                    value = false,
+                )
+            }
+            var selectedLocalDate by remember(
+                key1 = uiState.currentLocalDate,
+            ) {
+                mutableStateOf(
+                    value = uiState.currentLocalDate,
+                )
+            }
+            var goToDateRequest by remember {
+                mutableStateOf<MyLocalDate?>(
+                    value = null,
+                )
+            }
+            val lazyListState = rememberLazyListState()
             SearchSortAndFilterBar(
                 uiState = uiState,
                 state = state,
                 handleUIEvent = handleUIEvent,
+                onGoToDateClick = {
+                    isGoToDatePickerVisible = true
+                },
             )
             LazyColumn(
+                state = lazyListState,
                 contentPadding = PaddingValues(
                     bottom = TransactionsScreenUIConstants.contentBottomPadding,
                 ),
@@ -428,6 +459,68 @@ internal fun TransactionsScreenUI(
                     CosmosNavigationBarsAndImeSpacer()
                 }
             }
+            val targetIndex = remember(
+                key1 = uiState.transactionDetailsListItemViewData,
+                key2 = goToDateRequest
+            ) {
+                val requestedDate = goToDateRequest ?: return@remember null
+                val targetDate =
+                    uiState.transactionDetailsListItemViewData.values
+                        .asSequence()
+                        .flatten()
+                        .map {
+                            it.transactionLocalDate
+                        }
+                        .filter {
+                            it >= requestedDate
+                        }
+                        .minOrNull() ?: return@remember null
+                var index = 0
+                var matchingIndex: Int? = null
+                uiState.transactionDetailsListItemViewData.forEach { (header, items) ->
+                    if (header.isNotBlank() && items.isNotEmpty()) {
+                        index += 1
+                    } // sticky date header
+                    items.forEach { item ->
+                        if (matchingIndex == null && item.transactionLocalDate == targetDate) {
+                            matchingIndex = index
+                        }
+                        index += 1
+                    }
+                }
+                matchingIndex
+            }
+            LaunchedEffect(
+                key1 = targetIndex,
+            ) {
+                targetIndex?.let {
+                    lazyListState.scrollToItem(
+                        index = it,
+                        scrollOffset = -100,
+                    )
+                }
+            }
+            CosmosDatePicker(
+                data = CosmosDatePickerData(
+                    isVisible = isGoToDatePickerVisible,
+                    endLocalDate = uiState.currentLocalDate,
+                    startLocalDate = uiState.oldestTransactionLocalDate,
+                    selectedLocalDate = selectedLocalDate,
+                ),
+                handleEvent = { event ->
+                    when (event) {
+                        CosmosDatePickerEvent.OnNegativeButtonClick -> {
+                            isGoToDatePickerVisible = false
+                        }
+
+                        is CosmosDatePickerEvent.OnPositiveButtonClick -> {
+                            selectedLocalDate = event.selectedDate
+                            goToDateRequest = event.selectedDate
+                            isGoToDatePickerVisible = false
+                        }
+                    }
+                },
+            )
         }
     }
 }
@@ -437,6 +530,7 @@ private fun SearchSortAndFilterBar(
     uiState: TransactionsScreenUIState,
     state: CommonScreenUIState,
     handleUIEvent: (uiEvent: TransactionsScreenUIEvent) -> Unit,
+    onGoToDateClick: () -> Unit,
 ) {
     AnimatedVisibility(
         visible = uiState.isSearchSortAndFilterVisible,
@@ -511,6 +605,22 @@ private fun SearchSortAndFilterBar(
                     when (event) {
                         is CosmosActionButtonEvent.OnClick -> {
                             handleUIEvent(TransactionsScreenUIEvent.OnFilterActionButtonClick)
+                        }
+                    }
+                },
+            )
+            CosmosActionButton(
+                data = CosmosActionButtonData(
+                    isLoading = uiState.isLoading,
+                    iconResource = CosmosIcons.CalendarMonth,
+                    contentDescriptionStringResource = CosmosStringResource.Text(
+                        value = FinanceManagerStrings.finance_manager_screen_transactions_go_to_date_button_content_description,
+                    ),
+                ),
+                handleEvent = { event ->
+                    when (event) {
+                        is CosmosActionButtonEvent.OnClick -> {
+                            onGoToDateClick()
                         }
                     }
                 },
