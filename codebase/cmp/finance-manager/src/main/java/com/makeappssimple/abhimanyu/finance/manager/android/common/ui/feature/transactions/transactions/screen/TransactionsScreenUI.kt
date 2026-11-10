@@ -18,8 +18,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.transactions.transactions.screen
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.scaleIn
@@ -63,6 +61,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringRe
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.text
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.areFiltersSelected
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_TRANSACTIONS
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_TRANSACTIONS
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.transactions.transactions.bottom_sheet.TransactionsScreenBottomSheetType
@@ -110,7 +109,12 @@ internal fun TransactionsScreenUI(
     state: CommonScreenUIState = rememberCommonScreenUIState(),
     handleUIEvent: (uiEvent: TransactionsScreenUIEvent) -> Unit = {},
 ) {
-    val duplicateTransactionSuccessfulSnackbarText = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_transactions_duplicate_transaction_successful)).text
+    val duplicateTransactionSuccessfulSnackbarText =
+        CosmosStringResource.Text(
+            value = FinanceManagerStrings.get(
+                template = FinanceManagerStrings.finance_manager_screen_transactions_duplicate_transaction_successful,
+            ),
+        ).text
 
     BottomSheetHandler(
         isBottomSheetVisible = uiState.isBottomSheetVisible,
@@ -261,7 +265,11 @@ internal fun TransactionsScreenUI(
                 MySelectionModeTopAppBar(
                     appBarActions = {
                         CosmosIconButton(
-                            onClickLabelStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_transactions_selection_mode_appbar_menu_more_options)),
+                            onClickLabelStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_transactions_selection_mode_appbar_menu_more_options,
+                                ),
+                            ),
                             onClick = {
                                 handleUIEvent(TransactionsScreenUIEvent.OnSelectionModeTopAppBarMoreOptionsButtonClick)
                             },
@@ -311,7 +319,11 @@ internal fun TransactionsScreenUI(
                     modifier = Modifier
                         .cosmosNavigationBarsSpacer(),
                     iconResource = CosmosIcons.Add,
-                    contentDescriptionStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_transactions_floating_action_button_content_description)),
+                    contentDescriptionStringResource = CosmosStringResource.Text(
+                        value = FinanceManagerStrings.get(
+                            template = FinanceManagerStrings.finance_manager_screen_transactions_floating_action_button_content_description,
+                        ),
+                    ),
                     onClick = {
                         handleUIEvent(TransactionsScreenUIEvent.OnFloatingActionButtonClick)
                     },
@@ -454,7 +466,11 @@ private fun SearchSortAndFilterBar(
                     data = CosmosSearchBarDataV2(
                         autoFocus = false,
                         isLoading = uiState.isLoading,
-                        placeholderStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_transactions_searchbar_placeholder)),
+                        placeholderStringResource = CosmosStringResource.Text(
+                            value = FinanceManagerStrings.get(
+                                template = FinanceManagerStrings.finance_manager_screen_transactions_searchbar_placeholder,
+                            ),
+                        ),
                         searchTextFieldState = uiState.searchTextFieldState,
                     ),
                     handleEvent = { events ->
@@ -470,7 +486,9 @@ private fun SearchSortAndFilterBar(
                 data = CosmosActionButtonData(
                     isLoading = uiState.isLoading,
                     iconResource = CosmosIcons.SwapVert,
-                    contentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_transactions_sort_button_content_description),
+                    contentDescriptionStringResource = CosmosStringResource.Text(
+                        value = FinanceManagerStrings.finance_manager_screen_transactions_sort_button_content_description,
+                    ),
                 ),
                 handleEvent = { event ->
                     when (event) {
@@ -485,7 +503,9 @@ private fun SearchSortAndFilterBar(
                     isIndicatorVisible = uiState.selectedTransactionFilter.areFiltersSelected(),
                     isLoading = uiState.isLoading,
                     iconResource = CosmosIcons.FilterAlt,
-                    contentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_transactions_filter_button_content_description),
+                    contentDescriptionStringResource = CosmosStringResource.Text(
+                        value = FinanceManagerStrings.finance_manager_screen_transactions_filter_button_content_description,
+                    ),
                 ),
                 handleEvent = { event ->
                     when (event) {

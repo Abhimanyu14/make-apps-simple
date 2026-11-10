@@ -18,8 +18,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.settings.settings.screen
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
@@ -40,6 +38,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.spacer.Cosmo
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.text
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_SETTINGS
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_SETTINGS
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.settings.settings.components.SettingsScreenListItemData
@@ -70,9 +69,24 @@ internal fun SettingsScreenUI(
     state: CommonScreenUIState = rememberCommonScreenUIState(),
     handleUIEvent: (uiEvent: SettingsScreenUIEvent) -> Unit = {},
 ) {
-    val restoreDataFailedSnackbarText = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_restore_data_failed)).text
-    val cancelReminderFailedSnackbarText = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_cancel_reminder_failed)).text
-    val cancelReminderSuccessfulSnackbarText = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_cancel_reminder_successful)).text
+    val restoreDataFailedSnackbarText =
+        CosmosStringResource.Text(
+            value = FinanceManagerStrings.get(
+                template = FinanceManagerStrings.finance_manager_screen_settings_restore_data_failed,
+            ),
+        ).text
+    val cancelReminderFailedSnackbarText =
+        CosmosStringResource.Text(
+            value = FinanceManagerStrings.get(
+                template = FinanceManagerStrings.finance_manager_screen_settings_cancel_reminder_failed,
+            ),
+        ).text
+    val cancelReminderSuccessfulSnackbarText =
+        CosmosStringResource.Text(
+            value = FinanceManagerStrings.get(
+                template = FinanceManagerStrings.finance_manager_screen_settings_cancel_reminder_successful,
+            ),
+        ).text
 
     val settingsScreenListItemData: ImmutableList<SettingsScreenListItemData> =
         getSettingsListItemData(
@@ -185,7 +199,11 @@ private fun SettingsScreenLoader(
         CosmosLinearProgressIndicator(
             modifier = Modifier
                 .testTag(
-                    tag = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_linear_progress_indicator_test_tag)).text,
+                    tag = CosmosStringResource.Text(
+                        value = FinanceManagerStrings.get(
+                            template = FinanceManagerStrings.finance_manager_screen_settings_linear_progress_indicator_test_tag,
+                        ),
+                    ).text,
                 ),
         )
     }
@@ -254,7 +272,11 @@ private fun getSettingsListItemData(
             data = SettingsListItemContentData(
                 isEnabled = !uiState.isLoading,
                 iconResource = CosmosIcons.Category,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_categories)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_categories,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {
@@ -272,7 +294,11 @@ private fun getSettingsListItemData(
             data = SettingsListItemContentData(
                 isEnabled = !uiState.isLoading,
                 iconResource = CosmosIcons.AccountBalance,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_accounts)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_accounts,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {
@@ -290,7 +316,11 @@ private fun getSettingsListItemData(
             data = SettingsListItemContentData(
                 isEnabled = !uiState.isLoading,
                 iconResource = CosmosIcons.Groups,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_transaction_for)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_transaction_for,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {
@@ -316,7 +346,11 @@ private fun getSettingsListItemData(
             data = SettingsListItemContentData(
                 isEnabled = !uiState.isLoading,
                 iconResource = CosmosIcons.Backup,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_backup)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_backup,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {
@@ -334,7 +368,11 @@ private fun getSettingsListItemData(
             data = SettingsListItemContentData(
                 isEnabled = !uiState.isLoading,
                 iconResource = CosmosIcons.History,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_restore)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_restore,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {
@@ -352,7 +390,11 @@ private fun getSettingsListItemData(
             data = SettingsListItemContentData(
                 isEnabled = !uiState.isLoading,
                 iconResource = CosmosIcons.Calculate,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_recalculate_total)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_recalculate_total,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {
@@ -380,7 +422,11 @@ private fun getSettingsListItemData(
                 isEnabled = !uiState.isLoading,
                 hasToggle = true,
                 iconResource = CosmosIcons.Notifications,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_reminder)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_reminder,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {
@@ -414,7 +460,11 @@ private fun getSettingsListItemData(
             data = SettingsListItemContentData(
                 isEnabled = !uiState.isLoading,
                 iconResource = CosmosIcons.TextSnippet,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_credits)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_credits,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {
@@ -436,7 +486,11 @@ private fun getSettingsListItemData(
             data = SettingsListItemContentData(
                 isEnabled = !uiState.isLoading,
                 iconResource = CosmosIcons.TextSnippet,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_settings_open_source_licenses)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_settings_open_source_licenses,
+                    ),
+                ),
             ),
             handleEvent = { event ->
                 when (event) {

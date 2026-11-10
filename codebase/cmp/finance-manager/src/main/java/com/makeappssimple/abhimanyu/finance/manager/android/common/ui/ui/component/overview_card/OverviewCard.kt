@@ -16,8 +16,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.overview_card
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -46,8 +44,8 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.extensions.cosmosShimme
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.COMPONENT_OVERVIEW_CARD
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
 
 @Immutable
 internal sealed class OverviewCardEvent {
@@ -186,7 +184,9 @@ private fun OverviewCardUI(
             ) {
                 // TODO(Abhi): Disable the buttons conditionally
                 CosmosIconButton(
-                    onClickLabelStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_overview_card_previous_button_content_description)),
+                    onClickLabelStringResource = CosmosStringResource.Text(
+                        value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_overview_card_previous_button_content_description),
+                    ),
                     onClick = {
                         handleEvent(
                             OverviewCardEvent.OnOverviewCardAction(
@@ -219,7 +219,9 @@ private fun OverviewCardUI(
                         ),
                 )
                 CosmosIconButton(
-                    onClickLabelStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_overview_card_next_button_content_description)),
+                    onClickLabelStringResource = CosmosStringResource.Text(
+                        value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_overview_card_next_button_content_description),
+                    ),
                     onClick = {
                         handleEvent(
                             OverviewCardEvent.OnOverviewCardAction(

@@ -16,8 +16,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.listitem.transaction
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +41,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.extensions.cosmosShimme
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.theme.ExpandedListItemShape
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.emoji_circle.MyEmojiCircle
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.emoji_circle.MyEmojiCircleData
@@ -50,7 +49,6 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.compone
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.expandable_item.MyExpandableItemIconButtonData
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.expandable_item.MyExpandableItemIconButtonEvent
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.expandable_item.MyExpandableItemUIWrapper
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
 
 @Composable
 internal fun TransactionListItem(
@@ -309,7 +307,11 @@ private fun TransactionListItemUI(
                             isClickable = true,
                             isEnabled = true,
                             iconResource = CosmosIcons.CurrencyExchange,
-                            labelStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_transaction_list_item_refund)),
+                            labelStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_transaction_list_item_refund,
+                                ),
+                            ),
                         ),
                         handleEvent = { event ->
                             when (event) {
@@ -330,7 +332,11 @@ private fun TransactionListItemUI(
                             isClickable = true,
                             isEnabled = data.isDeleteButtonEnabled,
                             iconResource = CosmosIcons.Delete,
-                            labelStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_transaction_list_item_delete)),
+                            labelStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_transaction_list_item_delete,
+                                ),
+                            ),
                         ),
                         handleEvent = { event ->
                             when (event) {

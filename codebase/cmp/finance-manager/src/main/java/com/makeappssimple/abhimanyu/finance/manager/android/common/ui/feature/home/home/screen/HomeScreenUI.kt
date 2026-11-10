@@ -18,8 +18,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.home.home.screen
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,6 +41,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringRe
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosColor
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.Amount
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_HOME
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_HOME
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.home.home.event.HomeScreenUIEvent
@@ -88,7 +87,11 @@ internal fun HomeScreenUI(
                 titleTextStringResourceId = R.string.finance_manager_screen_home_appbar_title,
                 appBarActions = {
                     CosmosIconButton(
-                        onClickLabelStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_home_appbar_settings)),
+                        onClickLabelStringResource = CosmosStringResource.Text(
+                            value = FinanceManagerStrings.get(
+                                template = FinanceManagerStrings.finance_manager_screen_home_appbar_settings,
+                            ),
+                        ),
                         onClick = {
                             handleUIEvent(HomeScreenUIEvent.OnTopAppBarSettingsButtonClick)
                         },
@@ -106,7 +109,11 @@ internal fun HomeScreenUI(
                 modifier = Modifier
                     .cosmosNavigationBarsSpacer(),
                 iconResource = CosmosIcons.Add,
-                contentDescriptionStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_home_floating_action_button_content_description)),
+                contentDescriptionStringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_home_floating_action_button_content_description,
+                    ),
+                ),
                 onClick = {
                     handleUIEvent(HomeScreenUIEvent.OnFloatingActionButtonClick)
                 },

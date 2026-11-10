@@ -18,8 +18,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.accounts.accounts.screen
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -37,6 +35,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.spacer.cosmo
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.spacer.cosmosNavigationBarsSpacer
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_ACCOUNTS
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_ACCOUNTS
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.bottom_sheet.AccountsScreenBottomSheetType
@@ -168,7 +167,11 @@ internal fun AccountsScreenUI(
                 modifier = Modifier
                     .cosmosNavigationBarsSpacer(),
                 iconResource = CosmosIcons.Add,
-                contentDescriptionStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_accounts_floating_action_button_content_description)),
+                contentDescriptionStringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_accounts_floating_action_button_content_description,
+                    ),
+                ),
                 onClick = {
                     handleUIEvent(AccountsScreenUIEvent.OnFloatingActionButtonClick)
                 },

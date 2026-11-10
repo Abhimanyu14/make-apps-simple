@@ -16,8 +16,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.home_recent_transactions
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -32,8 +30,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.extensions.conditionalC
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.text
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 
 @Composable
 internal fun HomeRecentTransactions(
@@ -55,7 +52,11 @@ internal fun HomeRecentTransactions(
                 shape = CircleShape,
             )
             .conditionalClickable(
-                onClickLabel = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_home_view_all_transactions)).text,
+                onClickLabel = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_home_view_all_transactions,
+                    ),
+                ).text,
                 onClick = {
                     handleEvent(HomeRecentTransactionsEvent.OnClick)
                 },
@@ -68,7 +69,11 @@ internal fun HomeRecentTransactions(
             ),
     ) {
         CosmosText(
-            stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_home_recent_transactions)),
+            stringResource = CosmosStringResource.Text(
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_screen_home_recent_transactions,
+                ),
+            ),
             style = CosmosAppTheme.typography.headlineLarge
                 .copy(
                     color = CosmosAppTheme.colorScheme.onBackground,
@@ -80,7 +85,9 @@ internal fun HomeRecentTransactions(
         )
         if (data.isTrailingTextVisible) {
             CosmosText(
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_home_view_all_transactions)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_home_view_all_transactions),
+                ),
                 style = CosmosAppTheme.typography.headlineMedium
                     .copy(
                         color = CosmosAppTheme.colorScheme.primary,

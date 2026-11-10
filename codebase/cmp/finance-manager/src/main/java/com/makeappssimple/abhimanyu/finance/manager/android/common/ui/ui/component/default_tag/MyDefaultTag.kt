@@ -16,8 +16,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.default_tag
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
@@ -28,8 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.text.CosmosText
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 
 private object MyDefaultTagConstants {
     val paddingHorizontal = 8.dp
@@ -52,7 +49,9 @@ internal fun MyDefaultTag(
                 horizontal = MyDefaultTagConstants.paddingHorizontal,
                 vertical = MyDefaultTagConstants.paddingVertical,
             ),
-        stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_default_tag)),
+        stringResource = CosmosStringResource.Text(
+            value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_default_tag),
+        ),
         style = CosmosAppTheme.typography.labelSmall
             .copy(
                 color = CosmosAppTheme.colorScheme.onPrimary,

@@ -16,14 +16,12 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.transactions
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import kotlinx.collections.immutable.toImmutableList
 
 @Immutable
@@ -42,7 +40,9 @@ internal fun TransactionsMenuBottomSheet(
         menuItems.add(
             element = TransactionsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.ContentCopy,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_duplicate_transaction)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_duplicate_transaction),
+                ),
                 onClick = {
                     handleEvent(TransactionsMenuBottomSheetEvent.OnDuplicateTransactionClick)
                 },
@@ -52,7 +52,9 @@ internal fun TransactionsMenuBottomSheet(
     menuItems.add(
         element = TransactionsMenuBottomSheetItemData(
             iconResource = CosmosIcons.Edit,
-            stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_update_transaction_for)),
+            stringResource = CosmosStringResource.Text(
+                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_update_transaction_for),
+            ),
             onClick = {
                 handleEvent(TransactionsMenuBottomSheetEvent.OnUpdateTransactionForClick)
             },
@@ -61,7 +63,9 @@ internal fun TransactionsMenuBottomSheet(
     menuItems.add(
         element = TransactionsMenuBottomSheetItemData(
             iconResource = CosmosIcons.Checklist,
-            stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_select_all_transactions)),
+            stringResource = CosmosStringResource.Text(
+                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_select_all_transactions),
+            ),
             onClick = {
                 handleEvent(TransactionsMenuBottomSheetEvent.OnSelectAllTransactionsClick)
             },

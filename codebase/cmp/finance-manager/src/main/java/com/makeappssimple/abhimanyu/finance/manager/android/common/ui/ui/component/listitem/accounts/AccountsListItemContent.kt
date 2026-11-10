@@ -16,8 +16,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.listitem.accounts
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -48,10 +46,10 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosIconResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.ui.util.minimumListItemHeight
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.common.getLogoUrl
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.default_tag.MyDefaultTag
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
 
 private object AccountsListItemContentConstants {
     val loadingUIHeight = 40.dp
@@ -245,7 +243,11 @@ private fun AccountsListItemContentUI(
         if (data.isMoreOptionsIconButtonVisible) {
             CosmosIcon(
                 iconResource = CosmosIcons.MoreVert,
-                contentDescriptionStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_account_list_item_more_options_content_description)),
+                contentDescriptionStringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_account_list_item_more_options_content_description,
+                    ),
+                ),
                 tint = CosmosAppTheme.colorScheme.onBackground,
                 modifier = Modifier
                     .padding(

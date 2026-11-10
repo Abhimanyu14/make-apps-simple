@@ -509,7 +509,11 @@ internal fun EditTransactionScreenUI(
                     data = CosmosReadOnlyTextFieldData(
                         isLoading = uiState.isLoading,
                         value = uiState.accountFrom?.name.orEmpty(),
-                        labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.fromResourceId(uiState.accountFromText.stringResourceId)),
+                        labelStringResource = CosmosStringResource.Text(
+                            FinanceManagerStrings.fromResourceId(
+                                uiState.accountFromText.stringResourceId,
+                            ),
+                        ),
                     ),
                     handleEvent = { event ->
                         when (event) {
@@ -534,7 +538,11 @@ internal fun EditTransactionScreenUI(
                     data = CosmosReadOnlyTextFieldData(
                         isLoading = uiState.isLoading,
                         value = uiState.accountTo?.name.orEmpty(),
-                        labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.fromResourceId(uiState.accountToText.stringResourceId)),
+                        labelStringResource = CosmosStringResource.Text(
+                            FinanceManagerStrings.fromResourceId(
+                                uiState.accountToText.stringResourceId,
+                            ),
+                        ),
                     ),
                     handleEvent = { event ->
                         when (event) {
@@ -596,7 +604,11 @@ internal fun EditTransactionScreenUI(
                 data = CosmosSaveButtonData(
                     isEnabled = uiState.isCtaButtonEnabled,
                     isLoading = uiState.isLoading,
-                    stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_edit_transaction_floating_action_button_content_description)),
+                    stringResource = CosmosStringResource.Text(
+                        value = FinanceManagerStrings.get(
+                            template = FinanceManagerStrings.finance_manager_screen_edit_transaction_floating_action_button_content_description,
+                        ),
+                    ),
                 ),
                 handleEvent = { event ->
                     when (event) {

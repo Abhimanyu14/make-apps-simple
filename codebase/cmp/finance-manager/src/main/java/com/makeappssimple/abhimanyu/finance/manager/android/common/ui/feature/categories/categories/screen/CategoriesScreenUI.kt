@@ -18,8 +18,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.categories.categories.screen
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.HorizontalPager
@@ -45,6 +43,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.text
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionType
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CATEGORIES
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_CATEGORIES
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.categories.bottom_sheet.CategoriesScreenBottomSheetType
@@ -85,8 +84,18 @@ internal fun CategoriesScreenUI(
         pageCount = { PAGE_COUNT },
     )
 
-    val setDefaultCategoryFailedSnackbarText = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_set_default_category_failed)).text
-    val setDefaultCategorySuccessfulSnackbarText = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_set_default_category_successful)).text
+    val setDefaultCategoryFailedSnackbarText =
+        CosmosStringResource.Text(
+            value = FinanceManagerStrings.get(
+                template = FinanceManagerStrings.finance_manager_screen_categories_set_default_category_failed,
+            ),
+        ).text
+    val setDefaultCategorySuccessfulSnackbarText =
+        CosmosStringResource.Text(
+            value = FinanceManagerStrings.get(
+                template = FinanceManagerStrings.finance_manager_screen_categories_set_default_category_successful,
+            ),
+        ).text
 
     LaunchedEffect(
         key1 = uiState.screenSnackbarType,
@@ -231,7 +240,11 @@ internal fun CategoriesScreenUI(
                 modifier = Modifier
                     .cosmosNavigationBarsSpacer(),
                 iconResource = CosmosIcons.Add,
-                contentDescriptionStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_floating_action_button_content_description)),
+                contentDescriptionStringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_categories_floating_action_button_content_description,
+                    ),
+                ),
                 onClick = {
                     handleUIEvent(
                         CategoriesScreenUIEvent.OnFloatingActionButtonClick(

@@ -16,8 +16,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.listitem.transaction_for
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -34,9 +32,8 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.extensions.conditionalC
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.ui.util.minimumListItemHeight
-
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
 
 @Composable
 internal fun TransactionForListItem(
@@ -73,7 +70,11 @@ internal fun TransactionForListItem(
         )
         if (data.isMoreOptionsIconButtonVisible) {
             CosmosIconButton(
-                onClickLabelStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_transaction_for_list_item_more_options_content_description)),
+                onClickLabelStringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_transaction_for_list_item_more_options_content_description,
+                    ),
+                ),
                 onClick = {
                     handleEvent(TransactionForListItemEvent.OnMoreOptionsIconButtonClick)
                 },

@@ -16,16 +16,14 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.category
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionType
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.common.MyConfirmationBottomSheet
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.common.MyConfirmationBottomSheetData
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.common.MyConfirmationBottomSheetEvent
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
 
 @Immutable
 internal sealed class CategoriesSetAsDefaultConfirmationBottomSheetEvent {
@@ -56,9 +54,15 @@ internal fun CategoriesSetAsDefaultConfirmationBottomSheet(
                     ),
                 ),
             ),
-            negativeButtonTextStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_negative_button_text)),
-            positiveButtonTextStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_positive_button_text)),
-            titleStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_title)),
+            negativeButtonTextStringResource = CosmosStringResource.Text(
+                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_negative_button_text),
+            ),
+            positiveButtonTextStringResource = CosmosStringResource.Text(
+                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_positive_button_text),
+            ),
+            titleStringResource = CosmosStringResource.Text(
+                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_title),
+            ),
         ),
         handleEvent = { event ->
             when (event) {

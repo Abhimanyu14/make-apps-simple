@@ -16,12 +16,10 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.runtime.Composable
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import kotlinx.collections.immutable.toImmutableList
 
 @Composable
@@ -38,7 +36,9 @@ internal fun AccountsMenuBottomSheet(
         items.add(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Edit,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_edit)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_edit),
+                ),
                 onClick = onEditClick,
             )
         )
@@ -47,7 +47,9 @@ internal fun AccountsMenuBottomSheet(
         items.add(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.CheckCircle,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_set_as_default_account)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_set_as_default_account),
+                ),
                 onClick = onSetAsDefaultClick,
             )
         )
@@ -56,7 +58,9 @@ internal fun AccountsMenuBottomSheet(
         items.add(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Delete,
-                stringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_delete)),
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_delete),
+                ),
                 onClick = onDeleteClick,
             )
         )

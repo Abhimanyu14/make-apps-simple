@@ -18,8 +18,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.top_app_bar
 
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
-
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -32,7 +30,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringRe
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
 import com.makeappssimple.abhimanyu.cosmos.design.system.typealiases.ComposableContent
 import com.makeappssimple.abhimanyu.cosmos.design.system.typealiases.RowScopedComposableContent
-import com.makeappssimple.abhimanyu.library.finance.manager.android.R
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 
 @Composable
 internal fun MySelectionModeTopAppBar(
@@ -60,7 +58,11 @@ internal fun MySelectionModeTopAppBarUI(
         title = title,
         navigationIcon = {
             CosmosIconButton(
-                onClickLabelStringResource = CosmosStringResource.Text(value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_navigation_close_button_navigation_icon_content_description)),
+                onClickLabelStringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_navigation_close_button_navigation_icon_content_description,
+                    ),
+                ),
                 onClick = onNavigationButtonClick,
             ) {
                 CosmosIcon(
