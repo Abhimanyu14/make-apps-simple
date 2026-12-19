@@ -127,9 +127,9 @@ kotlin {
 
         getByName("androidDeviceTest") {
             dependencies {
-                implementation(libs.androidx.test.core)
-                implementation(libs.androidx.test.ext.junit)
-                implementation(libs.androidx.test.runner)
+                implementation(libs.test.androidx.core)
+                implementation(libs.test.androidx.ext.junit)
+                implementation(libs.test.androidx.runner)
             }
         }
 

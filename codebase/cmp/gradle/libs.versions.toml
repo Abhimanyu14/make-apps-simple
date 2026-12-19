@@ -30,8 +30,6 @@ about-libraries = "13.1.0"
 coil = "3.3.0"
 compose-emoji-picker = "1.0.0-alpha23"
 firebase-bom = "34.4.0"
-androidx-test-core = "1.7.0"
-androidx-test-runner = "1.7.0"
 compose = "1.11.0"
 detekt-compose-rules = "0.4.23"
 java = "11"
@@ -70,6 +68,8 @@ plugin-kotlinx-binary-compatibility-validator = "0.18.1"
 plugin-spotless = "8.5.1"
 screenshot = "0.0.1-alpha11"
 sqlite = "2.7.1"
+test-androidx-core = "1.7.0"
+test-androidx-runner = "1.7.0"
 turbine = "1.2.1"
 zxing-core = "3.5.3"
 
@@ -81,9 +81,6 @@ androidx-lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:life
 androidx-lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
 androidx-sqlite = { module = "androidx.sqlite:sqlite", version.ref = "sqlite" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
-androidx-test-core = { group = "androidx.test", name = "core", version.ref = "androidx-test-core" }
-androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junit" }
-androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidx-test-runner" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "androidx-datastore" }
 androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "androidx-paging-compose" }
 androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "androidx-paging-runtime" }
@@ -122,11 +119,13 @@ play-services-mlkit-barcode-scanning = { module = "com.google.android.gms:play-s
 play-services-oss-licenses = { module = "com.google.android.gms:play-services-oss-licenses", version.ref = "play-services-oss-licenses" }
 play-services-vision = { module = "com.google.android.gms:play-services-vision", version.ref = "play-services-vision" }
 screenshot-validation-api = { module = "com.android.tools.screenshot:screenshot-validation-api", version.ref = "screenshot" }
+test-androidx-core = { module = "androidx.test:core", version.ref = "test-androidx-core" }
+test-androidx-ext-junit = { module = "androidx.test.ext:junit", version.ref = "junit" }
+test-androidx-runner = { module = "androidx.test:runner", version.ref = "test-androidx-runner" }
 test-compose-ui-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
 test-compose-ui-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 test-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "junit" }
-test-kotest = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
+test-kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 test-kotlin = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 test-turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 test-room = { module = "androidx.room:room-testing", version.ref = "androidx-room" }
@@ -150,7 +149,6 @@ kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization-core" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
-test-kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 
 [plugins]
 plugin-android-application = { id = "com.android.application", version.ref = "plugin-android-application" }
@@ -224,11 +222,11 @@ room = [
     "androidx-sqlite-bundled",
 ]
 test = [
-    "androidx-test-core",
+    "test-androidx-core",
+    "test-androidx-ext-junit",
     "test-compose-ui-junit4",
     "test-coroutines",
-    "test-ext-junit",
-    "test-kotest",
+    "test-kotest-assertions-core",
     "test-kotlin",
     "test-room",
     "test-turbine",
