@@ -16,9 +16,10 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.settings.settings.screen
 
+import android.net.Uri
+
 import android.Manifest
 import android.content.pm.PackageManager
-import android.net.Uri
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -54,7 +55,7 @@ internal fun SettingsScreen(
     val backupDataToDocument: (Uri?) -> Unit = { uri: Uri? ->
         uri?.let {
             screenViewModel.backupDataToDocument(
-                uri = uri,
+                uri = uri.toString(),
             )
         }
     }
@@ -67,7 +68,7 @@ internal fun SettingsScreen(
         )
     val restoreDataFromDocument = { uri: Uri ->
         screenViewModel.restoreDataFromDocument(
-            uri = uri,
+            uri = uri.toString(),
         )
     }
     val restoreDataResultLauncher: ManagedActivityResultLauncher<Array<String>, Uri?> =
@@ -107,7 +108,7 @@ internal fun SettingsScreen(
             shouldRequestNotificationPermission = !hasNotificationPermission &&
                     screenViewModel.buildConfigKit.isAndroidApiEqualToOrAboveApi33(),
             uiStateEvents = uiStateEvents,
-            backupData = { handler: (uri: Uri?) -> Unit ->
+            backupData = { handler: (uri: String?) -> Unit ->
                 backupDataResultLauncher.launch(
                     input = MimeTypeConstants.JSON,
                 )

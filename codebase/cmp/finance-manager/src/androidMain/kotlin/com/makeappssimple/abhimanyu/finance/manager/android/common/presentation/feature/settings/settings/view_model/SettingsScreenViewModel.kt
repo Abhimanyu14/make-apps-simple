@@ -16,7 +16,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.settings.settings.view_model
 
-import android.net.Uri
 import androidx.lifecycle.ViewModel
 import com.makeappssimple.abhimanyu.core.app.version.AppVersionKit
 import com.makeappssimple.abhimanyu.core.build_config.BuildConfigKit
@@ -153,7 +152,7 @@ internal class SettingsScreenViewModel(
 
     // region backupDataToDocument
     internal fun backupDataToDocument(
-        uri: Uri,
+        uri: String,
     ): Job {
         return coroutineScope.launch {
             startLoading()
@@ -172,7 +171,7 @@ internal class SettingsScreenViewModel(
 
     // region restoreDataFromDocument
     internal fun restoreDataFromDocument(
-        uri: Uri,
+        uri: String,
     ): Job {
         return coroutineScope.launch {
             startLoading()

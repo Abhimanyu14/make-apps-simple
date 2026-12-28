@@ -16,13 +16,12 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.home.home.event
 
-import android.net.Uri
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.home.home.state.HomeScreenUIStateEvents
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.ui.base.ScreenUIEventHandler
 
 internal class HomeScreenUIEventHandler internal constructor(
     private val uiStateEvents: HomeScreenUIStateEvents,
-    private val createDocument: ((uri: Uri?) -> Unit) -> Unit,
+    private val createDocument: ((uri: String?) -> Unit) -> Unit,
 ) : ScreenUIEventHandler<HomeScreenUIEvent> {
     override fun handleUIEvent(
         uiEvent: HomeScreenUIEvent,

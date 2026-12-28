@@ -16,14 +16,13 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.settings.settings.event
 
-import android.net.Uri
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.settings.settings.state.SettingsScreenUIStateEvents
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.ui.base.ScreenUIEventHandler
 
 internal class SettingsScreenUIEventHandler internal constructor(
     private val shouldRequestNotificationPermission: Boolean,
     private val uiStateEvents: SettingsScreenUIStateEvents,
-    private val backupData: ((uri: Uri?) -> Unit) -> Unit,
+    private val backupData: ((uri: String?) -> Unit) -> Unit,
     private val requestNotificationsPermission: () -> Unit,
     private val restoreData: () -> Unit,
 ) : ScreenUIEventHandler<SettingsScreenUIEvent> {

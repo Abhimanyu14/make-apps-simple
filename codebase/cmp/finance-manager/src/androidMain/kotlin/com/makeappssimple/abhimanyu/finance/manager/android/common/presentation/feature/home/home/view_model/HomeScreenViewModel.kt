@@ -16,7 +16,6 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.home.home.view_model
 
-import android.net.Uri
 import androidx.lifecycle.ViewModel
 import com.makeappssimple.abhimanyu.core.coroutines.getCompletedJob
 import com.makeappssimple.abhimanyu.core.date.time.DateTimeKit
@@ -284,7 +283,7 @@ internal class HomeScreenViewModel(
 
     // region backupDataToDocument
     internal fun backupDataToDocument(
-        uri: Uri,
+        uri: String,
     ) {
         coroutineScope.launch {
             // TODO(Abhi): Change this logic to ensure that this coroutine lives till the backup is completed.

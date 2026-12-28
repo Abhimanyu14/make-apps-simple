@@ -49,10 +49,10 @@ internal class RestoreDataUseCase(
     private val transactionRepository: TransactionRepository,
 ) {
     suspend operator fun invoke(
-        uri: Uri,
+        uri: String,
     ): Boolean {
         val jsonString = jsonReaderKit.readJsonFromFile(
-            uri = uri,
+            uri = Uri.parse(uri),
         )
         if (jsonString.isNull()) {
             logKit.logError(

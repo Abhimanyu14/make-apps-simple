@@ -47,7 +47,7 @@ internal class BackupDataUseCase(
     private val jsonWriterKit: JsonWriterKit,
 ) {
     suspend operator fun invoke(
-        uri: Uri,
+        uri: String,
     ): Boolean {
         val backupData = BackupData(
             lastBackupTime = dateTimeKit.getReadableDateAndTime(),
@@ -60,7 +60,7 @@ internal class BackupDataUseCase(
         )
         financeManagerPreferencesRepository.updateLastDataBackupTimestamp()
         return jsonWriterKit.writeJsonToFile(
-            uri = uri,
+            uri = Uri.parse(uri),
             jsonString = jsonString,
         )
     }

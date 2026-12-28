@@ -17,6 +17,7 @@
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.home.home.screen
 
 import android.net.Uri
+
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.runtime.Composable
@@ -42,7 +43,7 @@ internal fun HomeScreen(
     val onDocumentCreated: (Uri?) -> Unit = { uri: Uri? ->
         uri?.let {
             screenViewModel.backupDataToDocument(
-                uri = uri,
+                uri = uri.toString(),
             )
         }
     }
@@ -62,7 +63,7 @@ internal fun HomeScreen(
     ) {
         HomeScreenUIEventHandler(
             uiStateEvents = uiStateEvents,
-            createDocument = { handler: (uri: Uri?) -> Unit ->
+            createDocument = { handler: (uri: String?) -> Unit ->
                 createDocumentResultLauncher.launch(MimeTypeConstants.JSON)
             },
         )
