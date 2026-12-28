@@ -17,9 +17,10 @@
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.transactions.view_transaction.view_model
 
 import androidx.lifecycle.SavedStateHandle
+import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
 import app.cash.turbine.test
 import app.cash.turbine.turbineScope
-import com.makeappssimple.abhimanyu.cosmos.design.system.android.theme.CosmosColor
+import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosColor
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.transactions.view_transaction.bottom_sheet.ViewTransactionScreenBottomSheetType
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.navigation.FinanceManagerNavigationDirections
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.listitem.transaction.TransactionListItemData
@@ -91,6 +92,7 @@ internal class ViewTransactionScreenViewModelTest {
                     isRefundButtonVisible = true,
                     isSelected = false,
                     transactionId = testDependencies.testTransactionId1,
+                    transactionLocalDate = MyLocalDate.of(2024, 5, 20),
                     amountColor = CosmosColor.Error,
                     amountText = "- ₹1,000",
                     dateAndTimeText = "20 May, 2024 at 08:29 AM",

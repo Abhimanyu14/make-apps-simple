@@ -19,8 +19,8 @@
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.categories.view_model
 
 import app.cash.turbine.test
-import com.makeappssimple.abhimanyu.cosmos.design.system.android.components.tab_row.MyTabData
-import com.makeappssimple.abhimanyu.cosmos.design.system.android.resource.CosmosStringResource
+import com.makeappssimple.abhimanyu.cosmos.design.system.components.tab_row.MyTabData
+import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionType
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.categories.bottom_sheet.CategoriesScreenBottomSheetType
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.categories.snackbar.CategoriesScreenSnackbarType
@@ -78,17 +78,17 @@ internal class CategoriesScreenViewModelTest {
                 expected = listOf(
                     MyTabData(
                         titleStringResource = CosmosStringResource.Text(
-                            text = "Expense",
+                            value = "Expense",
                         ),
                     ),
                     MyTabData(
                         titleStringResource = CosmosStringResource.Text(
-                            text = "Income",
+                            value = "Income",
                         ),
                     ),
                     MyTabData(
                         titleStringResource = CosmosStringResource.Text(
-                            text = "Investment",
+                            value = "Investment",
                         ),
                     ),
                 ),

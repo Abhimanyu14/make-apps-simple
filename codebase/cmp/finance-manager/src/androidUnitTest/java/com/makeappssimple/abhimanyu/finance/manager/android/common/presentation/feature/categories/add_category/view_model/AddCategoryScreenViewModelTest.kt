@@ -21,12 +21,12 @@ package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import app.cash.turbine.turbineScope
-import com.makeappssimple.abhimanyu.cosmos.design.system.android.resource.CosmosStringResource
+import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionType
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.add_category.bottom_sheet.AddCategoryScreenBottomSheetType
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.add_category.state.AddCategoryScreenTitleError
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.navigation.FinanceManagerNavigationDirections
-import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.chip.ChipUIData
+import com.makeappssimple.abhimanyu.cosmos.design.system.components.chip.ChipUIData
 import com.makeappssimple.abhimanyu.finance.manager.android.test.TestDependencies
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
@@ -99,17 +99,17 @@ internal class AddCategoryScreenViewModelTest {
                 expected = listOf(
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "Income",
+                            value = "Income",
                         ),
                     ),
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "Expense",
+                            value = "Expense",
                         ),
                     ),
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "Investment",
+                            value = "Investment",
                         ),
                     ),
                 )

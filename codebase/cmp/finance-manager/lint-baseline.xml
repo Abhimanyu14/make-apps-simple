@@ -1,0 +1,1230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.1.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.1.1)" variant="all" version="9.1.1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <issue
+        id="ConfigurationScreenWidthHeight"
+        message="Using Configuration.screenHeightDp instead of LocalWindowInfo.current.containerSize"
+        errorLine1="            val screenHeight = LocalConfiguration.current.screenHeightDp.dp"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/commonMain/kotlin/com/makeappssimple/abhimanyu/finance/manager/android/common/ui/ui/component/scaffold/MyScaffold.kt"
+            line="152"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;selected&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_transactions_selection_mode_appbar_title&quot;>%1$d selected&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="347"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 29. Merge all the resources in this folder into `mipmap-anydpi`.">
+        <location
+            file="src/androidMain/res/mipmap-anydpi-v26"/>
+    </issue>
+
+
+
+    <issue
+        id="SyntheticAccessor"
+        message="Access to `private` method `toIndianCurrencyFormat` of class `AmountOutputTransformationKt` requires synthetic accessor"
+        errorLine1="        val formatted = originalText.toString().toIndianCurrencyFormat()"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/commonMain/kotlin/com/makeappssimple/abhimanyu/finance/manager/android/common/ui/ui/common/AmountOutputTransformation.kt"
+            line="40"
+            column="25"/>
+    </issue>
+
+
+
+
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Finance Manager`, used in `finance_manager_app_name` and `finance_manager_screen_home_appbar_title`"
+        errorLine1="    &lt;string name=&quot;finance_manager_app_name&quot;>Finance Manager&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="20"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="259"
+            column="5"
+            message="Duplicates value in `finance_manager_app_name`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Yes`, used in `finance_manager_bottom_sheet_transaction_for_values_menu_positive_button_text`, `finance_manager_screen_accounts_bottom_sheet_delete_positive_button_text`, `finance_manager_screen_accounts_bottom_sheet_set_as_default_positive_button_text`, `finance_manager_screen_categories_bottom_sheet_delete_positive_button_text`, `finance_manager_screen_categories_bottom_sheet_set_as_default_positive_button_text` and `finance_manager_screen_transactions_bottom_sheet_delete_positive_button_text`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_accounts_bottom_sheet_delete_positive_button_text&quot;>Yes&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="35"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="44"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_positive_button_text`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="100"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_positive_button_text`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="109"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_positive_button_text`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="172"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_positive_button_text`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="186"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_positive_button_text`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Cancel`, used in `finance_manager_bottom_sheet_transaction_for_values_menu_negative_button_text`, `finance_manager_screen_accounts_bottom_sheet_delete_negative_button_text`, `finance_manager_screen_accounts_bottom_sheet_set_as_default_negative_button_text`, `finance_manager_screen_categories_bottom_sheet_delete_negative_button_text`, `finance_manager_screen_categories_bottom_sheet_set_as_default_negative_button_text` and `finance_manager_screen_transactions_bottom_sheet_delete_negative_button_text`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_accounts_bottom_sheet_delete_negative_button_text&quot;>Cancel&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="36"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="45"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_negative_button_text`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="101"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_negative_button_text`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="110"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_negative_button_text`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="173"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_negative_button_text`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="187"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_delete_negative_button_text`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Set as default Account`, used in `finance_manager_bottom_sheet_accounts_menu_set_as_default_account` and `finance_manager_screen_accounts_bottom_sheet_set_as_default_title`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_accounts_bottom_sheet_set_as_default_title&quot;>Set as default Account&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="40"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="63"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_accounts_bottom_sheet_set_as_default_title`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Clear`, used in `finance_manager_bottom_sheet_analysis_filter_clear` and `finance_manager_bottom_sheet_transactions_filter_clear`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_analysis_filter_clear&quot;>Clear&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="49"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="147"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_analysis_filter_clear`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Reset`, used in `finance_manager_bottom_sheet_analysis_filter_reset` and `finance_manager_bottom_sheet_transactions_filter_reset`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_analysis_filter_reset&quot;>Reset&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="50"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="148"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_analysis_filter_reset`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Apply`, used in `finance_manager_bottom_sheet_analysis_filter_apply` and `finance_manager_bottom_sheet_transactions_filter_apply`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_analysis_filter_apply&quot;>Apply&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="51"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="149"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_analysis_filter_apply`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Transaction Date`, used in `finance_manager_bottom_sheet_analysis_filter_transaction_date`, `finance_manager_bottom_sheet_transactions_filter_transaction_date` and `finance_manager_screen_add_or_edit_transaction_transaction_date`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_analysis_filter_transaction_date&quot;>Transaction Date&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="52"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="158"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_analysis_filter_transaction_date`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="323"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_analysis_filter_transaction_date`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `From`, used in `finance_manager_bottom_sheet_analysis_filter_from_date` and `finance_manager_bottom_sheet_transactions_filter_from_date`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_analysis_filter_from_date&quot;>From&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="53"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="159"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_analysis_filter_from_date`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `To`, used in `finance_manager_bottom_sheet_analysis_filter_to_date` and `finance_manager_bottom_sheet_transactions_filter_to_date`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_analysis_filter_to_date&quot;>To&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="54"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="160"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_analysis_filter_to_date`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Backup Data`, used in `finance_manager_backup_card` and `finance_manager_screen_settings_backup`. Use `android:inputType` or `android:capitalize` to treat these as the same and avoid string duplication."
+        errorLine1="    &lt;string name=&quot;finance_manager_backup_card&quot;>Backup data&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="58"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="278"
+            column="5"
+            message="Duplicates value in `finance_manager_backup_card` (case varies, but you can use `android:inputType` or `android:capitalize` in the presentation)"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Edit`, used in `finance_manager_bottom_sheet_accounts_menu_edit`, `finance_manager_bottom_sheet_category_menu_edit`, `finance_manager_bottom_sheet_transaction_for_values_menu_edit`, `finance_manager_list_item_accounts_edit` and `finance_manager_transaction_list_item_edit`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_accounts_menu_edit&quot;>Edit&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="62"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="68"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_accounts_menu_edit`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="118"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_accounts_menu_edit`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="177"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_accounts_menu_edit`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="192"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_accounts_menu_edit`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Delete`, used in `finance_manager_bottom_sheet_accounts_menu_delete`, `finance_manager_bottom_sheet_category_menu_delete`, `finance_manager_bottom_sheet_transaction_for_values_menu_delete`, `finance_manager_list_item_accounts_delete` and `finance_manager_transaction_list_item_delete`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_accounts_menu_delete&quot;>Delete&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="64"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="70"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_accounts_menu_delete`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="119"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_accounts_menu_delete`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="178"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_accounts_menu_delete`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="194"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_accounts_menu_delete`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Set as default Category`, used in `finance_manager_bottom_sheet_category_menu_set_as_default_category` and `finance_manager_screen_categories_bottom_sheet_set_as_default_title`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_category_menu_set_as_default_category&quot;>Set as default Category&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="69"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="105"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_category_menu_set_as_default_category`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Accounts`, used in `finance_manager_bottom_sheet_transactions_filter_accounts`, `finance_manager_screen_accounts_appbar_title` and `finance_manager_screen_settings_accounts`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_transactions_filter_accounts&quot;>Accounts&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="155"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="226"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_transactions_filter_accounts`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="275"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_transactions_filter_accounts`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Transaction For`, used in `finance_manager_bottom_sheet_transactions_filter_transaction_for_values`, `finance_manager_screen_settings_transaction_for` and `finance_manager_screen_transaction_for_values_appbar_title`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_transactions_filter_transaction_for_values&quot;>Transaction For&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="156"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="276"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_transactions_filter_transaction_for_values`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="309"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_transactions_filter_transaction_for_values`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Sort`, used in `finance_manager_bottom_sheet_transactions_sort_title` and `finance_manager_screen_transactions_sort_button_content_description`"
+        errorLine1="    &lt;string name=&quot;finance_manager_bottom_sheet_transactions_sort_title&quot;>Sort&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="164"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="354"
+            column="5"
+            message="Duplicates value in `finance_manager_bottom_sheet_transactions_sort_title`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `More Options`, used in `finance_manager_account_list_item_more_options_content_description`, `finance_manager_screen_transactions_selection_mode_appbar_menu_more_options` and `finance_manager_transaction_for_list_item_more_options_content_description`"
+        errorLine1="    &lt;string name=&quot;finance_manager_transaction_for_list_item_more_options_content_description&quot;>More Options&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="198"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="202"
+            column="5"
+            message="Duplicates value in `finance_manager_transaction_for_list_item_more_options_content_description`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="348"
+            column="5"
+            message="Duplicates value in `finance_manager_transaction_for_list_item_more_options_content_description`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `SAVE`, used in `finance_manager_screen_add_account_floating_action_button_content_description`, `finance_manager_screen_add_category_floating_action_button_content_description`, `finance_manager_screen_add_transaction_floating_action_button_content_description` and `finance_manager_screen_add_transaction_for_floating_action_button_content_description`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_add_account_floating_action_button_content_description&quot;>SAVE&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="217"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="243"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_add_account_floating_action_button_content_description`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="300"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_add_account_floating_action_button_content_description`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="335"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_add_account_floating_action_button_content_description`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `UPDATE`, used in `finance_manager_screen_edit_account_floating_action_button_content_description`, `finance_manager_screen_edit_category_floating_action_button_content_description` and `finance_manager_screen_edit_transaction_for_floating_action_button_content_description`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_edit_account_floating_action_button_content_description&quot;>UPDATE&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="222"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="255"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_edit_account_floating_action_button_content_description`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="305"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_edit_account_floating_action_button_content_description`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Filter`, used in `finance_manager_screen_analysis_filter_button_content_description` and `finance_manager_screen_transactions_filter_button_content_description`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_analysis_filter_button_content_description&quot;>Filter&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="232"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="355"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_analysis_filter_button_content_description`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Title`, used in `finance_manager_screen_add_or_edit_category_title`, `finance_manager_screen_add_or_edit_transaction_for_title` and `finance_manager_screen_add_or_edit_transaction_title`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_add_or_edit_category_title&quot;>Title&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="236"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="293"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_add_or_edit_category_title`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="319"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_add_or_edit_category_title`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Clear Title`, used in `finance_manager_screen_add_or_edit_category_clear_title`, `finance_manager_screen_add_or_edit_transaction_clear_title` and `finance_manager_screen_add_or_edit_transaction_for_clear_title`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_add_or_edit_category_clear_title&quot;>Clear Title&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="237"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="294"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_add_or_edit_category_clear_title`"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="320"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_add_or_edit_category_clear_title`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Categories`, used in `finance_manager_screen_categories_appbar_title` and `finance_manager_screen_settings_categories`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_categories_appbar_title&quot;>Categories&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="247"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="274"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_categories_appbar_title`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Settings`, used in `finance_manager_screen_home_appbar_settings` and `finance_manager_screen_settings_appbar_title`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_home_appbar_settings&quot;>Settings&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="260"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="271"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_home_appbar_settings`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Open Source Licenses`, used in `finance_manager_screen_open_source_licenses_appbar_title` and `finance_manager_screen_settings_open_source_licenses`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_open_source_licenses_appbar_title&quot;>Open Source Licenses&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="267"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="285"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_open_source_licenses_appbar_title`"/>
+    </issue>
+
+    <issue
+        id="DuplicateStrings"
+        message="Duplicate string value `Search`, used in `finance_manager_screen_transactions_search_button_content_description` and `finance_manager_screen_transactions_searchbar_placeholder`"
+        errorLine1="    &lt;string name=&quot;finance_manager_screen_transactions_searchbar_placeholder&quot;>Search&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="349"
+            column="5"/>
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="353"
+            column="5"
+            message="Duplicates value in `finance_manager_screen_transactions_searchbar_placeholder`"/>
+    </issue>
+
+    <issue
+        id="TypographyQuotes"
+        message="Replace apostrophe (&apos;) with typographic apostrophe (’, &amp;#8217;) ?"
+        errorLine1="    &lt;string name=&quot;finance_manager_notification_text&quot;>Don\&apos;t forget to add your spending for today!&lt;/string>"
+        errorLine2="                                                         ~">
+        <location
+            file="src/androidMain/res/values/finance_manager_strings.xml"
+            line="24"
+            column="58"/>
+    </issue>
+
+    <issue
+        id="ConvertToWebp"
+        message="One or more images in this project can be converted to the WebP format which typically results in smaller file sizes, even for lossless conversion">
+        <location
+            file="src/androidMain/res/drawable/notification.png"/>
+    </issue>
+
+    <issue
+        id="IconLocation"
+        message="Found bitmap drawable `res/drawable/notification.png` in densityless folder">
+        <location
+            file="src/androidMain/res/drawable/notification.png"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="    override fun readJsonFromFile(uri: String): String? = reader.readJsonFromFile(Uri.parse(uri))"
+        errorLine2="                                                                                  ~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/kotlin/com/makeappssimple/abhimanyu/finance/manager/android/common/data/document/AndroidJsonDocumentStore.kt"
+            line="31"
+            column="83"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="        writer.writeJsonToFile(jsonString = jsonString, uri = Uri.parse(uri))"
+        errorLine2="                                                              ~~~~~~~~~~~~~~">
+        <location
+            file="src/androidMain/kotlin/com/makeappssimple/abhimanyu/finance/manager/android/common/data/document/AndroidJsonDocumentStore.kt"
+            line="34"
+            column="63"/>
+    </issue>
+
+</issues>

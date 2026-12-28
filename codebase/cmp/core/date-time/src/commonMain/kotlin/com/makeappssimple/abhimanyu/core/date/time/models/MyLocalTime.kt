@@ -29,7 +29,7 @@ import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-public class MyLocalTime(
+public data class MyLocalTime(
     public val localTime: LocalTime,
 ) {
     /**

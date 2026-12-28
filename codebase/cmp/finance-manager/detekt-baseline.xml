@@ -1,0 +1,209 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>BracesOnIfStatements:PlatformUi.android.kt$if</ID>
+    <ID>BracesOnWhenStatements:AddAccountScreenUIState.kt$-&gt;</ID>
+    <ID>BracesOnWhenStatements:AddCategoryScreenUIState.kt$-&gt;</ID>
+    <ID>BracesOnWhenStatements:AddTransactionForScreenUIState.kt$-&gt;</ID>
+    <ID>BracesOnWhenStatements:AddTransactionScreenUIState.kt$-&gt;</ID>
+    <ID>BracesOnWhenStatements:EditAccountScreenUIState.kt$-&gt;</ID>
+    <ID>BracesOnWhenStatements:EditCategoryScreenUIState.kt$-&gt;</ID>
+    <ID>BracesOnWhenStatements:EditTransactionForScreenUIState.kt$-&gt;</ID>
+    <ID>BracesOnWhenStatements:EditTransactionScreenUIState.kt$-&gt;</ID>
+    <ID>CascadingCallWrapping:GetAllAccountsListItemDataListUseCase.kt$GetAllAccountsListItemDataListUseCase$map { account -&gt; val isDeleteEnabled = !checkIfAccountIsUsedInTransactionsUseCase( accountId = account.id, ) AccountsListItemContentData( isArchiveEnabled = false, isArchived = true, isDefault = false, isDeleteEnabled = !isDefaultAccount( account = account.name, ) &amp;&amp; isDeleteEnabled, isLowBalance = false, isMoreOptionsIconButtonVisible = true, iconResource = account.type.iconResource, accountId = account.id, balance = account.balanceAmount.toDefaultString(), name = account.name, ) }</ID>
+    <ID>CascadingCallWrapping:GetAllAccountsListItemDataListUseCase.kt$GetAllAccountsListItemDataListUseCase$map { account -&gt; val isDeleteEnabled = !checkIfAccountIsUsedInTransactionsUseCase( accountId = account.id, ) val isDefault = if (defaultAccountId.isNull()) { isDefaultAccount( account = account.name, ) } else { defaultAccountId == account.id } AccountsListItemContentData( isArchiveEnabled = !isDefault &amp;&amp; !account.isArchived &amp;&amp; account.balanceAmount.value == 0L, isArchived = account.isArchived, isDefault = isDefault, isDeleteEnabled = !isDefaultAccount( account = account.name, ) &amp;&amp; isDeleteEnabled, isLowBalance = account.balanceAmount &lt; account.minimumAccountBalanceAmount.orEmpty(), isMoreOptionsIconButtonVisible = true, iconResource = account.type.iconResource, accountId = account.id, balance = account.balanceAmount.toDefaultString(), name = account.name, ) }</ID>
+    <ID>CascadingCallWrapping:TransactionsScreenUI.kt$uiState.transactionDetailsListItemViewData.values .asSequence() .flatten() .map { it.transactionLocalDate } .filter { it &gt;= requestedDate } .minOrNull() ?: return@remember null</ID>
+    <ID>ComposableParamOrder:AccountsListItemContent.kt$AccountsListItemContent</ID>
+    <ID>ComposableParamOrder:AccountsListItemContent.kt$AccountsListItemContentUI</ID>
+    <ID>ComposableParamOrder:AccountsListItemHeader.kt$AccountsListItemHeader</ID>
+    <ID>ComposableParamOrder:AccountsMenuBottomSheet.kt$AccountsMenuBottomSheet</ID>
+    <ID>ComposableParamOrder:AccountsMenuBottomSheetUI.kt$AccountsMenuBottomSheetUI</ID>
+    <ID>ComposableParamOrder:AddCategorySelectEmojiBottomSheet.kt$AddCategorySelectEmojiBottomSheet</ID>
+    <ID>ComposableParamOrder:AnalysisFilterBottomSheetUI.kt$AnalysisFilterBottomSheetUI</ID>
+    <ID>ComposableParamOrder:AnalysisListItem.kt$AnalysisListItem</ID>
+    <ID>ComposableParamOrder:BackupCard.kt$BackupCard</ID>
+    <ID>ComposableParamOrder:CategoriesGrid.kt$CategoriesGrid</ID>
+    <ID>ComposableParamOrder:CategoriesGridItem.kt$CategoriesGridItem</ID>
+    <ID>ComposableParamOrder:CategoryMenuBottomSheetUI.kt$CategoryMenuBottomSheetUI</ID>
+    <ID>ComposableParamOrder:EditCategorySelectEmojiBottomSheet.kt$EditCategorySelectEmojiBottomSheet</ID>
+    <ID>ComposableParamOrder:FinanceManagerTheme.kt$FinanceManagerAppTheme</ID>
+    <ID>ComposableParamOrder:HomeRecentTransactions.kt$HomeRecentTransactions</ID>
+    <ID>ComposableParamOrder:MyBottomSheetList.kt$MyBottomSheetList</ID>
+    <ID>ComposableParamOrder:MyBottomSheetListItem.kt$MyBottomSheetListItem</ID>
+    <ID>ComposableParamOrder:MyConfirmationBottomSheet.kt$MyConfirmationBottomSheet</ID>
+    <ID>ComposableParamOrder:MyEmojiCircle.kt$MyEmojiCircle</ID>
+    <ID>ComposableParamOrder:MyEmojiCircle.kt$MyEmojiCircleLoadingUI</ID>
+    <ID>ComposableParamOrder:MyExpandableItemIconButton.kt$MyExpandableItemIconButton</ID>
+    <ID>ComposableParamOrder:MyExpandableItemUIWrapper.kt$MyExpandableItemUIWrapper</ID>
+    <ID>ComposableParamOrder:MyHorizontalScrollingRadioGroup.kt$MyHorizontalScrollingRadioGroup</ID>
+    <ID>ComposableParamOrder:MyHorizontalScrollingSelectionGroup.kt$MyHorizontalScrollingSelectionGroup</ID>
+    <ID>ComposableParamOrder:MyRadioGroup.kt$MyRadioGroup</ID>
+    <ID>ComposableParamOrder:MyScaffold.kt$MyScaffold</ID>
+    <ID>ComposableParamOrder:MyScaffoldContentWrapper.kt$MyScaffoldContentWrapper</ID>
+    <ID>ComposableParamOrder:MySelectionGroup.kt$MySelectionGroup</ID>
+    <ID>ComposableParamOrder:MySelectionModeTopAppBar.kt$MySelectionModeTopAppBarUI</ID>
+    <ID>ComposableParamOrder:MyTopAppBar.kt$MyTopAppBar</ID>
+    <ID>ComposableParamOrder:MyTopAppBar.kt$MyTopAppBarUI</ID>
+    <ID>ComposableParamOrder:OverviewCard.kt$OverviewCard</ID>
+    <ID>ComposableParamOrder:OverviewCard.kt$OverviewCardUI</ID>
+    <ID>ComposableParamOrder:OverviewTab.kt$OverviewTab</ID>
+    <ID>ComposableParamOrder:OverviewTab.kt$OverviewTabText</ID>
+    <ID>ComposableParamOrder:SelectAccountBottomSheet.kt$SelectAccountBottomSheet</ID>
+    <ID>ComposableParamOrder:SelectAccountBottomSheetUI.kt$SelectAccountBottomSheetUI</ID>
+    <ID>ComposableParamOrder:SelectCategoryBottomSheet.kt$SelectCategoryBottomSheet</ID>
+    <ID>ComposableParamOrder:SelectCategoryBottomSheetUI.kt$SelectCategoryBottomSheetUI</ID>
+    <ID>ComposableParamOrder:SelectTransactioForBottomSheetUI.kt$SelectTransactionForBottomSheetUI</ID>
+    <ID>ComposableParamOrder:SelectTransactionForBottomSheet.kt$SelectTransactionForBottomSheet</ID>
+    <ID>ComposableParamOrder:SettingsListItemAppVersion.kt$SettingsListItemAppVersion</ID>
+    <ID>ComposableParamOrder:SettingsListItemContent.kt$SettingsListItemContent</ID>
+    <ID>ComposableParamOrder:SettingsListItemHeader.kt$SettingsListItemHeader</ID>
+    <ID>ComposableParamOrder:TotalBalanceCard.kt$TotalBalanceCard</ID>
+    <ID>ComposableParamOrder:TotalBalanceCard.kt$TotalBalanceCardUI</ID>
+    <ID>ComposableParamOrder:TransactionForListItem.kt$TransactionForListItem</ID>
+    <ID>ComposableParamOrder:TransactionForValuesMenuBottomSheetUI.kt$TransactionForValuesMenuBottomSheetUI</ID>
+    <ID>ComposableParamOrder:TransactionListItem.kt$TransactionListItem</ID>
+    <ID>ComposableParamOrder:TransactionListItem.kt$TransactionListItemUI</ID>
+    <ID>ComposableParamOrder:TransactionsFilterBottomSheetUI.kt$TransactionFilterBottomSheetDateFilter</ID>
+    <ID>ComposableParamOrder:TransactionsFilterBottomSheetUI.kt$TransactionsFiltersBottomSheetUI</ID>
+    <ID>ComposableParamOrder:TransactionsMenuBottomSheet.kt$TransactionsMenuBottomSheet</ID>
+    <ID>ComposableParamOrder:TransactionsMenuBottomSheetUI.kt$TransactionsMenuBottomSheetUI</ID>
+    <ID>ComposableParamOrder:TransactionsSortBottomSheetUI.kt$TransactionsSortBottomSheetUI</ID>
+    <ID>ComposableParamOrder:ViewTransactionSectionHeader.kt$ViewTransactionSectionHeader</ID>
+    <ID>CyclomaticComplexMethod:AccountsScreenUIEventHandler.kt$AccountsScreenUIEventHandler$override fun handleUIEvent( uiEvent: AccountsScreenUIEvent, )</ID>
+    <ID>CyclomaticComplexMethod:AddTransactionScreenUIEventHandler.kt$AddTransactionScreenUIEventHandler$fun handleUIEvent( uiEvent: AddTransactionScreenUIEvent, )</ID>
+    <ID>CyclomaticComplexMethod:CategoriesScreenUIEventHandler.kt$CategoriesScreenUIEventHandler$override fun handleUIEvent( uiEvent: CategoriesScreenUIEvent, )</ID>
+    <ID>CyclomaticComplexMethod:EditTransactionScreenUIEventHandler.kt$EditTransactionScreenUIEventHandler$override fun handleUIEvent( uiEvent: EditTransactionScreenUIEvent, )</ID>
+    <ID>CyclomaticComplexMethod:EditTransactionScreenViewModel.kt$EditTransactionScreenViewModel$private fun updateTransaction(): Job</ID>
+    <ID>CyclomaticComplexMethod:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$internal fun updateTransaction()</ID>
+    <ID>CyclomaticComplexMethod:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$private fun handleTransactionTypeChange( transactionType: TransactionType, )</ID>
+    <ID>CyclomaticComplexMethod:TransactionsScreenUIEventHandler.kt$TransactionsScreenUIEventHandler$override fun handleUIEvent( uiEvent: TransactionsScreenUIEvent, )</ID>
+    <ID>DataClassContainsFunctions:Filter.kt$Filter$internal fun areFiltersSelected(): Boolean</ID>
+    <ID>EmptyDefaultConstructor:FakeFinanceManagerPreferencesDataSource.kt$FakeFinanceManagerPreferencesDataSource$()</ID>
+    <ID>EndOfSentenceFormat:AmountInputTransformation.kt$AmountInputTransformation$* Format amount input * * Max Digits: 10 * * TODO(Abhi): Extend for currencies other than INR * </ID>
+    <ID>EndOfSentenceFormat:AmountOutputTransformation.kt$AmountOutputTransformation$* Format amount input * * 1 =&gt; 1 * 12 =&gt; 12 * 123 =&gt; 123 * 1234 =&gt; 1,234 * 12345 =&gt; 12,345 * 123456 =&gt; 1,23,456 * 1234567 =&gt; 12,34,567 * 12345678 =&gt; 1,23,45,678 * 123456789 =&gt; 12,34,56,789 * 1234567890 =&gt; 1,23,45,67,890 * * TODO(Abhi): Extend for currencies other than INR * </ID>
+    <ID>EndOfSentenceFormat:Logo.kt$* TODO(Abhi): Remove this hard-coded mapping once logo can be dynamically set</ID>
+    <ID>ForbiddenComment:EditAccountScreenViewModel.kt$EditAccountScreenViewModel$// TODO: Show Error</ID>
+    <ID>InvalidPackageDeclaration:Account.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>InvalidPackageDeclaration:Amount.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>InvalidPackageDeclaration:BackupData.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>InvalidPackageDeclaration:Category.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>InvalidPackageDeclaration:DatabaseData.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>InvalidPackageDeclaration:DatastoreData.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>InvalidPackageDeclaration:Transaction.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>InvalidPackageDeclaration:TransactionData.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>InvalidPackageDeclaration:TransactionFor.kt$package com.makeappssimple.abhimanyu.finance.manager.android.common.data.model</ID>
+    <ID>LabeledExpression:InitialDatabasePopulatorImpl.kt$InitialDatabasePopulatorImpl$@exclusiveTransaction</ID>
+    <ID>LabeledExpression:TransactionsScreenUI.kt$@remember</ID>
+    <ID>LambdaParameterEventTrailing:OverviewTab.kt$onClick</ID>
+    <ID>LambdaParameterEventTrailing:TransactionsFilterBottomSheetUI.kt$onNegativeButtonClick</ID>
+    <ID>LargeClass:AddTransactionScreenViewModel.kt$AddTransactionScreenViewModel : ViewModel</ID>
+    <ID>LargeClass:EditTransactionScreenViewModel.kt$EditTransactionScreenViewModel : ViewModel</ID>
+    <ID>LargeClass:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld : ViewModel</ID>
+    <ID>LongMethod:AccountsScreenUIEventHandler.kt$AccountsScreenUIEventHandler$override fun handleUIEvent( uiEvent: AccountsScreenUIEvent, )</ID>
+    <ID>LongMethod:AddTransactionScreenUIEventHandler.kt$AddTransactionScreenUIEventHandler$fun handleUIEvent( uiEvent: AddTransactionScreenUIEvent, )</ID>
+    <ID>LongMethod:AddTransactionScreenViewModel.kt$AddTransactionScreenViewModel$private fun updateUiState()</ID>
+    <ID>LongMethod:CategoriesScreenUIEventHandler.kt$CategoriesScreenUIEventHandler$override fun handleUIEvent( uiEvent: CategoriesScreenUIEvent, )</ID>
+    <ID>LongMethod:CategoriesScreenViewModel.kt$CategoriesScreenViewModel$private fun observeData()</ID>
+    <ID>LongMethod:CommonDataSourceImpl.kt$CommonDataSourceImpl$override suspend fun deleteTransactionById( id: Int, ): Boolean</ID>
+    <ID>LongMethod:EditTransactionScreenUIEventHandler.kt$EditTransactionScreenUIEventHandler$override fun handleUIEvent( uiEvent: EditTransactionScreenUIEvent, )</ID>
+    <ID>LongMethod:EditTransactionScreenViewModel.kt$EditTransactionScreenViewModel$private fun updateTransaction(): Job</ID>
+    <ID>LongMethod:EditTransactionScreenViewModel.kt$EditTransactionScreenViewModel$private fun updateUiState( editTransactionScreenDataValidationState: EditTransactionScreenDataValidationState, )</ID>
+    <ID>LongMethod:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$internal fun updateTransaction()</ID>
+    <ID>LongMethod:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$private fun handleTransactionTypeChange( transactionType: TransactionType, )</ID>
+    <ID>LongMethod:GetAllAccountsListItemDataListUseCase.kt$GetAllAccountsListItemDataListUseCase$suspend operator fun invoke( allAccounts: ImmutableList&lt;Account&gt;, defaultAccountId: Int?, ): ImmutableList&lt;AccountsListItemData&gt;</ID>
+    <ID>LongMethod:InsertTransactionUseCase.kt$InsertTransactionUseCase$suspend operator fun invoke( selectedAccountFrom: Account?, selectedAccountTo: Account?, selectedCategoryId: Int?, selectedTransactionForId: Int, selectedTransactionDate: MyLocalDate, selectedTransactionTime: MyLocalTime, enteredAmountValue: Long, enteredTitle: String, selectedTransactionType: TransactionType, originalTransaction: Transaction?, ): Boolean</ID>
+    <ID>LongMethod:TransactionsScreenUIEventHandler.kt$TransactionsScreenUIEventHandler$override fun handleUIEvent( uiEvent: TransactionsScreenUIEvent, )</ID>
+    <ID>LongMethod:UpdateAccountUseCase.kt$UpdateAccountUseCase$suspend operator fun invoke( currentAccount: Account, validAccountTypesForNewAccount: ImmutableList&lt;AccountType&gt;, selectedAccountTypeIndex: Int, balanceAmountValue: String, minimumAccountBalanceAmountValue: String, name: String, ): Boolean</ID>
+    <ID>LongParameterList:AccountsScreenViewModel.kt$AccountsScreenViewModel$( private val archiveAccountUseCase: ArchiveAccountUseCase, private val coroutineScope: CoroutineScope, private val deleteAccountByIdUseCase: DeleteAccountByIdUseCase, private val financeManagerPreferencesRepository: FinanceManagerPreferencesRepository, private val getAllAccountsTotalBalanceAmountValueUseCase: GetAllAccountsTotalBalanceAmountValueUseCase, private val getAllAccountsTotalMinimumBalanceAmountValueUseCase: GetAllAccountsTotalMinimumBalanceAmountValueUseCase, private val getAllAccountsFlowUseCase: GetAllAccountsFlowUseCase, private val getAllAccountsListItemDataListUseCase: GetAllAccountsListItemDataListUseCase, private val getDefaultAccountIdFlowUseCase: GetDefaultAccountIdFlowUseCase, private val navigationKit: NavigationKit, private val unarchiveAccountUseCase: UnarchiveAccountUseCase, internal val logKit: LogKit, )</ID>
+    <ID>LongParameterList:AddTransactionScreenUIStateEvents.kt$AddTransactionScreenUIStateEvents$( val clearAmount: () -&gt; Job, val clearTitle: () -&gt; Job, val insertTransaction: () -&gt; Job, val navigateUp: () -&gt; Job, val resetScreenBottomSheetType: () -&gt; Job, val resetScreenSnackbarType: () -&gt; Job, val updateAccountFrom: (updatedAccountFrom: Account?) -&gt; Job, val updateAccountTo: (updatedAccountTo: Account?) -&gt; Job, val updateAmount: (updatedAmount: String) -&gt; Job, val updateCategory: (updatedCategory: Category?) -&gt; Job, val updateIsTransactionDatePickerDialogVisible: (Boolean) -&gt; Job, val updateIsTransactionTimePickerDialogVisible: (Boolean) -&gt; Job, val updateScreenBottomSheetType: (AddTransactionScreenBottomSheetType) -&gt; Job, val updateSelectedTransactionForIndex: (updatedSelectedTransactionForIndex: Int) -&gt; Job, val updateSelectedTransactionTypeIndex: (updatedSelectedTransactionTypeIndex: Int) -&gt; Job, val updateTitle: (updatedTitle: String) -&gt; Job, val updateTransactionDate: (updatedTransactionDate: MyLocalDate) -&gt; Job, val updateTransactionTime: (updatedTransactionTime: MyLocalTime) -&gt; Job, )</ID>
+    <ID>LongParameterList:AddTransactionScreenViewModel.kt$AddTransactionScreenViewModel$( savedStateHandle: SavedStateHandle, uriDecoder: UriDecoder, private val addTransactionScreenDataValidationUseCase: AddTransactionScreenDataValidationUseCase, private val coroutineScope: CoroutineScope, private val dateTimeKit: DateTimeKit, private val financeManagerPreferencesRepository: FinanceManagerPreferencesRepository, private val getAllAccountsUseCase: GetAllAccountsUseCase, private val getAllCategoriesUseCase: GetAllCategoriesUseCase, private val getAllTransactionForValuesUseCase: GetAllTransactionForValuesUseCase, private val getTitleSuggestionsUseCase: GetTitleSuggestionsUseCase, private val getTransactionDataByIdUseCase: GetTransactionDataByIdUseCase, private val getMaxRefundAmountUseCase: GetMaxRefundAmountUseCase, private val insertTransactionUseCase: InsertTransactionUseCase, private val navigationKit: NavigationKit, internal val logKit: LogKit, )</ID>
+    <ID>LongParameterList:EditTransactionScreenUIStateEvents.kt$EditTransactionScreenUIStateEvents$( val clearAmount: () -&gt; Job, val clearTitle: () -&gt; Job, val navigateUp: () -&gt; Job, val resetScreenBottomSheetType: () -&gt; Job, val resetScreenSnackbarType: () -&gt; Job, val updateAccountFrom: (updatedAccountFrom: Account?) -&gt; Job, val updateAccountTo: (updatedAccountTo: Account?) -&gt; Job, val updateAmount: (updatedAmount: TextFieldValue) -&gt; Job, val updateCategory: (updatedCategory: Category?) -&gt; Job, val updateIsTransactionDatePickerDialogVisible: (Boolean) -&gt; Job, val updateIsTransactionTimePickerDialogVisible: (Boolean) -&gt; Job, val updateScreenBottomSheetType: (EditTransactionScreenBottomSheetType) -&gt; Job, val updateSelectedTransactionForIndex: (updatedSelectedTransactionForIndex: Int) -&gt; Job, val updateSelectedTransactionTypeIndex: (updatedSelectedTransactionTypeIndex: Int) -&gt; Job, val updateTitle: (updatedTitle: TextFieldValue) -&gt; Job, val updateTransaction: () -&gt; Job, val updateTransactionDate: (updatedTransactionDate: MyLocalDate) -&gt; Job, val updateTransactionTime: (updatedTransactionTime: MyLocalTime) -&gt; Job, )</ID>
+    <ID>LongParameterList:EditTransactionScreenViewModel.kt$EditTransactionScreenViewModel$( savedStateHandle: SavedStateHandle, uriDecoder: UriDecoder, private val coroutineScope: CoroutineScope, private val dateTimeKit: DateTimeKit, private val editTransactionScreenDataValidationUseCase: EditTransactionScreenDataValidationUseCase, private val financeManagerPreferencesRepository: FinanceManagerPreferencesRepository, private val getAllCategoriesUseCase: GetAllCategoriesUseCase, private val getAllAccountsUseCase: GetAllAccountsUseCase, private val getAllTransactionForValuesUseCase: GetAllTransactionForValuesUseCase, private val getTitleSuggestionsUseCase: GetTitleSuggestionsUseCase, private val getTransactionDataByIdUseCase: GetTransactionDataByIdUseCase, private val getMaxRefundAmountUseCase: GetMaxRefundAmountUseCase, private val navigationKit: NavigationKit, private val updateTransactionUseCase: UpdateTransactionUseCase, internal val logKit: LogKit, )</ID>
+    <ID>LongParameterList:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$( savedStateHandle: SavedStateHandle, uriDecoder: UriDecoder, private val coroutineScope: CoroutineScope, private val dateTimeKit: DateTimeKit, private val financeManagerPreferencesRepository: FinanceManagerPreferencesRepository, private val getAllCategoriesUseCase: GetAllCategoriesUseCase, private val getAllAccountsUseCase: GetAllAccountsUseCase, private val getAllTransactionForValuesUseCase: GetAllTransactionForValuesUseCase, private val getTitleSuggestionsUseCase: GetTitleSuggestionsUseCase, private val getTransactionDataByIdUseCase: GetTransactionDataByIdUseCase, private val navigationKit: NavigationKit, private val updateAccountBalanceAmountUseCase: UpdateAccountBalanceAmountUseCase, private val updateTransactionUseCase: UpdateTransactionUseCase, internal val logKit: LogKit, )</ID>
+    <ID>LongParameterList:TransactionsScreenUIStateEvents.kt$TransactionsScreenUIStateEvents$( val addToSelectedTransactions: (transactionId: Int) -&gt; Job, val clearSelectedTransactions: () -&gt; Job, val duplicateTransaction: () -&gt; Job, val navigateToAddTransactionScreen: () -&gt; Job, val navigateToViewTransactionScreen: (transactionId: Int) -&gt; Job, val navigateUp: () -&gt; Job, val removeFromSelectedTransactions: (transactionId: Int) -&gt; Job, val resetScreenBottomSheetType: () -&gt; Job, val resetScreenSnackbarType: () -&gt; Job, val selectAllTransactions: () -&gt; Job, val updateIsInSelectionMode: (Boolean) -&gt; Job, val updateScreenBottomSheetType: (TransactionsScreenBottomSheetType) -&gt; Job, val updateSearchText: (updatedSearchText: String) -&gt; Job, val updateSelectedTransactionFilter: (updatedSelectedTransactionFilter: TransactionFilter) -&gt; Job, val updateSelectedTransactionSortOption: (updatedSelectedTransactionSortOption: TransactionSortOption) -&gt; Job, val updateTransactionForValuesInTransactions: (transactionForId: Int) -&gt; Job, )</ID>
+    <ID>LongParameterList:TransactionsScreenViewModel.kt$TransactionsScreenViewModel$( private val coroutineScope: CoroutineScope, private val coroutineDispatcherProvider: CoroutineDispatcherProvider, private val dateTimeKit: DateTimeKit, private val duplicateTransactionUseCase: DuplicateTransactionUseCase, private val getAllTransactionDataFlowUseCase: GetAllTransactionDataFlowUseCase, private val getAccountsInTransactionsFlowUseCase: GetAccountsInTransactionsFlowUseCase, private val getCategoriesInTransactionsFlowUseCase: GetCategoriesInTransactionsFlowUseCase, private val getAllTransactionForValuesUseCase: GetAllTransactionForValuesUseCase, private val getOldestTransactionTimestampUseCase: GetOldestTransactionTimestampUseCase, private val navigationKit: NavigationKit, private val updateTransactionsUseCase: UpdateTransactionsUseCase, internal val logKit: LogKit, )</ID>
+    <ID>MagicNumber:Amount.kt$3</ID>
+    <ID>MagicNumber:AmountInputTransformation.kt$AmountInputTransformation$10</ID>
+    <ID>MagicNumber:AmountOutputTransformation.kt$3</ID>
+    <ID>MagicNumber:PlatformUi.android.kt$33</ID>
+    <ID>MatchingDeclarationName:EditAccountScreenUI.kt$EditAccountScreenUIVisibilityData</ID>
+    <ID>MatchingDeclarationName:PlatformUi.kt$NotificationPermission</ID>
+    <ID>MatchingDeclarationName:TransactionsMenuBottomSheet.kt$TransactionsMenuBottomSheetData</ID>
+    <ID>MaxLineLength:AddAccountScreenUI.kt$labelStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_account_minimum_account_balance_amount_value)</ID>
+    <ID>MaxLineLength:AddAccountScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_account_clear_minimum_account_balance_amount_value)</ID>
+    <ID>MaxLineLength:AddAccountScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_account_clear_name)</ID>
+    <ID>MaxLineLength:AddCategoryScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_category_clear_title)</ID>
+    <ID>MaxLineLength:AddTransactionForScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_transaction_for_clear_title)</ID>
+    <ID>MaxLineLength:AddTransactionScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_transaction_clear_amount)</ID>
+    <ID>MaxLineLength:AddTransactionScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_transaction_clear_title)</ID>
+    <ID>MaxLineLength:AnalysisScreenHeader.kt$contentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_analysis_filter_button_content_description)</ID>
+    <ID>MaxLineLength:EditAccountScreenUI.kt$labelStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_account_minimum_account_balance_amount_value)</ID>
+    <ID>MaxLineLength:EditAccountScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_account_clear_balance_amount_value)</ID>
+    <ID>MaxLineLength:EditAccountScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_account_clear_minimum_account_balance_amount_value)</ID>
+    <ID>MaxLineLength:EditAccountScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_account_clear_name)</ID>
+    <ID>MaxLineLength:EditCategoryScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_category_clear_title)</ID>
+    <ID>MaxLineLength:EditTransactionForScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_transaction_for_clear_title)</ID>
+    <ID>MaxLineLength:EditTransactionScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_transaction_clear_amount)</ID>
+    <ID>MaxLineLength:EditTransactionScreenUI.kt$trailingIconContentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_add_or_edit_transaction_clear_title)</ID>
+    <ID>MaxLineLength:TransactionsScreenUI.kt$contentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_transactions_filter_button_content_description)</ID>
+    <ID>MaxLineLength:TransactionsScreenUI.kt$contentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_transactions_go_to_date_button_content_description)</ID>
+    <ID>MaxLineLength:TransactionsScreenUI.kt$contentDescriptionStringResource = CosmosStringResource.Id(resource = Res.string.finance_manager_screen_transactions_sort_button_content_description)</ID>
+    <ID>ModifierWithoutDefault:AccountsListItemHeader.kt$modifier</ID>
+    <ID>ModifierWithoutDefault:OpenSourceLicensesScreenUI.kt$modifier</ID>
+    <ID>NestedBlockDepth:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$private suspend fun calculateMaxRefundAmount()</ID>
+    <ID>NestedBlockDepth:HomeScreenViewModel.kt$HomeScreenViewModel$private suspend fun getExpenseAmount( transactionsInSelectedTimeRange: ImmutableList&lt;Transaction&gt;, ): Float</ID>
+    <ID>ParameterNaming:AnalysisFilterBottomSheetUI.kt$onFromDateSelected</ID>
+    <ID>ParameterNaming:AnalysisFilterBottomSheetUI.kt$onToDateSelected</ID>
+    <ID>ParameterNaming:PlatformUi.android.kt$onCreated</ID>
+    <ID>ParameterNaming:PlatformUi.android.kt$onGranted</ID>
+    <ID>ParameterNaming:PlatformUi.android.kt$onOpened</ID>
+    <ID>ParameterNaming:PlatformUi.kt$onCreated</ID>
+    <ID>ParameterNaming:PlatformUi.kt$onGranted</ID>
+    <ID>ParameterNaming:PlatformUi.kt$onOpened</ID>
+    <ID>PrintStackTrace:AmountConverter.kt$AmountConverter$illegalArgumentException</ID>
+    <ID>PrintStackTrace:AmountConverter.kt$AmountConverter$serializationException</ID>
+    <ID>PrintStackTrace:CategoryConverter.kt$CategoryConverter$illegalArgumentException</ID>
+    <ID>PrintStackTrace:CategoryConverter.kt$CategoryConverter$serializationException</ID>
+    <ID>PrintStackTrace:IntListConverter.kt$IntListConverter$illegalArgumentException</ID>
+    <ID>PrintStackTrace:IntListConverter.kt$IntListConverter$serializationException</ID>
+    <ID>RethrowCaughtException:DatabaseTransactionProviderImpl.kt$DatabaseTransactionProviderImpl$throw exception</ID>
+    <ID>StringLiteralDuplication:AccountRepositoryImpl.kt$AccountRepositoryImpl$"Database Error: ${sqliteException.localizedMessage}"</ID>
+    <ID>StringLiteralDuplication:CategoryRepositoryImpl.kt$CategoryRepositoryImpl$"Database Error: ${sqliteException.localizedMessage}"</ID>
+    <ID>StringLiteralDuplication:Logo.kt$"${HOSTING_URL}/finance_manager/amazon.svg"</ID>
+    <ID>StringLiteralDuplication:SettingsScreenUI.kt$"Item $index"</ID>
+    <ID>StringLiteralDuplication:TransactionDataRepositoryImpl.kt$TransactionDataRepositoryImpl$"Database Error: ${sqliteException.localizedMessage}"</ID>
+    <ID>StringLiteralDuplication:TransactionDataRepositoryImpl.kt$TransactionDataRepositoryImpl$"Database Error: ${throwable.localizedMessage}"</ID>
+    <ID>StringLiteralDuplication:TransactionForRepositoryImpl.kt$TransactionForRepositoryImpl$"Database Error: ${sqliteException.localizedMessage}"</ID>
+    <ID>StringLiteralDuplication:TransactionRepositoryImpl.kt$TransactionRepositoryImpl$"Database Error: ${sqliteException.localizedMessage}"</ID>
+    <ID>StringShouldBeRawString:Amount.kt$"(\\d+?)(?=(\\d\\d)+(\\d)(?!\\d))(\\.\\d+)?"</ID>
+    <ID>StringShouldBeRawString:AmountOutputTransformation.kt$"(\\d+?)(?=(\\d\\d)+(\\d)(?!\\d))(\\.\\d+)?"</ID>
+    <ID>TooGenericExceptionCaught:DatabaseTransactionProviderImpl.kt$DatabaseTransactionProviderImpl$exception: Exception</ID>
+    <ID>TooManyFunctions:AddTransactionScreenViewModel.kt$AddTransactionScreenViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:EditTransactionScreenViewModel.kt$EditTransactionScreenViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld : ViewModel</ID>
+    <ID>TooManyFunctions:TransactionsScreenViewModel.kt$TransactionsScreenViewModel : ViewModel</ID>
+    <ID>TopLevelPropertyNaming:BootCompletedReceiver.kt$private const val bootCompletedAction = "android.intent.action.BOOT_COMPLETED"</ID>
+    <ID>TopLevelPropertyNaming:HomeScreenViewModel.kt$private const val DEFAULT_OVERVIEW_TAB_SELECTION = 1</ID>
+    <ID>TopLevelPropertyNaming:Logo.kt$private const val HOSTING_URL = "https://abhimanyu14.github.io/hosting"</ID>
+    <ID>TopLevelPropertyNaming:TimeChangedReceiver.kt$private const val timeSetAction = "android.intent.action.TIME_SET"</ID>
+    <ID>UnusedImports:TransactionListItem.kt$import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_transaction_list_item_edit</ID>
+    <ID>UnusedParameter:TransactionsScreenViewModel.kt$TransactionsScreenViewModel$shouldRefresh: Boolean = true</ID>
+    <ID>UnusedPrivateMember:AccountsScreenViewModel.kt$AccountsScreenViewModel$private fun startLoading()</ID>
+    <ID>UnusedPrivateMember:AddTransactionScreenViewModel.kt$AddTransactionScreenViewModel$private fun startLoading()</ID>
+    <ID>UnusedPrivateMember:AnalysisScreenViewModel.kt$AnalysisScreenViewModel$private fun startLoading()</ID>
+    <ID>UnusedPrivateMember:CategoriesScreenViewModel.kt$CategoriesScreenViewModel$private fun startLoading()</ID>
+    <ID>UnusedPrivateMember:EditCategoryScreenViewModel.kt$EditCategoryScreenViewModel$private fun startLoading()</ID>
+    <ID>UnusedPrivateMember:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$private fun completeLoading()</ID>
+    <ID>UnusedPrivateMember:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$private fun observeData()</ID>
+    <ID>UnusedPrivateMember:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$private fun startLoading()</ID>
+    <ID>UnusedPrivateMember:EditTransactionScreenViewModelOld.kt$EditTransactionScreenViewModelOld$private suspend fun fetchData()</ID>
+    <ID>UnusedPrivateMember:HomeScreenViewModel.kt$HomeScreenViewModel$private fun startLoading()</ID>
+    <ID>UnusedPrivateMember:TransactionsScreenViewModel.kt$TransactionsScreenViewModel$private fun startLoading(): Job</ID>
+    <ID>UseCheckOrError:AddTransactionScreenViewModel.kt$AddTransactionScreenViewModel$throw IllegalStateException("selectedTransactionType should not be null")</ID>
+    <ID>UseCheckOrError:CommonDataSourceImpl.kt$CommonDataSourceImpl$throw IllegalStateException("Failed to insert transaction.")</ID>
+    <ID>UseCheckOrError:EditTransactionForScreenViewModel.kt$EditTransactionForScreenViewModel$throw IllegalStateException("Current transaction for is null")</ID>
+    <ID>ViewModelForwarding:FinanceManagerApp.kt$FinanceManagerAppUI( financeManagerActivityViewModel = financeManagerActivityViewModel, )</ID>
+    <ID>ViewModelForwarding:FinanceManagerAppUI.kt$FinanceManagerNavGraph( financeManagerActivityViewModel = financeManagerActivityViewModel, )</ID>
+  </CurrentIssues>
+</SmellBaseline>

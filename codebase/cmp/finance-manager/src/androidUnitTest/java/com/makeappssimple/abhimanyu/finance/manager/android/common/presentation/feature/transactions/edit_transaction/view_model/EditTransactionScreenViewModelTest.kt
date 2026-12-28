@@ -39,7 +39,7 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Ignore
 import org.junit.Test
-import java.time.LocalTime
+import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalTime
 
 internal class EditTransactionScreenViewModelTest {
     // region test setup
@@ -124,7 +124,7 @@ internal class EditTransactionScreenViewModelTest {
                 expected = MyLocalDate.MIN,
             )
             result.transactionTime.shouldBe(
-                expected = LocalTime.MIN,
+                expected = MyLocalTime.MIN,
             )
             result.amountErrorText.shouldBeNull()
             result.amount.text.shouldBeEmpty()
@@ -180,7 +180,7 @@ internal class EditTransactionScreenViewModelTest {
                 expected = MyLocalDate.MIN,
             )
             initialState.transactionTime.shouldBe(
-                expected = LocalTime.MIN,
+                expected = MyLocalTime.MIN,
             )
             initialState.amountErrorText.shouldBeNull()
             initialState.amount.text.shouldBeEmpty()

@@ -30,7 +30,7 @@ import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-public class MyLocalDate(
+public data class MyLocalDate(
     public val localDate: LocalDate,
 ) : Comparable<MyLocalDate> {
     public constructor(

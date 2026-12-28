@@ -20,11 +20,11 @@ package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
-import com.makeappssimple.abhimanyu.cosmos.design.system.android.icons.CosmosIcons
-import com.makeappssimple.abhimanyu.cosmos.design.system.android.resource.CosmosStringResource
+import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
+import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.edit_account.state.EditAccountScreenNameError
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.accounts.edit_account.screen.EditAccountScreenUIVisibilityData
-import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.chip.ChipUIData
+import com.makeappssimple.abhimanyu.cosmos.design.system.components.chip.ChipUIData
 import com.makeappssimple.abhimanyu.finance.manager.android.test.TestDependencies
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
@@ -130,13 +130,13 @@ internal class EditAccountScreenViewModelTest {
                 expected = listOf(
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "Bank",
+                            value = "Bank",
                         ),
                         iconResource = CosmosIcons.AccountBalance,
                     ),
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "E-Wallet",
+                            value = "E-Wallet",
                         ),
                         iconResource = CosmosIcons.AccountBalanceWallet,
                     ),
@@ -188,13 +188,13 @@ internal class EditAccountScreenViewModelTest {
                 expected = listOf(
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "Bank",
+                            value = "Bank",
                         ),
                         iconResource = CosmosIcons.AccountBalance,
                     ),
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "E-Wallet",
+                            value = "E-Wallet",
                         ),
                         iconResource = CosmosIcons.AccountBalanceWallet,
                     ),

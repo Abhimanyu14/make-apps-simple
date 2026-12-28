@@ -51,11 +51,11 @@ public class DateTimeKitImpl(
     }
 
     override fun getCurrentLocalDate(): MyLocalDate {
-        return MyLocalDate.now()
+        return getLocalDate()
     }
 
     override fun getCurrentLocalTime(): MyLocalTime {
-        return MyLocalTime.now()
+        return getLocalTime()
     }
 
     override fun getCurrentTimeMillis(): Long {

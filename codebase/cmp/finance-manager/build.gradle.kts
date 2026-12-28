@@ -17,8 +17,12 @@
 @file:Suppress("UnstableApiUsage")
 
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import io.gitlab.arturbosch.detekt.Detekt
+import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
+import io.gitlab.arturbosch.detekt.extensions.DetektExtension
 
 plugins {
+    alias(libs.plugins.plugin.android.lint)
     alias(libs.plugins.plugin.about.libraries)
     alias(libs.plugins.plugin.compose)
     alias(libs.plugins.plugin.koin.compiler)
@@ -60,6 +64,23 @@ kotlin {
 
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
+        }
+
+        lint {
+            abortOnError = true
+            checkAllWarnings = true
+            warningsAsErrors = true
+            baseline = file("lint-baseline.xml")
+            lintConfig = file("lint.xml")
+            disable += "AndroidGradlePluginVersion"
+        }
+
+        withHostTestBuilder {}
+        withDeviceTestBuilder {
+            sourceSetTreeName = "test"
+        }.configure {
+            instrumentationRunner =
+                "com.makeappssimple.abhimanyu.finance.manager.android.test.InstrumentationTestRunner"
         }
     }
 
@@ -116,11 +137,36 @@ kotlin {
                 implementation(project.dependencies.platform(libs.koin.bom))
             }
         }
+
+        getByName("androidHostTest") {
+            kotlin.srcDir("src/androidUnitTest/java")
+            dependencies {
+                implementation(project(":cosmos-design-system"))
+                implementation(kotlin("test-junit"))
+                implementation(libs.test.coroutines)
+                implementation(libs.test.kotest.assertions.core)
+                implementation(libs.test.turbine)
+            }
+        }
+
+        getByName("androidDeviceTest") {
+            kotlin.srcDir("src/androidInstrumentedTest/java")
+            dependencies {
+                implementation(kotlin("test-junit"))
+                implementation(libs.test.androidx.core)
+                implementation(libs.test.androidx.ext.junit)
+                implementation(libs.test.androidx.runner)
+                implementation(libs.test.coroutines)
+                implementation(libs.test.kotest.assertions.core)
+                implementation(libs.test.compose.ui.junit4)
+            }
+        }
     }
 }
 
 dependencies {
     add("kspAndroid", libs.androidx.room3.compiler)
+    add("detektPlugins", libs.detekt.compose.rules)
 }
 
 configurations.all {
@@ -134,4 +180,18 @@ room3 {
     schemaDirectory(
         path = "$projectDir/schemas",
     )
+}
+
+tasks.named<Detekt>("detekt") {
+    setSource(files("src/commonMain/kotlin", "src/androidMain/kotlin"))
+    basePath = rootDir.absolutePath
+}
+
+extensions.configure<DetektExtension> {
+    baseline = file("detekt-baseline.xml")
+}
+
+tasks.named<DetektCreateBaselineTask>("detektBaseline") {
+    setSource(files("src/commonMain/kotlin", "src/androidMain/kotlin"))
+    basePath = rootDir.absolutePath
 }

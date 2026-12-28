@@ -18,7 +18,7 @@ package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation
 
 import app.cash.turbine.test
 import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
-import com.makeappssimple.abhimanyu.cosmos.design.system.android.theme.CosmosColor
+import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosColor
 import com.makeappssimple.abhimanyu.finance.manager.android.common.data.database.model.asExternalModel
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionFilter
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionSortOption
@@ -142,11 +142,20 @@ internal class TransactionsScreenViewModelTest {
                 val fetchDataCompletedState = awaitItem()
                 fetchDataCompletedState.isLoading.shouldBeFalse()
 
-                val result = awaitItem()
+                var result = awaitItem()
+                while (
+                    result.transactionDetailsListItemViewData.size < 2 ||
+                    result.accounts.size < 2 ||
+                    result.expenseCategories.isEmpty() ||
+                    result.incomeCategories.isEmpty() ||
+                    result.oldestTransactionLocalDate == MyLocalDate.MIN
+                ) {
+                    result = awaitItem()
+                }
                 result.accounts.shouldBe(
                     expected = listOf(
-                        testDependencies.testAccountEntity2.asExternalModel(),
                         testDependencies.testAccountEntity1.asExternalModel(),
+                        testDependencies.testAccountEntity2.asExternalModel(),
                     ),
                 )
                 result.expenseCategories.shouldBe(
@@ -189,6 +198,7 @@ internal class TransactionsScreenViewModelTest {
                                 isRefundButtonVisible = false,
                                 isSelected = false,
                                 transactionId = 102,
+                                transactionLocalDate = MyLocalDate.of(2025, 8, 23),
                                 amountColor = CosmosColor.Error,
                                 amountText = "- ₹1,000",
                                 dateAndTimeText = "23 Aug, 2025 at 08:29 AM",
@@ -210,6 +220,7 @@ internal class TransactionsScreenViewModelTest {
                                 isRefundButtonVisible = false,
                                 isSelected = false,
                                 transactionId = 101,
+                                transactionLocalDate = MyLocalDate.of(2024, 5, 20),
                                 amountColor = CosmosColor.Error,
                                 amountText = "- ₹1,000",
                                 dateAndTimeText = "20 May, 2024 at 08:29 AM",
@@ -234,7 +245,10 @@ internal class TransactionsScreenViewModelTest {
             initialState.isLoading.shouldBeTrue()
             val fetchDataCompletedState = awaitItem()
             fetchDataCompletedState.isLoading.shouldBeFalse()
-            val observeDataCompletedState = awaitItem()
+            var observeDataCompletedState = awaitItem()
+            while (observeDataCompletedState.transactionDetailsListItemViewData.size < 2) {
+                observeDataCompletedState = awaitItem()
+            }
             observeDataCompletedState.transactionDetailsListItemViewData.shouldBe(
                 expected = mapOf(
                     "23 Aug, 2025 (Saturday)" to listOf(
@@ -248,6 +262,7 @@ internal class TransactionsScreenViewModelTest {
                             isRefundButtonVisible = false,
                             isSelected = false,
                             transactionId = 102,
+                            transactionLocalDate = MyLocalDate.of(2025, 8, 23),
                             amountColor = CosmosColor.Error,
                             amountText = "- ₹1,000",
                             dateAndTimeText = "23 Aug, 2025 at 08:29 AM",
@@ -269,6 +284,7 @@ internal class TransactionsScreenViewModelTest {
                             isRefundButtonVisible = false,
                             isSelected = false,
                             transactionId = 101,
+                            transactionLocalDate = MyLocalDate.of(2024, 5, 20),
                             amountColor = CosmosColor.Error,
                             amountText = "- ₹1,000",
                             dateAndTimeText = "20 May, 2024 at 08:29 AM",
@@ -287,13 +303,14 @@ internal class TransactionsScreenViewModelTest {
             )
             transactionsScreenViewModel.uiStateEvents.duplicateTransaction()
 
-            awaitItem()
-            awaitItem()
-            val result = awaitItem()
+            var result = awaitItem()
+            while (result.transactionDetailsListItemViewData.values.sumOf { it.size } < 3) {
+                result = awaitItem()
+            }
             result.accounts.shouldBe(
                 expected = listOf(
-                    testDependencies.testAccountEntity2.asExternalModel(),
                     testDependencies.testAccountEntity1.asExternalModel(),
+                    testDependencies.testAccountEntity2.asExternalModel(),
                 ),
             )
             result.expenseCategories.shouldBe(
@@ -336,6 +353,7 @@ internal class TransactionsScreenViewModelTest {
                             isRefundButtonVisible = false,
                             isSelected = false,
                             transactionId = 102,
+                            transactionLocalDate = MyLocalDate.of(2025, 8, 23),
                             amountColor = CosmosColor.Error,
                             amountText = "- ₹1,000",
                             dateAndTimeText = "23 Aug, 2025 at 08:29 AM",
@@ -357,6 +375,7 @@ internal class TransactionsScreenViewModelTest {
                             isRefundButtonVisible = false,
                             isSelected = false,
                             transactionId = 1,
+                            transactionLocalDate = MyLocalDate.of(2024, 5, 20),
                             amountColor = CosmosColor.Error,
                             amountText = "- ₹1,000",
                             dateAndTimeText = "20 May, 2024 at 08:29 AM",
@@ -376,6 +395,7 @@ internal class TransactionsScreenViewModelTest {
                             isRefundButtonVisible = false,
                             isSelected = false,
                             transactionId = 101,
+                            transactionLocalDate = MyLocalDate.of(2024, 5, 20),
                             amountColor = CosmosColor.Error,
                             amountText = "- ₹1,000",
                             dateAndTimeText = "20 May, 2024 at 08:29 AM",

@@ -16,6 +16,8 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.view_model
 
+import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.ArchiveAccountUseCase
+import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.UnarchiveAccountUseCase
 import app.cash.turbine.test
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.bottom_sheet.AccountsScreenBottomSheetType
 import com.makeappssimple.abhimanyu.finance.manager.android.test.TestDependencies
@@ -37,6 +39,8 @@ internal class AccountsScreenViewModelTest {
     fun setUp() {
         testDependencies = TestDependencies()
         accountsScreenViewModel = AccountsScreenViewModel(
+            archiveAccountUseCase = ArchiveAccountUseCase(testDependencies.accountRepository),
+            unarchiveAccountUseCase = UnarchiveAccountUseCase(testDependencies.accountRepository),
             navigationKit = testDependencies.navigationKit,
             coroutineScope = testDependencies.testScope.backgroundScope,
             deleteAccountByIdUseCase = testDependencies.deleteAccountByIdUseCase,

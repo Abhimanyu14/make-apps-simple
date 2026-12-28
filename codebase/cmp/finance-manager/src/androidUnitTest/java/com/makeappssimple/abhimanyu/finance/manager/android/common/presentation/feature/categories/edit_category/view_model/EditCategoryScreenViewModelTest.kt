@@ -20,10 +20,10 @@ package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
-import com.makeappssimple.abhimanyu.cosmos.design.system.android.resource.CosmosStringResource
+import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.edit_category.bottom_sheet.EditCategoryScreenBottomSheetType
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.edit_category.state.EditCategoryScreenTitleError
-import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.chip.ChipUIData
+import com.makeappssimple.abhimanyu.cosmos.design.system.components.chip.ChipUIData
 import com.makeappssimple.abhimanyu.finance.manager.android.test.TestDependencies
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
@@ -94,17 +94,17 @@ internal class EditCategoryScreenViewModelTest {
                 expected = listOf(
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "Income",
+                            value = "Income",
                         ),
                     ),
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "Expense",
+                            value = "Expense",
                         ),
                     ),
                     ChipUIData(
                         stringResource = CosmosStringResource.Text(
-                            text = "Investment",
+                            value = "Investment",
                         ),
                     ),
                 ),

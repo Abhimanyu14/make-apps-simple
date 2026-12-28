@@ -28,7 +28,7 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.data.database
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionSortOption
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionType
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 /**
@@ -42,7 +42,10 @@ internal class FakeTransactionDataDaoImpl(
     private val transactionForDao: TransactionForDao,
 ) : TransactionDataDao {
     override fun getAccountsInTransactionsFlow(): Flow<List<AccountEntity>> {
-        return accountDao.getAllAccountsFlow()
+        return combine(accountDao.getAllAccountsFlow(), transactionDao.getAllTransactionsFlow()) { accounts, transactions ->
+            val ids = transactions.flatMap { listOfNotNull(it.accountFromId, it.accountToId) }.toSet()
+            accounts.filter { it.id in ids }
+        }
     }
 
     override suspend fun getAllTransactionData(): List<TransactionDataEntity> {
@@ -75,11 +78,16 @@ internal class FakeTransactionDataDaoImpl(
     }
 
     override fun getCategoriesInTransactionsFlow(): Flow<List<CategoryEntity>> {
-        return emptyFlow()
+        return combine(categoryDao.getAllCategoriesFlow(), transactionDao.getAllTransactionsFlow()) { categories, transactions ->
+            val ids = transactions.mapNotNull { it.categoryId }.toSet()
+            categories.filter { it.id in ids }
+        }
     }
 
     override fun getOldestTransactionTimestampFlow(): Flow<Long?> {
-        return emptyFlow()
+        return transactionDao.getAllTransactionsFlow().map { transactions ->
+            transactions.minOfOrNull { it.transactionTimestamp }
+        }
     }
 
     override fun getRecentTransactionDataFlow(

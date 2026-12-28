@@ -18,17 +18,12 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.test
 
-import com.makeappssimple.abhimanyu.core.app_version.kit.AppVersionKit
-import com.makeappssimple.abhimanyu.core.app_version.kit.FakeAppVersionKitImpl
-import com.makeappssimple.abhimanyu.common.coroutines.test.TestCoroutineDispatcherProviderImpl
-import com.makeappssimple.abhimanyu.common.json_reader.JsonReaderKit
-import com.makeappssimple.abhimanyu.common.json_reader.fake.FakeJsonReaderKitImpl
-import com.makeappssimple.abhimanyu.common.json_writer.JsonWriterKit
-import com.makeappssimple.abhimanyu.common.json_writer.fake.FakeJsonWriterKitImpl
+import com.makeappssimple.abhimanyu.core.app.version.AppVersion
+import com.makeappssimple.abhimanyu.core.app.version.AppVersionKit
+import com.makeappssimple.abhimanyu.core.coroutines.test.TestCoroutineDispatcherProviderImpl
+import com.makeappssimple.abhimanyu.finance.manager.android.common.data.document.JsonDocumentStore
+import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.navigation.UriDecoder
 import com.makeappssimple.abhimanyu.core.log.kit.LogKit
-import com.makeappssimple.abhimanyu.core.log.kit.FakeLogKitImpl
-import com.makeappssimple.abhimanyu.common.uri_decoder.UriDecoder
-import com.makeappssimple.abhimanyu.common.uri_decoder.fake.FakeUriDecoderImpl
 import com.makeappssimple.abhimanyu.core.date.time.DateTimeKit
 import com.makeappssimple.abhimanyu.core.date.time.DateTimeKitImpl
 import com.makeappssimple.abhimanyu.finance.manager.android.common.data.alarm.AlarmKit
@@ -130,6 +125,9 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.use_case.GetDefaultAccountIdFlowUseCase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.navigation.NavigationKit
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.navigation.NavigationKitImpl
+import kotlinx.datetime.TimeZone
+import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -151,15 +149,29 @@ internal class TestDependencies {
 
     // region core dependencies
     val alarmKit: AlarmKit = FakeAlarmKitImpl()
-    val appVersionKit: AppVersionKit = FakeAppVersionKitImpl()
-    val dateTimeKit: DateTimeKit = DateTimeKitImpl()
-    val jsonReaderKit: JsonReaderKit = FakeJsonReaderKitImpl()
-    val jsonWriterKit: JsonWriterKit = FakeJsonWriterKitImpl()
-    val logKit: LogKit = FakeLogKitImpl()
+    val appVersionKit: AppVersionKit = object : AppVersionKit {
+        override fun getAppVersion(): AppVersion = AppVersion("1.2.3", 1)
+    }
+    val dateTimeKit: DateTimeKit = DateTimeKitImpl(
+        clock = object : Clock {
+            override fun now(): Instant = Instant.parse("2025-10-01T00:00:00Z")
+        },
+        systemDefaultTimeZone = TimeZone.of("Asia/Kolkata"),
+    )
+    val jsonDocumentStore: JsonDocumentStore = object : JsonDocumentStore {
+        override fun readJsonFromAssets(fileName: String): String? = null
+        override fun readJsonFromFile(uri: String): String? = null
+        override fun writeJsonToFile(uri: String, jsonString: String): Boolean = false
+    }
+    val logKit: LogKit = object : LogKit {
+        override fun logError(message: String, tag: String) = Unit
+    }
     val navigationKit: NavigationKit = NavigationKitImpl(
         coroutineScope = testScope.backgroundScope,
     )
-    val uriDecoder: UriDecoder = FakeUriDecoderImpl()
+    val uriDecoder: UriDecoder = object : UriDecoder {
+        override fun decode(string: String): String = string
+    }
     // endregion
 
     // region database
@@ -450,7 +462,7 @@ internal class TestDependencies {
     )
     val restoreDataUseCase = RestoreDataUseCase(
         financeManagerPreferencesRepository = financeManagerPreferencesRepository,
-        jsonReaderKit = jsonReaderKit,
+        jsonDocumentStore = jsonDocumentStore,
         logKit = logKit,
         transactionRepository = transactionRepository,
     )
@@ -461,7 +473,7 @@ internal class TestDependencies {
         getAllAccountsUseCase = getAllAccountsUseCase,
         getAllTransactionForValuesUseCase = getAllTransactionForValuesUseCase,
         getAllTransactionsUseCase = getAllTransactionsUseCase,
-        jsonWriterKit = jsonWriterKit,
+        jsonDocumentStore = jsonDocumentStore,
     )
     val recalculateTotalUseCase = RecalculateTotalUseCase(
         financeManagerPreferencesRepository = financeManagerPreferencesRepository,

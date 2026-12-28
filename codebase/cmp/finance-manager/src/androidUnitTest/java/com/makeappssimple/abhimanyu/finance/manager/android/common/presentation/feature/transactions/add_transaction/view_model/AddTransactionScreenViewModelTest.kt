@@ -33,8 +33,8 @@ import kotlinx.coroutines.cancel
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import java.time.LocalDate
-import java.time.LocalTime
+import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
+import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalTime
 
 internal class AddTransactionScreenViewModelTest {
     // region test setup
@@ -110,13 +110,13 @@ internal class AddTransactionScreenViewModelTest {
             result.transactionTypesForNewTransactionChipUIData.shouldBeEmpty()
             result.titleSuggestions.shouldBeEmpty()
             result.currentLocalDate.shouldBe(
-                expected = LocalDate.MIN,
+                expected = MyLocalDate.MIN,
             )
             result.transactionDate.shouldBe(
-                expected = LocalDate.MIN,
+                expected = MyLocalDate.MIN,
             )
             result.transactionTime.shouldBe(
-                expected = LocalTime.MIN,
+                expected = MyLocalTime.MIN,
             )
             result.amountErrorText.shouldBeNull()
             result.amountTextFieldState.text.toString().shouldBe(
