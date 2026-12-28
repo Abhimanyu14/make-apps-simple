@@ -16,6 +16,9 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.total_balance_card
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_total_balance_card_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_total_balance_card_view_balance
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,7 +48,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.Amount
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.COMPONENT_TOTAL_BALANCE_CARD
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.model.toDefaultString
 
@@ -118,11 +120,9 @@ private fun TotalBalanceCardUI(
             CosmosText(
                 modifier = Modifier
                     .fillMaxWidth(),
-                stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(
-                        template = FinanceManagerStrings.finance_manager_total_balance_card_title,
-                    ),
-                ),
+                stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_total_balance_card_title,
+        ),
                 style = CosmosAppTheme.typography.displaySmall
                     .copy(
                         color = CosmosAppTheme.colorScheme.onTertiary,
@@ -179,11 +179,9 @@ private fun TotalBalanceCardUI(
                 data = ChipUIData(
                     borderColor = CosmosAppTheme.colorScheme.onTertiary,
                     textColor = CosmosAppTheme.colorScheme.onTertiary,
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_total_balance_card_view_balance,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_total_balance_card_view_balance,
+        ),
                 ),
                 handleEvent = { event ->
                     when (event) {

@@ -16,7 +16,7 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.analysis
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.runtime.Immutable
 import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.feature.analysis.Filter
@@ -24,7 +24,7 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.
 @Immutable
 internal data class AnalysisFilterBottomSheetData(
     val selectedFilter: Filter,
-    @StringRes val headingTextStringResourceId: Int,
+    val headingTextStringResourceId: StringResource,
     val defaultEndLocalDate: MyLocalDate,
     val defaultStartLocalDate: MyLocalDate,
     val startOfCurrentMonthLocalDate: MyLocalDate,

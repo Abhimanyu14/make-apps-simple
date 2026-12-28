@@ -16,7 +16,24 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.transactions
 
-import androidx.annotation.StringRes
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_from_date
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_to_date
+
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_accounts
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_apply
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_clear
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_collapse_group
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_expand_group
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_expense_categories
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_income_categories
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_investment_categories
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_reset
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_transaction_date
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_transaction_for_values
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_filter_transaction_types
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
@@ -69,7 +86,6 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionFilter
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionFor
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionType
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.ui.util.minimumBottomSheetHeight
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.selection_group.MySelectionGroup
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.selection_group.MySelectionGroupData
@@ -183,7 +199,7 @@ internal fun TransactionsFiltersBottomSheetUI(
                 add(
                     TransactionsFiltersBottomSheetData(
                         data = TransactionFilterBottomSheetFilterGroupData(
-                            headingTextStringResourceId = R.string.finance_manager_bottom_sheet_transactions_filter_expense_categories,
+                            headingTextStringResourceId = Res.string.finance_manager_bottom_sheet_transactions_filter_expense_categories,
                             items = expenseCategories.map { category ->
                                 ChipUIData(
                                     stringResource = CosmosStringResource.Text(
@@ -207,7 +223,7 @@ internal fun TransactionsFiltersBottomSheetUI(
                 add(
                     TransactionsFiltersBottomSheetData(
                         data = TransactionFilterBottomSheetFilterGroupData(
-                            headingTextStringResourceId = R.string.finance_manager_bottom_sheet_transactions_filter_income_categories,
+                            headingTextStringResourceId = Res.string.finance_manager_bottom_sheet_transactions_filter_income_categories,
                             items = incomeCategories.map { category ->
                                 ChipUIData(
                                     stringResource = CosmosStringResource.Text(
@@ -231,7 +247,7 @@ internal fun TransactionsFiltersBottomSheetUI(
                 add(
                     TransactionsFiltersBottomSheetData(
                         data = TransactionFilterBottomSheetFilterGroupData(
-                            headingTextStringResourceId = R.string.finance_manager_bottom_sheet_transactions_filter_investment_categories,
+                            headingTextStringResourceId = Res.string.finance_manager_bottom_sheet_transactions_filter_investment_categories,
                             items = investmentCategories.map { category ->
                                 ChipUIData(
                                     stringResource = CosmosStringResource.Text(
@@ -255,7 +271,7 @@ internal fun TransactionsFiltersBottomSheetUI(
                 add(
                     TransactionsFiltersBottomSheetData(
                         data = TransactionFilterBottomSheetFilterGroupData(
-                            headingTextStringResourceId = R.string.finance_manager_bottom_sheet_transactions_filter_accounts,
+                            headingTextStringResourceId = Res.string.finance_manager_bottom_sheet_transactions_filter_accounts,
                             items = accounts.map { account ->
                                 ChipUIData(
                                     stringResource = CosmosStringResource.Text(
@@ -279,7 +295,7 @@ internal fun TransactionsFiltersBottomSheetUI(
                 add(
                     TransactionsFiltersBottomSheetData(
                         data = TransactionFilterBottomSheetFilterGroupData(
-                            headingTextStringResourceId = R.string.finance_manager_bottom_sheet_transactions_filter_transaction_for_values,
+                            headingTextStringResourceId = Res.string.finance_manager_bottom_sheet_transactions_filter_transaction_for_values,
                             items = transactionForValues.map { transactionFor ->
                                 ChipUIData(
                                     stringResource = CosmosStringResource.Text(
@@ -303,7 +319,7 @@ internal fun TransactionsFiltersBottomSheetUI(
                 add(
                     TransactionsFiltersBottomSheetData(
                         data = TransactionFilterBottomSheetFilterGroupData(
-                            headingTextStringResourceId = R.string.finance_manager_bottom_sheet_transactions_filter_transaction_types,
+                            headingTextStringResourceId = Res.string.finance_manager_bottom_sheet_transactions_filter_transaction_types,
                             items = transactionTypes.map { transactionType ->
                                 ChipUIData(
                                     stringResource = CosmosStringResource.Text(
@@ -374,7 +390,7 @@ internal fun TransactionsFiltersBottomSheetUI(
             item {
                 TransactionFilterBottomSheetDateFilter(
                     isExpanded = expandedItemsIndices[filters.lastIndex + 1],
-                    headingTextStringResourceId = R.string.finance_manager_bottom_sheet_transactions_filter_transaction_date,
+                    headingTextStringResourceId = Res.string.finance_manager_bottom_sheet_transactions_filter_transaction_date,
                     onClearButtonClick = {
                         fromDate = defaultMinDate
                         toDate = defaultMaxDate
@@ -421,11 +437,9 @@ internal fun TransactionsFiltersBottomSheetUI(
                 },
             ) {
                 CosmosText(
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_filter_reset,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_transactions_filter_reset,
+        ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )
             }
@@ -487,11 +501,9 @@ internal fun TransactionsFiltersBottomSheetUI(
                 },
             ) {
                 CosmosText(
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_filter_apply,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_transactions_filter_apply,
+        ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )
             }
@@ -504,7 +516,7 @@ internal fun TransactionsFiltersBottomSheetUI(
 internal fun TransactionFilterBottomSheetDateFilter(
     modifier: Modifier = Modifier,
     isExpanded: Boolean,
-    @StringRes headingTextStringResourceId: Int,
+    headingTextStringResourceId: StringResource,
     onClearButtonClick: () -> Unit,
     onExpandButtonClick: () -> Unit,
     minDate: MyLocalDate,
@@ -593,14 +605,12 @@ internal fun TransactionFilterBottomSheetDateFilter(
                     ),
             ) {
                 CosmosIconButton(
-                    onClickLabelStringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.fromResourceId(
-                            id = if (isExpanded) {
-                                R.string.finance_manager_bottom_sheet_transactions_filter_collapse_group
-                            } else {
-                                R.string.finance_manager_bottom_sheet_transactions_filter_expand_group
-                            },
-                        ),
+                    onClickLabelStringResource = CosmosStringResource.Id(
+                        resource = if (isExpanded) {
+                            Res.string.finance_manager_bottom_sheet_transactions_filter_collapse_group
+                        } else {
+                            Res.string.finance_manager_bottom_sheet_transactions_filter_expand_group
+                        },
                     ),
                     onClick = onExpandButtonClick,
                     modifier = Modifier
@@ -618,11 +628,9 @@ internal fun TransactionFilterBottomSheetDateFilter(
                         .weight(
                             weight = 1F,
                         ),
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.fromResourceId(
-                            id = headingTextStringResourceId,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = headingTextStringResourceId,
+        ),
                     style = CosmosAppTheme.typography.headlineLarge
                         .copy(
                             color = CosmosAppTheme.colorScheme.onBackground,
@@ -639,11 +647,9 @@ internal fun TransactionFilterBottomSheetDateFilter(
                     ),
             ) {
                 CosmosText(
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_filter_clear,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_transactions_filter_clear,
+        ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )
             }
@@ -668,7 +674,7 @@ internal fun TransactionFilterBottomSheetDateFilter(
                     data = CosmosReadOnlyTextFieldData(
                         value = fromDate.formattedDate(),
                         labelStringResource = CosmosStringResource.Text(
-                            value = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_filter_from_date,
+                            value = stringResource(resource = Res.string.finance_manager_bottom_sheet_transactions_filter_from_date),
                         ),
                     ),
                     handleEvent = { event ->
@@ -690,7 +696,7 @@ internal fun TransactionFilterBottomSheetDateFilter(
                     data = CosmosReadOnlyTextFieldData(
                         value = toDate.formattedDate(),
                         labelStringResource = CosmosStringResource.Text(
-                            value = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_filter_to_date,
+                            value = stringResource(resource = Res.string.finance_manager_bottom_sheet_transactions_filter_to_date),
                         ),
                     ),
                     handleEvent = { event ->
@@ -709,7 +715,7 @@ internal fun TransactionFilterBottomSheetDateFilter(
 @Composable
 private fun TransactionFilterBottomSheetFilterGroup(
     isExpanded: Boolean,
-    @StringRes headingTextStringResourceId: Int,
+    headingTextStringResourceId: StringResource,
     items: ImmutableList<ChipUIData>,
     selectedItemsIndices: ImmutableList<Int>,
     onClearButtonClick: () -> Unit,
@@ -749,14 +755,12 @@ private fun TransactionFilterBottomSheetFilterGroup(
                     ),
             ) {
                 CosmosIconButton(
-                    onClickLabelStringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.fromResourceId(
-                            id = if (isExpanded) {
-                                R.string.finance_manager_bottom_sheet_transactions_filter_collapse_group
-                            } else {
-                                R.string.finance_manager_bottom_sheet_transactions_filter_expand_group
-                            },
-                        ),
+                    onClickLabelStringResource = CosmosStringResource.Id(
+                        resource = if (isExpanded) {
+                            Res.string.finance_manager_bottom_sheet_transactions_filter_collapse_group
+                        } else {
+                            Res.string.finance_manager_bottom_sheet_transactions_filter_expand_group
+                        },
                     ),
                     onClick = onExpandButtonClick,
                     modifier = Modifier
@@ -774,11 +778,9 @@ private fun TransactionFilterBottomSheetFilterGroup(
                         .weight(
                             weight = 1F,
                         ),
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.fromResourceId(
-                            id = headingTextStringResourceId,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = headingTextStringResourceId,
+        ),
                     style = CosmosAppTheme.typography.headlineLarge
                         .copy(
                             color = CosmosAppTheme.colorScheme.onBackground,
@@ -795,11 +797,9 @@ private fun TransactionFilterBottomSheetFilterGroup(
                     ),
             ) {
                 CosmosText(
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_filter_clear,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_transactions_filter_clear,
+        ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )
             }

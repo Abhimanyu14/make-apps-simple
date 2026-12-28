@@ -18,6 +18,16 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.accounts.edit_account.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_account_balance_amount_value
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_account_clear_balance_amount_value
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_account_clear_minimum_account_balance_amount_value
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_account_clear_name
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_account_minimum_account_balance_amount_value
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_account_name
+import org.jetbrains.compose.resources.stringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_edit_account_appbar_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_edit_account_floating_action_button_content_description
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,7 +59,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.text_field.M
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.text_field.MyOutlinedTextFieldV2
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_ADD_OR_EDIT_ACCOUNT
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_ADD_OR_EDIT_ACCOUNT
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.edit_account.event.EditAccountScreenUIEvent
@@ -117,7 +126,7 @@ internal fun EditAccountScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_edit_account_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_edit_account_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(EditAccountScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },
@@ -181,20 +190,18 @@ internal fun EditAccountScreenUI(
                         isLoading = uiState.isLoading,
                         textFieldState = uiState.nameTextFieldState,
                         labelStringResource = CosmosStringResource.Text(
-                            value = FinanceManagerStrings.finance_manager_screen_add_or_edit_account_name,
+                            value = stringResource(resource = Res.string.finance_manager_screen_add_or_edit_account_name),
                         ),
                         trailingIconContentDescriptionStringResource = CosmosStringResource.Text(
-                            value = FinanceManagerStrings.finance_manager_screen_add_or_edit_account_clear_name,
+                            value = stringResource(resource = Res.string.finance_manager_screen_add_or_edit_account_clear_name),
                         ),
                         supportingText = if (uiState.visibilityData.nameTextFieldErrorText) {
                             {
                                 uiState.nameError.stringResourceId?.let { nameTextFieldErrorTextStringResourceId ->
                                     CosmosText(
-                                        stringResource = CosmosStringResource.Text(
-                                            value = FinanceManagerStrings.fromResourceId(
-                                                id = nameTextFieldErrorTextStringResourceId,
-                                            ),
-                                        ),
+                                        stringResource = CosmosStringResource.Id(
+            resource = nameTextFieldErrorTextStringResourceId,
+        ),
                                         style = CosmosAppTheme.typography.bodySmall
                                             .copy(
                                                 color = CosmosAppTheme.colorScheme.error,
@@ -246,8 +253,8 @@ internal fun EditAccountScreenUI(
                     data = MyOutlinedTextFieldDataV2(
                         isLoading = uiState.isLoading,
                         textFieldState = uiState.balanceAmountValueTextFieldState,
-                        labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_account_balance_amount_value),
-                        trailingIconContentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_account_clear_balance_amount_value),
+                        labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_account_balance_amount_value)),
+                        trailingIconContentDescriptionStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_account_clear_balance_amount_value)),
                         inputTransformation = AmountInputTransformation(),
                         outputTransformation = AmountOutputTransformation(),
                         keyboardActions = {
@@ -278,8 +285,8 @@ internal fun EditAccountScreenUI(
                     data = MyOutlinedTextFieldDataV2(
                         isLoading = uiState.isLoading,
                         textFieldState = uiState.minimumBalanceAmountValueTextFieldState,
-                        labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_account_minimum_account_balance_amount_value),
-                        trailingIconContentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_account_clear_minimum_account_balance_amount_value),
+                        labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_account_minimum_account_balance_amount_value)),
+                        trailingIconContentDescriptionStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_account_clear_minimum_account_balance_amount_value)),
                         inputTransformation = AmountInputTransformation(),
                         outputTransformation = AmountOutputTransformation(),
                         keyboardActions = {
@@ -307,11 +314,9 @@ internal fun EditAccountScreenUI(
                 data = CosmosSaveButtonData(
                     isEnabled = uiState.isCtaButtonEnabled,
                     isLoading = uiState.isLoading,
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_screen_edit_account_floating_action_button_content_description,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_edit_account_floating_action_button_content_description,
+        ),
                 ),
                 handleEvent = { event ->
                     when (event) {

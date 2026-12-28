@@ -18,6 +18,9 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.analysis.analysis.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_analysis_filter_transaction_date
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_analysis_appbar_title
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -69,7 +72,7 @@ internal fun AnalysisScreenUI(
                     AnalysisFilterBottomSheet(
                         data = AnalysisFilterBottomSheetData(
                             selectedFilter = uiState.selectedFilter,
-                            headingTextStringResourceId = R.string.finance_manager_bottom_sheet_analysis_filter_transaction_date,
+                            headingTextStringResourceId = Res.string.finance_manager_bottom_sheet_analysis_filter_transaction_date,
                             defaultEndLocalDate = uiState.defaultEndLocalDate,
                             defaultStartLocalDate = uiState.defaultStartLocalDate,
                             startOfCurrentMonthLocalDate = uiState.startOfCurrentMonthLocalDate,
@@ -99,7 +102,7 @@ internal fun AnalysisScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_analysis_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_analysis_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(AnalysisScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },

@@ -18,6 +18,12 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.home.home.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_home_appbar_settings
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_home_appbar_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_home_floating_action_button_content_description
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_home_overview_card_expense
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_home_overview_card_income
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,7 +47,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringRe
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosColor
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.Amount
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_HOME
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_HOME
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.home.home.event.HomeScreenUIEvent
@@ -84,14 +89,12 @@ internal fun HomeScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_home_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_home_appbar_title,
                 appBarActions = {
                     CosmosIconButton(
-                        onClickLabelStringResource = CosmosStringResource.Text(
-                            value = FinanceManagerStrings.get(
-                                template = FinanceManagerStrings.finance_manager_screen_home_appbar_settings,
-                            ),
-                        ),
+                        onClickLabelStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_home_appbar_settings,
+        ),
                         onClick = {
                             handleUIEvent(HomeScreenUIEvent.OnTopAppBarSettingsButtonClick)
                         },
@@ -109,11 +112,9 @@ internal fun HomeScreenUI(
                 modifier = Modifier
                     .cosmosNavigationBarsSpacer(),
                 iconResource = CosmosIcons.Add,
-                contentDescriptionStringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(
-                        template = FinanceManagerStrings.finance_manager_screen_home_floating_action_button_content_description,
-                    ),
-                ),
+                contentDescriptionStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_home_floating_action_button_content_description,
+        ),
                 onClick = {
                     handleUIEvent(HomeScreenUIEvent.OnFloatingActionButtonClick)
                 },
@@ -183,28 +184,24 @@ internal fun HomeScreenUI(
                         items = persistentListOf(
                             PieChartItemData(
                                 value = uiState.overviewCardData.income,
-                                stringResource = CosmosStringResource.Text(
-                                    value = FinanceManagerStrings.get(
-                                        template = FinanceManagerStrings.finance_manager_screen_home_overview_card_income,
-                                        args = listOf(
-                                            Amount(
-                                                value = uiState.overviewCardData.income.toLong(),
-                                            ).toDefaultString(),
-                                        ),
+                                stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_home_overview_card_income,
+                                    args = listOf(
+                                        Amount(
+                                            value = uiState.overviewCardData.income.toLong(),
+                                        ).toDefaultString(),
                                     ),
                                 ),
                                 color = CosmosColor.Tertiary,
                             ),
                             PieChartItemData(
                                 value = uiState.overviewCardData.expense,
-                                stringResource = CosmosStringResource.Text(
-                                    value = FinanceManagerStrings.get(
-                                        template = FinanceManagerStrings.finance_manager_screen_home_overview_card_expense,
-                                        args = listOf(
-                                            Amount(
-                                                value = uiState.overviewCardData.expense.toLong(),
-                                            ).toUnsignedString(),
-                                        ),
+                                stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_home_overview_card_expense,
+                                    args = listOf(
+                                        Amount(
+                                            value = uiState.overviewCardData.expense.toLong(),
+                                        ).toUnsignedString(),
                                     ),
                                 ),
                                 color = CosmosColor.Error,

@@ -16,6 +16,9 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.transaction_for.add_transaction_for.state
 
+import org.jetbrains.compose.resources.StringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_for_error_exists
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Stable
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.ui.base.ScreenUIState
@@ -35,10 +38,10 @@ internal sealed class AddTransactionForScreenTitleError {
         AddTransactionForScreenTitleError()
 }
 
-internal val AddTransactionForScreenTitleError.stringResourceId: Int?
+internal val AddTransactionForScreenTitleError.stringResourceId: StringResource?
     get() {
         return when (this) {
-            AddTransactionForScreenTitleError.TransactionForExists -> R.string.finance_manager_screen_add_or_edit_transaction_for_error_exists
+            AddTransactionForScreenTitleError.TransactionForExists -> Res.string.finance_manager_screen_add_or_edit_transaction_for_error_exists
             AddTransactionForScreenTitleError.None -> null
         }
     }

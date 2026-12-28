@@ -18,6 +18,8 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.settings.open_source_licenses.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_open_source_licenses_appbar_title
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -53,7 +55,7 @@ internal fun OpenSourceLicensesScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_open_source_licenses_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_open_source_licenses_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(OpenSourceLicensesScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },

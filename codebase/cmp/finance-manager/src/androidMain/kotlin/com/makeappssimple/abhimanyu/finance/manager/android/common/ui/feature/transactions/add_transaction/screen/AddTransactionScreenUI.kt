@@ -18,6 +18,20 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.transactions.add_transaction.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_category
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_clear_amount
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_clear_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_transaction_date
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_transaction_time
+import org.jetbrains.compose.resources.stringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_amount
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_add_transaction_failed
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_add_transaction_successful
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_amount_error_text
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_transaction_appbar_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_transaction_floating_action_button_content_description
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -61,7 +75,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.time_picker.
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.text
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_ADD_OR_EDIT_TRANSACTION
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_ADD_OR_EDIT_TRANSACTION
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.transactions.add_transaction.bottom_sheet.AddTransactionScreenBottomSheetType
@@ -102,16 +115,12 @@ internal fun AddTransactionScreenUI(
         state.focusManager.clearFocus()
     }
     val addTransactionFailedSnackbarText =
-        CosmosStringResource.Text(
-            value = FinanceManagerStrings.get(
-                template = FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_add_transaction_failed,
-            ),
+        CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_add_or_edit_transaction_add_transaction_failed,
         ).text
     val addTransactionSuccessfulSnackbarText =
-        CosmosStringResource.Text(
-            value = FinanceManagerStrings.get(
-                template = FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_add_transaction_successful,
-            ),
+        CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_add_or_edit_transaction_add_transaction_successful,
         ).text
 
     if (!uiState.isLoading) {
@@ -259,7 +268,7 @@ internal fun AddTransactionScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_add_transaction_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_add_transaction_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(AddTransactionScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },
@@ -368,21 +377,19 @@ internal fun AddTransactionScreenUI(
                 data = MyOutlinedTextFieldDataV2(
                     isLoading = uiState.isLoading,
                     textFieldState = uiState.amountTextFieldState,
-                    labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_amount),
-                    trailingIconContentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_clear_amount),
+                    labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_amount)),
+                    trailingIconContentDescriptionStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_clear_amount)),
                     supportingText = if (uiState.amountErrorText.isNotNullOrBlank()) {
                         {
                             AnimatedVisibility(
                                 visible = uiState.amountErrorText.isNotNullOrBlank(),
                             ) {
                                 CosmosText(
-                                    stringResource = CosmosStringResource.Text(
-                                        value = FinanceManagerStrings.get(
-                                            template = FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_amount_error_text,
-                                            args = listOf(
+                                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_add_or_edit_transaction_amount_error_text,
+            args = listOf(
                                                 uiState.amountErrorText,
-                                            ),
-                                        ),
+        ),
                                     ),
                                     style = CosmosAppTheme.typography.bodySmall.copy(
                                         color = CosmosAppTheme.colorScheme.error,
@@ -425,7 +432,7 @@ internal fun AddTransactionScreenUI(
                     data = CosmosReadOnlyTextFieldData(
                         isLoading = uiState.isLoading,
                         value = uiState.category?.title.orEmpty(),
-                        labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_category),
+                        labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_category)),
                     ),
                     handleEvent = { event ->
                         when (event) {
@@ -450,8 +457,8 @@ internal fun AddTransactionScreenUI(
                     data = MyOutlinedTextFieldDataV2(
                         isLoading = uiState.isLoading,
                         textFieldState = uiState.titleTextFieldState,
-                        labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_title),
-                        trailingIconContentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_clear_title),
+                        labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_title)),
+                        trailingIconContentDescriptionStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_clear_title)),
                         keyboardActions = {
                             clearFocus()
                         },
@@ -540,10 +547,8 @@ internal fun AddTransactionScreenUI(
                     data = CosmosReadOnlyTextFieldData(
                         isLoading = uiState.isLoading,
                         value = uiState.accountFrom?.name.orEmpty(),
-                        labelStringResource = CosmosStringResource.Text(
-                            FinanceManagerStrings.fromResourceId(
-                                uiState.accountFromText.stringResourceId,
-                            ),
+                        labelStringResource = CosmosStringResource.Id(
+                            resource = uiState.accountFromText.stringResourceId,
                         ),
                     ),
                     handleEvent = { event ->
@@ -569,10 +574,8 @@ internal fun AddTransactionScreenUI(
                     data = CosmosReadOnlyTextFieldData(
                         isLoading = uiState.isLoading,
                         value = uiState.accountTo?.name.orEmpty(),
-                        labelStringResource = CosmosStringResource.Text(
-                            FinanceManagerStrings.fromResourceId(
-                                uiState.accountToText.stringResourceId,
-                            ),
+                        labelStringResource = CosmosStringResource.Id(
+                            resource = uiState.accountToText.stringResourceId,
                         ),
                     ),
                     handleEvent = { event ->
@@ -595,7 +598,7 @@ internal fun AddTransactionScreenUI(
                 data = CosmosReadOnlyTextFieldData(
                     isLoading = uiState.isLoading,
                     value = uiState.transactionDate.formattedDate(),
-                    labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_transaction_date),
+                    labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_transaction_date)),
                 ),
                 handleEvent = { event ->
                     when (event) {
@@ -616,7 +619,7 @@ internal fun AddTransactionScreenUI(
                 data = CosmosReadOnlyTextFieldData(
                     isLoading = uiState.isLoading,
                     value = uiState.transactionTime.formattedTime(),
-                    labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_transaction_time),
+                    labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_transaction_time)),
                 ),
                 handleEvent = { event ->
                     when (event) {
@@ -635,11 +638,9 @@ internal fun AddTransactionScreenUI(
                 data = CosmosSaveButtonData(
                     isEnabled = uiState.isCtaButtonEnabled,
                     isLoading = uiState.isLoading,
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_screen_add_transaction_floating_action_button_content_description,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_add_transaction_floating_action_button_content_description,
+        ),
                 ),
                 handleEvent = { event ->
                     when (event) {

@@ -16,6 +16,9 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.analysis.analysis.components
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_analysis_filter_button_content_description
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -30,7 +33,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.action_butto
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.analysis.analysis.event.AnalysisScreenUIEvent
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.analysis.analysis.state.AnalysisScreenUIState
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.selection_group.MyHorizontalScrollingRadioGroup
@@ -82,7 +84,7 @@ internal fun AnalysisScreenHeader(
                 isIndicatorVisible = uiState.selectedFilter.areFiltersSelected(),
                 isLoading = uiState.isLoading,
                 iconResource = CosmosIcons.FilterAlt,
-                contentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_analysis_filter_button_content_description),
+                contentDescriptionStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_analysis_filter_button_content_description)),
             ),
             handleEvent = { event ->
                 when (event) {

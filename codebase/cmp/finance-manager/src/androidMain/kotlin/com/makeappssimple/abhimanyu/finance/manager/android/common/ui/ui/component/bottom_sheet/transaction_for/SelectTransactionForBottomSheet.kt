@@ -16,6 +16,8 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.transaction_for
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_select_transaction_for_title
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
@@ -46,7 +48,7 @@ internal fun SelectTransactionForBottomSheet(
     SelectTransactionForBottomSheetUI(
         modifier = modifier,
         data = SelectTransactionForListItemBottomSheetUIData(
-            titleTextStringResourceId = R.string.finance_manager_bottom_sheet_select_transaction_for_title,
+            titleTextStringResourceId = Res.string.finance_manager_bottom_sheet_select_transaction_for_title,
             data = data.transactionForValues
                 .map { transactionFor ->
                     TransactionForListItemDataAndEventHandler(

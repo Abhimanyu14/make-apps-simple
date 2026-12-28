@@ -18,7 +18,7 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.top_app_bar
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBarDefaults
@@ -33,12 +33,11 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringRe
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
 import com.makeappssimple.abhimanyu.cosmos.design.system.typealiases.ComposableContent
 import com.makeappssimple.abhimanyu.cosmos.design.system.typealiases.NullableComposableContent
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 
 @Composable
 internal fun MyTopAppBar(
     modifier: Modifier = Modifier,
-    @StringRes titleTextStringResourceId: Int,
+    titleTextStringResourceId: StringResource,
     onNavigationButtonClick: (() -> Unit)? = null,
     appBarActions: NullableComposableContent = null,
 ) {
@@ -49,10 +48,8 @@ internal fun MyTopAppBar(
     }
 
     MyTopAppBarUI(
-        titleStringResource = CosmosStringResource.Text(
-            value = FinanceManagerStrings.fromResourceId(
-                id = titleTextStringResourceId,
-            ),
+        titleStringResource = CosmosStringResource.Id(
+            resource = titleTextStringResourceId,
         ),
         modifier = modifier,
         appBarActions = appBarActions,

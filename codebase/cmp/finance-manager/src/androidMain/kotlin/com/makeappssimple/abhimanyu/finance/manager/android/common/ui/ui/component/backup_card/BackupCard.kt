@@ -16,6 +16,8 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.backup_card
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_backup_card
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -37,7 +39,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.extensions.cosmosShimme
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 
 @Composable
 internal fun BackupCard(
@@ -94,11 +95,9 @@ private fun BackupCardUI(
                 tint = CosmosAppTheme.colorScheme.onBackground,
             )
             CosmosText(
-                stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(
-                        template = FinanceManagerStrings.finance_manager_backup_card,
-                    ),
-                ),
+                stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_backup_card,
+        ),
                 style = CosmosAppTheme.typography.bodyLarge
                     .copy(
                         color = CosmosAppTheme.colorScheme.onBackground,

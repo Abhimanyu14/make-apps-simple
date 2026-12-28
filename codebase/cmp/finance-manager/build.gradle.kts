@@ -36,6 +36,12 @@ koinCompiler {
     userLogs = true
 }
 
+compose.resources {
+    publicResClass = false
+    packageOfResClass =
+        "com.makeappssimple.abhimanyu.library.finance.manager.resources"
+}
+
 kotlin {
     explicitApi()
 

@@ -16,12 +16,12 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.runtime.Immutable
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.listitem.accounts.AccountsListItemContentDataAndEventHandler
 
 @Immutable
 internal data class SelectAccountListItemBottomSheetUIData(
-    @StringRes val titleTextStringResourceId: Int = 0,
+    val titleTextStringResourceId: StringResource,
     val data: List<AccountsListItemContentDataAndEventHandler> = emptyList(),
 )

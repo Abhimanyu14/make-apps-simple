@@ -16,6 +16,8 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_select_account_title
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.orEmpty
@@ -34,7 +36,7 @@ internal fun SelectAccountBottomSheet(
     SelectAccountBottomSheetUI(
         modifier = modifier,
         data = SelectAccountListItemBottomSheetUIData(
-            titleTextStringResourceId = R.string.finance_manager_bottom_sheet_select_account_title,
+            titleTextStringResourceId = Res.string.finance_manager_bottom_sheet_select_account_title,
             data = data.accounts
                 .map { account ->
                     AccountsListItemContentDataAndEventHandler(

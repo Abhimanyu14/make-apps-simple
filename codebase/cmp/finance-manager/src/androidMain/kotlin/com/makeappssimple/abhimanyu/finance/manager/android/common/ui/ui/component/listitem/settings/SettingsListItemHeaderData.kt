@@ -16,9 +16,9 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.listitem.settings
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
 
 internal data class SettingsListItemHeaderData(
     override val type: SettingsListItemType = SettingsListItemType.Header,
-    @StringRes val textStringResourceId: Int,
+    val textStringResourceId: StringResource,
 ) : SettingsListItemData

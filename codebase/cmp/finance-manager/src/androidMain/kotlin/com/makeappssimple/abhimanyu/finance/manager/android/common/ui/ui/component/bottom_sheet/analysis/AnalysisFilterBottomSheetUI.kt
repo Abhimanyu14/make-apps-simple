@@ -16,6 +16,13 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.analysis
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_analysis_filter_from_date
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_analysis_filter_to_date
+import org.jetbrains.compose.resources.stringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_analysis_filter_apply
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_analysis_filter_clear
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_analysis_filter_reset
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,7 +48,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.text_field.C
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.text_field.MyReadOnlyTextField
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.selection_group.MyHorizontalScrollingSelectionGroup
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.selection_group.MyHorizontalScrollingSelectionGroupData
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.selection_group.MyHorizontalScrollingSelectionGroupEvent
@@ -121,11 +127,9 @@ internal fun AnalysisFilterBottomSheetUI(
                     .weight(
                         weight = 1F,
                     ),
-                stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.fromResourceId(
-                        id = data.headingTextStringResourceId,
-                    ),
-                ),
+                stringResource = CosmosStringResource.Id(
+            resource = data.headingTextStringResourceId,
+        ),
                 style = CosmosAppTheme.typography.headlineLarge
                     .copy(
                         color = CosmosAppTheme.colorScheme.onBackground,
@@ -136,11 +140,9 @@ internal fun AnalysisFilterBottomSheetUI(
                 onClick = onClearButtonClick,
             ) {
                 CosmosText(
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_clear,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_analysis_filter_clear,
+        ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )
             }
@@ -166,7 +168,7 @@ internal fun AnalysisFilterBottomSheetUI(
                 data = CosmosReadOnlyTextFieldData(
                     value = data.fromDateText,
                     labelStringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_from_date,
+                        value = stringResource(resource = Res.string.finance_manager_bottom_sheet_analysis_filter_from_date),
                     ),
                 ),
                 handleEvent = { event ->
@@ -188,7 +190,7 @@ internal fun AnalysisFilterBottomSheetUI(
                 data = CosmosReadOnlyTextFieldData(
                     value = data.toDateText,
                     labelStringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_to_date,
+                        value = stringResource(resource = Res.string.finance_manager_bottom_sheet_analysis_filter_to_date),
                     ),
                 ),
                 handleEvent = { event ->
@@ -239,11 +241,9 @@ internal fun AnalysisFilterBottomSheetUI(
                 onClick = onNegativeButtonClick,
             ) {
                 CosmosText(
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_reset,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_analysis_filter_reset,
+        ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )
             }
@@ -258,11 +258,9 @@ internal fun AnalysisFilterBottomSheetUI(
                 onClick = onPositiveButtonClick,
             ) {
                 CosmosText(
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_apply,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_analysis_filter_apply,
+        ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )
             }

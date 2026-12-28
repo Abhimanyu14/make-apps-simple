@@ -16,7 +16,7 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.analysis
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.runtime.Immutable
 import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
 
@@ -24,7 +24,7 @@ import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
 internal data class AnalysisFilterBottomSheetUIData(
     val isFromDatePickerDialogVisible: Boolean,
     val isToDatePickerDialogVisible: Boolean,
-    @StringRes val headingTextStringResourceId: Int,
+    val headingTextStringResourceId: StringResource,
     val fromDatePickerEndLocalDate: MyLocalDate,
     val fromDatePickerSelectedLocalDate: MyLocalDate,
     val fromDatePickerStartLocalDate: MyLocalDate,

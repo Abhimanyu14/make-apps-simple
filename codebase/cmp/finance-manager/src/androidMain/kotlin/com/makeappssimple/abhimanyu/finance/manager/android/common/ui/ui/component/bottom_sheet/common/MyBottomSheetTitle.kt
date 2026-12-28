@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.text.CosmosText
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 
 
 @Composable
@@ -42,10 +41,8 @@ internal fun MyBottomSheetTitle(
             .padding(
                 all = 16.dp,
             ),
-        stringResource = CosmosStringResource.Text(
-            value = FinanceManagerStrings.fromResourceId(
-                id = data.textStringResourceId,
-            ),
+        stringResource = CosmosStringResource.Id(
+            resource = data.textStringResourceId,
         ),
         style = CosmosAppTheme.typography.headlineLarge
             .copy(

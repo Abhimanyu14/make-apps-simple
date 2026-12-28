@@ -18,6 +18,12 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.categories.add_category.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_category_clear_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_category_title
+import org.jetbrains.compose.resources.stringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_category_appbar_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_category_floating_action_button_content_description
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -49,7 +55,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.text_field.M
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.text_field.MyOutlinedTextFieldV2
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_ADD_OR_EDIT_CATEGORY
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_ADD_OR_EDIT_CATEGORY
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.add_category.bottom_sheet.AddCategoryScreenBottomSheetType
@@ -140,7 +145,7 @@ internal fun AddCategoryScreenUI(
         },
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_add_category_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_add_category_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(AddCategoryScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },
@@ -224,17 +229,15 @@ internal fun AddCategoryScreenUI(
                     data = MyOutlinedTextFieldDataV2(
                         isLoading = uiState.isLoading,
                         textFieldState = uiState.titleTextFieldState,
-                        labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_category_title),
-                        trailingIconContentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_category_clear_title),
+                        labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_category_title)),
+                        trailingIconContentDescriptionStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_category_clear_title)),
                         supportingText = if (uiState.isSupportingTextVisible) {
                             {
                                 uiState.titleError.stringResourceId?.let { titleTextFieldErrorTextStringResourceId ->
                                     CosmosText(
-                                        stringResource = CosmosStringResource.Text(
-                                            value = FinanceManagerStrings.fromResourceId(
-                                                id = titleTextFieldErrorTextStringResourceId,
-                                            ),
-                                        ),
+                                        stringResource = CosmosStringResource.Id(
+            resource = titleTextFieldErrorTextStringResourceId,
+        ),
                                         style = CosmosAppTheme.typography.bodySmall.copy(
                                             color = CosmosAppTheme.colorScheme.error,
                                         ),
@@ -269,11 +272,9 @@ internal fun AddCategoryScreenUI(
                 data = CosmosSaveButtonData(
                     isEnabled = uiState.isCtaButtonEnabled.orFalse(),
                     isLoading = uiState.isLoading,
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_screen_add_category_floating_action_button_content_description,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_add_category_floating_action_button_content_description,
+        ),
                 ),
                 handleEvent = { event ->
                     when (event) {

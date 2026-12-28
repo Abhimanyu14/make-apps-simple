@@ -16,10 +16,10 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.view_transaction_section_header
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.runtime.Immutable
 
 @Immutable
 internal data class ViewTransactionSectionHeaderData(
-    @StringRes val textStringResourceId: Int,
+    val textStringResourceId: StringResource,
 )

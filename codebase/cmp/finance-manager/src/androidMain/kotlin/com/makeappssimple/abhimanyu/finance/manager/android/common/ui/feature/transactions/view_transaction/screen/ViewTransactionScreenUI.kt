@@ -18,6 +18,10 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.transactions.view_transaction.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_view_transaction_appbar_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_view_transaction_original_transaction
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_view_transaction_refund_transactions
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -98,7 +102,7 @@ internal fun ViewTransactionScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_view_transaction_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_view_transaction_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(ViewTransactionScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },
@@ -174,7 +178,7 @@ internal fun ViewTransactionScreenUI(
                 item {
                     ViewTransactionSectionHeader(
                         data = ViewTransactionSectionHeaderData(
-                            textStringResourceId = R.string.finance_manager_screen_view_transaction_original_transaction,
+                            textStringResourceId = Res.string.finance_manager_screen_view_transaction_original_transaction,
                         ),
                     )
                 }
@@ -232,7 +236,7 @@ internal fun ViewTransactionScreenUI(
                 item {
                     ViewTransactionSectionHeader(
                         data = ViewTransactionSectionHeaderData(
-                            textStringResourceId = R.string.finance_manager_screen_view_transaction_refund_transactions,
+                            textStringResourceId = Res.string.finance_manager_screen_view_transaction_refund_transactions,
                         )
                     )
                 }

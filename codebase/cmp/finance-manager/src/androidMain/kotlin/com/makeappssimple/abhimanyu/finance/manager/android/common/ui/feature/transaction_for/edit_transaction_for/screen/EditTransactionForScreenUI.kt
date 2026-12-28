@@ -18,6 +18,12 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.transaction_for.edit_transaction_for.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_for_clear_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_for_title
+import org.jetbrains.compose.resources.stringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_edit_transaction_for_appbar_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_edit_transaction_for_floating_action_button_content_description
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -46,7 +52,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.text_field.M
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.text_field.MyOutlinedTextFieldV2
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_ADD_OR_EDIT_TRANSACTION_FOR
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_ADD_OR_EDIT_TRANSACTION_FOR
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.transaction_for.edit_transaction_for.event.EditTransactionForScreenUIEvent
@@ -85,7 +90,7 @@ internal fun EditTransactionForScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_edit_transaction_for_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_edit_transaction_for_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(EditTransactionForScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },
@@ -110,16 +115,14 @@ internal fun EditTransactionForScreenUI(
                 data = MyOutlinedTextFieldDataV2(
                     isLoading = uiState.isLoading,
                     textFieldState = uiState.titleTextFieldState,
-                    labelStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_for_title),
-                    trailingIconContentDescriptionStringResource = CosmosStringResource.Text(FinanceManagerStrings.finance_manager_screen_add_or_edit_transaction_for_clear_title),
+                    labelStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_for_title)),
+                    trailingIconContentDescriptionStringResource = CosmosStringResource.Text(stringResource(resource = Res.string.finance_manager_screen_add_or_edit_transaction_for_clear_title)),
                     supportingText = {
                         uiState.titleError.stringResourceId?.let { titleTextFieldErrorTextStringResourceId ->
                             CosmosText(
-                                stringResource = CosmosStringResource.Text(
-                                    value = FinanceManagerStrings.fromResourceId(
-                                        id = titleTextFieldErrorTextStringResourceId,
-                                    ),
-                                ),
+                                stringResource = CosmosStringResource.Id(
+            resource = titleTextFieldErrorTextStringResourceId,
+        ),
                                 style = CosmosAppTheme.typography.bodySmall
                                     .copy(
                                         color = CosmosAppTheme.colorScheme.error,
@@ -157,11 +160,9 @@ internal fun EditTransactionForScreenUI(
                 data = CosmosSaveButtonData(
                     isEnabled = uiState.isCtaButtonEnabled.orFalse(),
                     isLoading = uiState.isLoading,
-                    stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(
-                            template = FinanceManagerStrings.finance_manager_screen_edit_transaction_for_floating_action_button_content_description,
-                        ),
-                    ),
+                    stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_edit_transaction_for_floating_action_button_content_description,
+        ),
                 ),
                 handleEvent = { event ->
                     when (event) {

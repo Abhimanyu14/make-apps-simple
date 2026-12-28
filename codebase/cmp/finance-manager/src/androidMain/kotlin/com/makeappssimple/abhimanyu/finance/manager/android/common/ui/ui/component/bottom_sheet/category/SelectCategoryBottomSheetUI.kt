@@ -16,6 +16,8 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.category
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_select_category_title
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.runtime.Composable
@@ -45,7 +47,7 @@ internal fun SelectCategoryBottomSheetUI(
     ) {
         MyBottomSheetTitle(
             data = MyBottomSheetTitleData(
-                textStringResourceId = R.string.finance_manager_bottom_sheet_select_category_title,
+                textStringResourceId = Res.string.finance_manager_bottom_sheet_select_category_title,
             )
         )
         CategoriesGrid(

@@ -16,7 +16,7 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.transactions
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.chip.ChipUIData
@@ -24,7 +24,7 @@ import kotlinx.collections.immutable.ImmutableList
 
 @Immutable
 internal data class TransactionFilterBottomSheetFilterGroupData(
-    @StringRes val headingTextStringResourceId: Int,
+    val headingTextStringResourceId: StringResource,
     val items: ImmutableList<ChipUIData>,
     val selectedItemsIndices: SnapshotStateList<Int>,
 )

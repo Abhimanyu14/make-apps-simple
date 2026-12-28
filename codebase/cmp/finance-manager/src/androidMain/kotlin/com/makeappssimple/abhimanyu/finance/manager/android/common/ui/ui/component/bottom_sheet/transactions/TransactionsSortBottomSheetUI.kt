@@ -16,6 +16,8 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.transactions
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_transactions_sort_title
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -59,7 +61,7 @@ internal fun TransactionsSortBottomSheetUI(
     ) {
         MyBottomSheetTitle(
             data = MyBottomSheetTitleData(
-                textStringResourceId = R.string.finance_manager_bottom_sheet_transactions_sort_title,
+                textStringResourceId = Res.string.finance_manager_bottom_sheet_transactions_sort_title,
             )
         )
         data.forEach { listItem ->

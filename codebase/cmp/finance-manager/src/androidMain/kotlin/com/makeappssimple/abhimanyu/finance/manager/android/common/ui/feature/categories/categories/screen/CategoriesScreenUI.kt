@@ -18,6 +18,11 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.categories.categories.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_categories_appbar_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_categories_floating_action_button_content_description
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_categories_set_default_category_failed
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_categories_set_default_category_successful
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.HorizontalPager
@@ -43,7 +48,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.text
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.TransactionType
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CATEGORIES
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_CATEGORIES
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.categories.bottom_sheet.CategoriesScreenBottomSheetType
@@ -85,16 +89,12 @@ internal fun CategoriesScreenUI(
     )
 
     val setDefaultCategoryFailedSnackbarText =
-        CosmosStringResource.Text(
-            value = FinanceManagerStrings.get(
-                template = FinanceManagerStrings.finance_manager_screen_categories_set_default_category_failed,
-            ),
+        CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_categories_set_default_category_failed,
         ).text
     val setDefaultCategorySuccessfulSnackbarText =
-        CosmosStringResource.Text(
-            value = FinanceManagerStrings.get(
-                template = FinanceManagerStrings.finance_manager_screen_categories_set_default_category_successful,
-            ),
+        CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_categories_set_default_category_successful,
         ).text
 
     LaunchedEffect(
@@ -229,7 +229,7 @@ internal fun CategoriesScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_categories_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_categories_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(CategoriesScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },
@@ -240,11 +240,9 @@ internal fun CategoriesScreenUI(
                 modifier = Modifier
                     .cosmosNavigationBarsSpacer(),
                 iconResource = CosmosIcons.Add,
-                contentDescriptionStringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(
-                        template = FinanceManagerStrings.finance_manager_screen_categories_floating_action_button_content_description,
-                    ),
-                ),
+                contentDescriptionStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_categories_floating_action_button_content_description,
+        ),
                 onClick = {
                     handleUIEvent(
                         CategoriesScreenUIEvent.OnFloatingActionButtonClick(

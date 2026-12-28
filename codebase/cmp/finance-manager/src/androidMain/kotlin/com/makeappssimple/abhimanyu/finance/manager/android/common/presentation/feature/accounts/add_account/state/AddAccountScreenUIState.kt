@@ -16,6 +16,9 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.add_account.state
 
+import org.jetbrains.compose.resources.StringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_account_error_account_exists
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Stable
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.chip.ChipUIData
@@ -43,10 +46,10 @@ internal sealed class AddAccountScreenNameError {
     data object None : AddAccountScreenNameError()
 }
 
-internal val AddAccountScreenNameError.stringResourceId: Int?
+internal val AddAccountScreenNameError.stringResourceId: StringResource?
     get() {
         return when (this) {
-            AddAccountScreenNameError.AccountExists -> R.string.finance_manager_screen_add_or_edit_account_error_account_exists
+            AddAccountScreenNameError.AccountExists -> Res.string.finance_manager_screen_add_or_edit_account_error_account_exists
             AddAccountScreenNameError.None -> null
         }
     }

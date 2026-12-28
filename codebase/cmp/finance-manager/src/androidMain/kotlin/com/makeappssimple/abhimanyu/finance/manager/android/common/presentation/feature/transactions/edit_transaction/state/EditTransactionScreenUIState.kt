@@ -16,6 +16,11 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.transactions.edit_transaction.state
 
+import org.jetbrains.compose.resources.StringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_account
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_account_from
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_transaction_account_to
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.text.input.TextFieldValue
 import com.makeappssimple.abhimanyu.core.date.time.models.MyLocalDate
@@ -69,11 +74,11 @@ internal sealed class AccountFromText {
     data object Account : AccountFromText()
 }
 
-internal val AccountFromText.stringResourceId: Int
+internal val AccountFromText.stringResourceId: StringResource
     get() {
         return when (this) {
-            AccountFromText.AccountFrom -> R.string.finance_manager_screen_add_or_edit_transaction_account_from
-            AccountFromText.Account -> R.string.finance_manager_screen_add_or_edit_transaction_account
+            AccountFromText.AccountFrom -> Res.string.finance_manager_screen_add_or_edit_transaction_account_from
+            AccountFromText.Account -> Res.string.finance_manager_screen_add_or_edit_transaction_account
         }
     }
 
@@ -82,10 +87,10 @@ internal sealed class AccountToText {
     data object Account : AccountToText()
 }
 
-internal val AccountToText.stringResourceId: Int
+internal val AccountToText.stringResourceId: StringResource
     get() {
         return when (this) {
-            AccountToText.AccountTo -> R.string.finance_manager_screen_add_or_edit_transaction_account_to
-            AccountToText.Account -> R.string.finance_manager_screen_add_or_edit_transaction_account
+            AccountToText.AccountTo -> Res.string.finance_manager_screen_add_or_edit_transaction_account_to
+            AccountToText.Account -> Res.string.finance_manager_screen_add_or_edit_transaction_account
         }
     }

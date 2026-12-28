@@ -18,6 +18,17 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.feature.accounts.accounts.screen
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_appbar_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_bottom_sheet_archive_message
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_bottom_sheet_archive_negative_button_text
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_bottom_sheet_archive_positive_button_text
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_bottom_sheet_archive_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_bottom_sheet_unarchive_message
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_bottom_sheet_unarchive_negative_button_text
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_bottom_sheet_unarchive_positive_button_text
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_bottom_sheet_unarchive_title
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_accounts_floating_action_button_content_description
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,7 +46,6 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.components.spacer.cosmo
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.spacer.cosmosNavigationBarsSpacer
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_ACCOUNTS
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.TestTags.SCREEN_CONTENT_ACCOUNTS
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.bottom_sheet.AccountsScreenBottomSheetType
@@ -90,26 +100,18 @@ internal fun AccountsScreenUI(
                 is AccountsScreenBottomSheetType.ArchiveConfirmation -> {
                     MyConfirmationBottomSheet(
                         data = MyConfirmationBottomSheetData(
-                            messageStringResource = CosmosStringResource.Text(
-                                value = FinanceManagerStrings.get(
-                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_archive_message,
-                                ),
-                            ),
-                            negativeButtonTextStringResource = CosmosStringResource.Text(
-                                value = FinanceManagerStrings.get(
-                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_archive_negative_button_text,
-                                ),
-                            ),
-                            positiveButtonTextStringResource = CosmosStringResource.Text(
-                                value = FinanceManagerStrings.get(
-                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_archive_positive_button_text,
-                                ),
-                            ),
-                            titleStringResource = CosmosStringResource.Text(
-                                value = FinanceManagerStrings.get(
-                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_archive_title,
-                                ),
-                            ),
+                            messageStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_bottom_sheet_archive_message,
+        ),
+                            negativeButtonTextStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_bottom_sheet_archive_negative_button_text,
+        ),
+                            positiveButtonTextStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_bottom_sheet_archive_positive_button_text,
+        ),
+                            titleStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_bottom_sheet_archive_title,
+        ),
                         ),
                         handleEvent = { event ->
                             when (event) {
@@ -164,26 +166,18 @@ internal fun AccountsScreenUI(
                 is AccountsScreenBottomSheetType.UnarchiveConfirmation -> {
                     MyConfirmationBottomSheet(
                         data = MyConfirmationBottomSheetData(
-                            messageStringResource = CosmosStringResource.Text(
-                                value = FinanceManagerStrings.get(
-                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_unarchive_message,
-                                ),
-                            ),
-                            negativeButtonTextStringResource = CosmosStringResource.Text(
-                                value = FinanceManagerStrings.get(
-                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_unarchive_negative_button_text,
-                                ),
-                            ),
-                            positiveButtonTextStringResource = CosmosStringResource.Text(
-                                value = FinanceManagerStrings.get(
-                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_unarchive_positive_button_text,
-                                ),
-                            ),
-                            titleStringResource = CosmosStringResource.Text(
-                                value = FinanceManagerStrings.get(
-                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_unarchive_title,
-                                ),
-                            ),
+                            messageStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_bottom_sheet_unarchive_message,
+        ),
+                            negativeButtonTextStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_bottom_sheet_unarchive_negative_button_text,
+        ),
+                            positiveButtonTextStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_bottom_sheet_unarchive_positive_button_text,
+        ),
+                            titleStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_bottom_sheet_unarchive_title,
+        ),
                         ),
                         handleEvent = { event ->
                             when (event) {
@@ -251,7 +245,7 @@ internal fun AccountsScreenUI(
         snackbarHostState = state.snackbarHostState,
         topBar = {
             MyTopAppBar(
-                titleTextStringResourceId = R.string.finance_manager_screen_accounts_appbar_title,
+                titleTextStringResourceId = Res.string.finance_manager_screen_accounts_appbar_title,
                 onNavigationButtonClick = {
                     handleUIEvent(AccountsScreenUIEvent.OnTopAppBarNavigationButtonClick)
                 },
@@ -262,11 +256,9 @@ internal fun AccountsScreenUI(
                 modifier = Modifier
                     .cosmosNavigationBarsSpacer(),
                 iconResource = CosmosIcons.Add,
-                contentDescriptionStringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(
-                        template = FinanceManagerStrings.finance_manager_screen_accounts_floating_action_button_content_description,
-                    ),
-                ),
+                contentDescriptionStringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_screen_accounts_floating_action_button_content_description,
+        ),
                 onClick = {
                     handleUIEvent(AccountsScreenUIEvent.OnFloatingActionButtonClick)
                 },

@@ -16,10 +16,10 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.common
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.runtime.Immutable
 
 @Immutable
 internal data class MyBottomSheetTitleData(
-    @StringRes val textStringResourceId: Int,
+    val textStringResourceId: StringResource,
 )

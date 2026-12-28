@@ -16,6 +16,9 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.categories.edit_category.state
 
+import org.jetbrains.compose.resources.StringResource
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_screen_add_or_edit_category_error_category_exists
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Stable
 import com.makeappssimple.abhimanyu.cosmos.design.system.components.chip.ChipUIData
@@ -44,10 +47,10 @@ internal sealed class EditCategoryScreenTitleError {
     data object None : EditCategoryScreenTitleError()
 }
 
-internal val EditCategoryScreenTitleError.stringResourceId: Int?
+internal val EditCategoryScreenTitleError.stringResourceId: StringResource?
     get() {
         return when (this) {
-            EditCategoryScreenTitleError.CategoryExists -> R.string.finance_manager_screen_add_or_edit_category_error_category_exists
+            EditCategoryScreenTitleError.CategoryExists -> Res.string.finance_manager_screen_add_or_edit_category_error_category_exists
             EditCategoryScreenTitleError.None -> null
         }
     }

@@ -16,10 +16,13 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.category
 
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_category_menu_delete
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_category_menu_edit
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_category_menu_set_as_default_category
 import androidx.compose.runtime.Composable
 import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
 import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
-import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.FinanceManagerStrings
 import kotlinx.collections.immutable.toImmutableList
 
 @Composable
@@ -34,11 +37,9 @@ internal fun CategoryMenuBottomSheet(
         items.add(
             CategoryMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Edit,
-                stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(
-                        template = FinanceManagerStrings.finance_manager_bottom_sheet_category_menu_edit,
-                    ),
-                ),
+                stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_category_menu_edit,
+        ),
                 onClick = onEditClick,
             )
         )
@@ -47,11 +48,9 @@ internal fun CategoryMenuBottomSheet(
         items.add(
             CategoryMenuBottomSheetItemData(
                 iconResource = CosmosIcons.CheckCircle,
-                stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(
-                        template = FinanceManagerStrings.finance_manager_bottom_sheet_category_menu_set_as_default_category,
-                    ),
-                ),
+                stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_category_menu_set_as_default_category,
+        ),
                 onClick = onSetAsDefaultClick,
             )
         )
@@ -60,11 +59,9 @@ internal fun CategoryMenuBottomSheet(
         items.add(
             CategoryMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Delete,
-                stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(
-                        template = FinanceManagerStrings.finance_manager_bottom_sheet_category_menu_delete,
-                    ),
-                ),
+                stringResource = CosmosStringResource.Id(
+            resource = Res.string.finance_manager_bottom_sheet_category_menu_delete,
+        ),
                 onClick = onDeleteClick,
             )
         )
