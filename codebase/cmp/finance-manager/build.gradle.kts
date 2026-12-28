@@ -119,6 +119,7 @@ kotlin {
 
         androidMain {
             dependencies {
+                implementation(project(":core:build-config"))
                 implementation(project(":core:json"))
                 implementation(project(":core:uri"))
                 implementation(libs.compose.ui.tooling.preview)
@@ -153,6 +154,10 @@ kotlin {
             kotlin.srcDir("src/androidInstrumentedTest/java")
             dependencies {
                 implementation(kotlin("test-junit"))
+                implementation(project(":core:app-version"))
+                implementation(project(":core:build-config"))
+                implementation(libs.koin.android)
+                implementation(libs.koin.core)
                 implementation(libs.test.androidx.core)
                 implementation(libs.test.androidx.ext.junit)
                 implementation(libs.test.androidx.runner)
