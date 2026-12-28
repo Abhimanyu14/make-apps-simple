@@ -26,8 +26,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
-import com.makeappssimple.abhimanyu.finance.manager.android.platform.core.document.CreateJsonDocument
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.constants.MimeTypeConstants
+import com.makeappssimple.abhimanyu.finance.manager.android.platform.core.document.CreateJsonDocument
 
 @Composable
 internal actual fun rememberCreateDocument(
@@ -36,34 +36,75 @@ internal actual fun rememberCreateDocument(
 ): () -> Unit {
     val launcher = rememberLauncherForActivityResult(
         contract = CreateJsonDocument(getCurrentFormattedDateAndTime),
-    ) { uri -> uri?.let { onCreated(it.toString()) } }
-    return remember(launcher) { { launcher.launch(MimeTypeConstants.JSON) } }
+    ) { uri ->
+        uri?.let {
+            onCreated(it.toString())
+        }
+    }
+    return remember(
+        key1 = launcher,
+    ) { { launcher.launch(MimeTypeConstants.JSON) } }
 }
 
 @Composable
 internal actual fun rememberOpenDocument(onOpened: (String) -> Unit): () -> Unit {
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let { onOpened(it.toString()) }
+    val launcher =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            uri?.let { onOpened(it.toString()) }
+        }
+    return remember(
+        key1 = launcher,
+    ) {
+        {
+            launcher.launch(
+                input = arrayOf(
+                    MimeTypeConstants.JSON,
+                ),
+            )
+        }
     }
-    return remember(launcher) { { launcher.launch(arrayOf(MimeTypeConstants.JSON)) } }
 }
 
 @Composable
-internal actual fun rememberNotificationPermission(onGranted: () -> Unit): NotificationPermission {
+internal actual fun rememberNotificationPermission(
+    onGranted: () -> Unit,
+): NotificationPermission {
     val context = LocalContext.current
-    val granted = Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(
-        context, Manifest.permission.POST_NOTIFICATIONS,
-    ) == PackageManager.PERMISSION_GRANTED
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
-        if (allowed) onGranted()
+    val granted =
+        Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.POST_NOTIFICATIONS,
+        ) == PackageManager.PERMISSION_GRANTED
+    val launcher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { allowed ->
+        if (allowed) {
+            onGranted()
+        }
     }
-    return NotificationPermission(granted.not()) {
-        if (Build.VERSION.SDK_INT >= 33) launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+    return NotificationPermission(
+        shouldRequest = granted.not(),
+    ) {
+        if (Build.VERSION.SDK_INT >= 33) {
+            launcher.launch(
+                input = Manifest.permission.POST_NOTIFICATIONS,
+            )
+        }
     }
 }
 
 @Composable
 internal actual fun rememberPlatformMessage(): (String) -> Unit {
     val context = LocalContext.current
-    return remember(context) { { message -> Toast.makeText(context, message, Toast.LENGTH_SHORT).show() } }
+    return remember(
+        key1 = context,
+    ) {
+        { message ->
+            Toast.makeText(
+                context,
+                message,
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
+    }
 }

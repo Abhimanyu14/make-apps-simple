@@ -17,5 +17,7 @@
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.navigation
 
 internal interface UriDecoder {
-    fun decode(string: String): String
+    fun decode(
+        string: String,
+    ): String
 }

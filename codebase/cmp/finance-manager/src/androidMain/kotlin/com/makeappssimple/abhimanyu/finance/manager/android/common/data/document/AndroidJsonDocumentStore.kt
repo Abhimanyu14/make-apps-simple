@@ -16,20 +16,43 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.data.document
 
-import android.net.Uri
+import androidx.core.net.toUri
 import com.makeappssimple.abhimanyu.core.json.kit.JsonReaderKit
 import com.makeappssimple.abhimanyu.core.json.kit.JsonWriterKit
 import org.koin.core.annotation.Single
 
-@Single(binds = [JsonDocumentStore::class])
+@Single(
+    binds = [
+        JsonDocumentStore::class,
+    ],
+)
 internal class AndroidJsonDocumentStore(
     private val reader: JsonReaderKit,
     private val writer: JsonWriterKit,
 ) : JsonDocumentStore {
-    override fun readJsonFromAssets(fileName: String): String? = reader.readJsonFromAssets(fileName)
+    override fun readJsonFromAssets(
+        fileName: String,
+    ): String? {
+        return reader.readJsonFromAssets(
+            fileName = fileName,
+        )
+    }
 
-    override fun readJsonFromFile(uri: String): String? = reader.readJsonFromFile(Uri.parse(uri))
+    override fun readJsonFromFile(
+        uri: String,
+    ): String? {
+        return reader.readJsonFromFile(
+            uri = uri.toUri(),
+        )
+    }
 
-    override fun writeJsonToFile(uri: String, jsonString: String): Boolean =
-        writer.writeJsonToFile(jsonString = jsonString, uri = Uri.parse(uri))
+    override fun writeJsonToFile(
+        uri: String,
+        jsonString: String,
+    ): Boolean {
+        return writer.writeJsonToFile(
+            jsonString = jsonString,
+            uri = uri.toUri(),
+        )
+    }
 }

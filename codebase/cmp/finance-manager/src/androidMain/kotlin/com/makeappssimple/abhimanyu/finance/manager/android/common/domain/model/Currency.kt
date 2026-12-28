@@ -16,7 +16,10 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model
 
-import java.util.Currency as JavaCurrency
+import java.util.Currency
 
-internal actual fun currencySymbol(currencyCode: String): String =
-    JavaCurrency.getInstance(currencyCode).symbol
+internal actual fun currencySymbol(
+    currencyCode: String,
+): String {
+    return Currency.getInstance(currencyCode).symbol
+}

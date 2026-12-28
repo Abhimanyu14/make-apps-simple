@@ -23,7 +23,14 @@ import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import com.mikepenz.aboutlibraries.ui.compose.rememberLibraries
 
 @Composable
-internal actual fun PlatformLibrariesContent(modifier: Modifier) {
-    val libraries by rememberLibraries { "" }
-    LibrariesContainer(libraries = libraries, modifier = modifier)
+internal actual fun PlatformLibrariesContent(
+    modifier: Modifier,
+) {
+    val libraries by rememberLibraries {
+        ""
+    }
+    LibrariesContainer(
+        libraries = libraries,
+        modifier = modifier,
+    )
 }

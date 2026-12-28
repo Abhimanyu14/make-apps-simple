@@ -16,12 +16,22 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.navigation
 
-import com.makeappssimple.abhimanyu.core.uri.kit.UriDecoder as CoreUriDecoder
 import org.koin.core.annotation.Single
+import com.makeappssimple.abhimanyu.core.uri.kit.UriDecoder as CoreUriDecoder
 
-@Single(binds = [UriDecoder::class])
+@Single(
+    binds = [
+        UriDecoder::class,
+    ],
+)
 internal class AndroidUriDecoder(
     private val decoder: CoreUriDecoder,
 ) : UriDecoder {
-    override fun decode(string: String): String = decoder.decode(string)
+    override fun decode(
+        string: String,
+    ): String {
+        return decoder.decode(
+            string = string,
+        )
+    }
 }
