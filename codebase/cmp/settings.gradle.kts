@@ -74,3 +74,4 @@ include(":cosmos-design-system-catalog:shared")
 include(":cosmos-design-system-catalog:web-app")
 include(":core:build-config")
 include(":finance-manager")
+

@@ -32,17 +32,17 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.common.
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.scaffold.MyScaffold
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.top_app_bar.MyTopAppBar
 import com.makeappssimple.abhimanyu.library.finance.manager.android.R
-import com.mikepenz.aboutlibraries.ui.compose.android.rememberLibraries
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
+import com.mikepenz.aboutlibraries.ui.compose.rememberLibraries
 
 @Composable
 internal fun OpenSourceLicensesScreenUI(
     state: CommonScreenUIState = rememberCommonScreenUIState(),
     handleUIEvent: (uiEvent: OpenSourceLicensesScreenUIEvent) -> Unit = {},
 ) {
-    val libraries by rememberLibraries(
-        resId = R.raw.aboutlibraries,
-    )
+    val libraries by rememberLibraries {
+        ""
+    }
 
     MyScaffold(
         modifier = Modifier
