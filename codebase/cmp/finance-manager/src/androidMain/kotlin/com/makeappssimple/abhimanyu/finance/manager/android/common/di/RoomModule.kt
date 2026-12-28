@@ -18,6 +18,7 @@ package com.makeappssimple.abhimanyu.finance.manager.android.common.di
 
 import android.content.Context
 import com.makeappssimple.abhimanyu.core.coroutines.CoroutineDispatcherProvider
+import com.makeappssimple.abhimanyu.finance.manager.android.common.data.database.local.database.AndroidFinanceManagerDatabaseFactory
 import com.makeappssimple.abhimanyu.finance.manager.android.common.data.database.local.database.FinanceManagerRoomDatabase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.data.database.local.database.InitialDatabasePopulator
 import org.koin.core.annotation.Configuration
@@ -35,7 +36,7 @@ internal class RoomModule {
         initialDatabasePopulator: InitialDatabasePopulator,
         coroutineDispatcherProvider: CoroutineDispatcherProvider,
     ): FinanceManagerRoomDatabase {
-        return FinanceManagerRoomDatabase.getDatabase(
+        return AndroidFinanceManagerDatabaseFactory.getDatabase(
             context = context,
             coroutineDispatcherProvider = coroutineDispatcherProvider,
             initialDatabasePopulator = initialDatabasePopulator,

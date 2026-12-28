@@ -26,8 +26,8 @@ import com.makeappssimple.abhimanyu.composeemojipicker.Emoji
 import com.makeappssimple.abhimanyu.core.kotlin.extensions.capitalizeWords
 
 @Composable
-internal fun EditCategorySelectEmojiBottomSheet(
-    searchTextFieldState: TextFieldState = TextFieldState(),
+internal actual fun EditCategorySelectEmojiBottomSheet(
+    searchTextFieldState: TextFieldState,
     resetBottomSheetType: () -> Unit,
     updateEmoji: (updatedEmoji: String) -> Unit,
 ) {
