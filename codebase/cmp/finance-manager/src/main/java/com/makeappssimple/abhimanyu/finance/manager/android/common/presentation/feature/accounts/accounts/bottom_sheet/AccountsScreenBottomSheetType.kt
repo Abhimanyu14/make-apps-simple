@@ -19,14 +19,18 @@ package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.ui.base.ScreenBottomSheetType
 
 internal sealed class AccountsScreenBottomSheetType : ScreenBottomSheetType {
+    data object ArchiveConfirmation : AccountsScreenBottomSheetType()
     data object DeleteConfirmation : AccountsScreenBottomSheetType()
     data object None : AccountsScreenBottomSheetType()
     data object SetAsDefaultConfirmation : AccountsScreenBottomSheetType()
+    data object UnarchiveConfirmation : AccountsScreenBottomSheetType()
 
     data class Menu(
+        val isArchiveVisible: Boolean = false,
         val isDeleteVisible: Boolean,
         val isEditVisible: Boolean,
         val isSetAsDefaultVisible: Boolean,
+        val isUnarchiveVisible: Boolean = false,
         val accountId: Int,
     ) : AccountsScreenBottomSheetType()
 }

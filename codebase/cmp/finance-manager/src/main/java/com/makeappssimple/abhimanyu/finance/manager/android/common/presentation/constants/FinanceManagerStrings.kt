@@ -24,11 +24,31 @@ internal object FinanceManagerStrings {
         "More Options"
     const val finance_manager_app_name: String = "Finance Manager"
     const val finance_manager_backup_card: String = "Backup data"
+    const val finance_manager_bottom_sheet_accounts_menu_archive: String =
+        "Archive"
     const val finance_manager_bottom_sheet_accounts_menu_delete: String =
         "Delete"
     const val finance_manager_bottom_sheet_accounts_menu_edit: String = "Edit"
     const val finance_manager_bottom_sheet_accounts_menu_set_as_default_account: String =
         "Set as default Account"
+    const val finance_manager_bottom_sheet_accounts_menu_unarchive: String =
+        "Unarchive"
+    const val finance_manager_screen_accounts_bottom_sheet_archive_message: String =
+        "Are you sure you want to archive this account?"
+    const val finance_manager_screen_accounts_bottom_sheet_archive_negative_button_text: String =
+        "Cancel"
+    const val finance_manager_screen_accounts_bottom_sheet_archive_positive_button_text: String =
+        "Archive"
+    const val finance_manager_screen_accounts_bottom_sheet_archive_title: String =
+        "Archive Account"
+    const val finance_manager_screen_accounts_bottom_sheet_unarchive_message: String =
+        "Are you sure you want to unarchive this account?"
+    const val finance_manager_screen_accounts_bottom_sheet_unarchive_negative_button_text: String =
+        "Cancel"
+    const val finance_manager_screen_accounts_bottom_sheet_unarchive_positive_button_text: String =
+        "Unarchive"
+    const val finance_manager_screen_accounts_bottom_sheet_unarchive_title: String =
+        "Unarchive Account"
     const val finance_manager_bottom_sheet_analysis_filter_apply: String =
         "Apply"
     const val finance_manager_bottom_sheet_analysis_filter_clear: String =

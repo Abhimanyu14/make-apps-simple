@@ -41,7 +41,9 @@ internal fun TransactionsMenuBottomSheet(
             element = TransactionsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.ContentCopy,
                 stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_duplicate_transaction),
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_duplicate_transaction,
+                    ),
                 ),
                 onClick = {
                     handleEvent(TransactionsMenuBottomSheetEvent.OnDuplicateTransactionClick)
@@ -53,7 +55,9 @@ internal fun TransactionsMenuBottomSheet(
         element = TransactionsMenuBottomSheetItemData(
             iconResource = CosmosIcons.Edit,
             stringResource = CosmosStringResource.Text(
-                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_update_transaction_for),
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_update_transaction_for,
+                ),
             ),
             onClick = {
                 handleEvent(TransactionsMenuBottomSheetEvent.OnUpdateTransactionForClick)
@@ -64,7 +68,9 @@ internal fun TransactionsMenuBottomSheet(
         element = TransactionsMenuBottomSheetItemData(
             iconResource = CosmosIcons.Checklist,
             stringResource = CosmosStringResource.Text(
-                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_select_all_transactions),
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_bottom_sheet_transactions_menu_select_all_transactions,
+                ),
             ),
             onClick = {
                 handleEvent(TransactionsMenuBottomSheetEvent.OnSelectAllTransactionsClick)

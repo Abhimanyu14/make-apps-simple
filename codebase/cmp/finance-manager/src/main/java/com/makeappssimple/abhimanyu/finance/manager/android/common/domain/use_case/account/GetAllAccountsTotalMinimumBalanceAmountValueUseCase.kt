@@ -28,7 +28,9 @@ internal class GetAllAccountsTotalMinimumBalanceAmountValueUseCase(
 ) {
     operator fun invoke(): Flow<Long> {
         return accountRepository.getAllAccountsFlow().map {
-            it.sumOf { account ->
+            it.filter { account ->
+                !account.isArchived
+            }.sumOf { account ->
                 account.minimumAccountBalanceAmount?.value.orZero()
             }
         }

@@ -24,12 +24,16 @@ import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 internal fun AccountsMenuBottomSheet(
+    isArchiveVisible: Boolean = false,
     isDeleteVisible: Boolean,
     isEditVisible: Boolean,
     isSetAsDefaultVisible: Boolean,
+    isUnarchiveVisible: Boolean = false,
+    onArchiveClick: () -> Unit = {},
     onDeleteClick: () -> Unit,
     onEditClick: () -> Unit,
     onSetAsDefaultClick: () -> Unit,
+    onUnarchiveClick: () -> Unit = {},
 ) {
     val items = mutableListOf<AccountsMenuBottomSheetItemData>()
     if (isEditVisible) {
@@ -37,7 +41,9 @@ internal fun AccountsMenuBottomSheet(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Edit,
                 stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_edit),
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_edit,
+                    ),
                 ),
                 onClick = onEditClick,
             )
@@ -48,9 +54,37 @@ internal fun AccountsMenuBottomSheet(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.CheckCircle,
                 stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_set_as_default_account),
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_set_as_default_account,
+                    ),
                 ),
                 onClick = onSetAsDefaultClick,
+            )
+        )
+    }
+    if (isArchiveVisible) {
+        items.add(
+            AccountsMenuBottomSheetItemData(
+                iconResource = CosmosIcons.Archive,
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_archive,
+                    ),
+                ),
+                onClick = onArchiveClick,
+            )
+        )
+    }
+    if (isUnarchiveVisible) {
+        items.add(
+            AccountsMenuBottomSheetItemData(
+                iconResource = CosmosIcons.Unarchive,
+                stringResource = CosmosStringResource.Text(
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_unarchive,
+                    ),
+                ),
+                onClick = onUnarchiveClick,
             )
         )
     }
@@ -59,7 +93,9 @@ internal fun AccountsMenuBottomSheet(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Delete,
                 stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_delete),
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_bottom_sheet_accounts_menu_delete,
+                    ),
                 ),
                 onClick = onDeleteClick,
             )

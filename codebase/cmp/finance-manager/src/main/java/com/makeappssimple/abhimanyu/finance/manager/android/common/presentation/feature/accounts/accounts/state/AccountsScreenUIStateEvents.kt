@@ -23,11 +23,13 @@ import kotlinx.coroutines.Job
 
 @Immutable
 internal data class AccountsScreenUIStateEvents(
+    val archiveAccount: () -> Job,
     val deleteAccount: () -> Job,
     val navigateToAddAccountScreen: () -> Job,
     val navigateToEditAccountScreen: (accountId: Int) -> Job,
     val navigateUp: () -> Job,
     val resetScreenBottomSheetType: () -> Job,
+    val unarchiveAccount: () -> Job,
     val updateClickedItemId: (Int?) -> Job,
     val updateDefaultAccountIdInDataStore: () -> Job,
     val updateScreenBottomSheetType: (AccountsScreenBottomSheetType) -> Job,

@@ -50,7 +50,9 @@ internal fun MyDefaultTag(
                 vertical = MyDefaultTagConstants.paddingVertical,
             ),
         stringResource = CosmosStringResource.Text(
-            value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_default_tag),
+            value = FinanceManagerStrings.get(
+                template = FinanceManagerStrings.finance_manager_default_tag,
+            ),
         ),
         style = CosmosAppTheme.typography.labelSmall
             .copy(

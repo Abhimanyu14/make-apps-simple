@@ -81,6 +81,7 @@ internal fun AccountEntity.updateBalanceAmount(
 internal fun AccountEntity.asExternalModel(): Account {
     return Account(
         balanceAmount = balanceAmount.asExternalModel(),
+        isArchived = isArchived,
         id = id,
         type = type,
         minimumAccountBalanceAmount = minimumAccountBalanceAmount?.asExternalModel(),

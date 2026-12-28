@@ -27,6 +27,16 @@ internal class AccountsScreenUIEventHandler internal constructor(
         uiEvent: AccountsScreenUIEvent,
     ) {
         when (uiEvent) {
+            is AccountsScreenUIEvent.OnAccountsArchiveConfirmationBottomSheet.NegativeButtonClick -> {
+                uiStateEvents.resetScreenBottomSheetType()
+                uiStateEvents.updateClickedItemId(null)
+            }
+
+            is AccountsScreenUIEvent.OnAccountsArchiveConfirmationBottomSheet.PositiveButtonClick -> {
+                uiStateEvents.resetScreenBottomSheetType()
+                uiStateEvents.archiveAccount()
+            }
+
             is AccountsScreenUIEvent.OnAccountsDeleteConfirmationBottomSheet.NegativeButtonClick -> {
                 uiStateEvents.resetScreenBottomSheetType()
                 uiStateEvents.updateClickedItemId(null)
@@ -35,6 +45,12 @@ internal class AccountsScreenUIEventHandler internal constructor(
             is AccountsScreenUIEvent.OnAccountsDeleteConfirmationBottomSheet.PositiveButtonClick -> {
                 uiStateEvents.resetScreenBottomSheetType()
                 uiStateEvents.deleteAccount()
+            }
+
+            is AccountsScreenUIEvent.OnAccountsMenuBottomSheet.ArchiveButtonClick -> {
+                uiStateEvents.updateScreenBottomSheetType(
+                    AccountsScreenBottomSheetType.ArchiveConfirmation
+                )
             }
 
             is AccountsScreenUIEvent.OnAccountsMenuBottomSheet.DeleteButtonClick -> {
@@ -54,6 +70,12 @@ internal class AccountsScreenUIEventHandler internal constructor(
                 )
             }
 
+            is AccountsScreenUIEvent.OnAccountsMenuBottomSheet.UnarchiveButtonClick -> {
+                uiStateEvents.updateScreenBottomSheetType(
+                    AccountsScreenBottomSheetType.UnarchiveConfirmation
+                )
+            }
+
             is AccountsScreenUIEvent.OnAccountsSetAsDefaultConfirmationBottomSheet.NegativeButtonClick -> {
                 uiStateEvents.resetScreenBottomSheetType()
                 uiStateEvents.updateClickedItemId(null)
@@ -64,14 +86,26 @@ internal class AccountsScreenUIEventHandler internal constructor(
                 uiStateEvents.updateDefaultAccountIdInDataStore()
             }
 
+            is AccountsScreenUIEvent.OnAccountsUnarchiveConfirmationBottomSheet.NegativeButtonClick -> {
+                uiStateEvents.resetScreenBottomSheetType()
+                uiStateEvents.updateClickedItemId(null)
+            }
+
+            is AccountsScreenUIEvent.OnAccountsUnarchiveConfirmationBottomSheet.PositiveButtonClick -> {
+                uiStateEvents.resetScreenBottomSheetType()
+                uiStateEvents.unarchiveAccount()
+            }
+
             is AccountsScreenUIEvent.OnAccountsListItemContent.Click -> {
                 uiEvent.accountId?.let { accountId ->
                     uiStateEvents.updateClickedItemId(accountId)
                     uiStateEvents.updateScreenBottomSheetType(
                         AccountsScreenBottomSheetType.Menu(
+                            isArchiveVisible = uiEvent.isArchiveEnabled,
                             isDeleteVisible = uiEvent.isDeleteEnabled,
                             isEditVisible = true,
-                            isSetAsDefaultVisible = !uiEvent.isDefault,
+                            isSetAsDefaultVisible = !uiEvent.isDefault && !uiEvent.isArchived,
+                            isUnarchiveVisible = uiEvent.isArchived,
                             accountId = accountId,
                         )
                     )

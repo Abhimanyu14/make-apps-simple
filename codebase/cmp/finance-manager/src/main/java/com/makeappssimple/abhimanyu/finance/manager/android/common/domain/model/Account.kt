@@ -32,6 +32,10 @@ internal data class Account(
     ),
 
     @EncodeDefault
+    @SerialName(value = "is_archived")
+    val isArchived: Boolean = false,
+
+    @EncodeDefault
     val id: Int = 0,
 
     @EncodeDefault

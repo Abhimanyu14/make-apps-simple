@@ -25,12 +25,21 @@ internal sealed class AccountsScreenUIEvent : ScreenUIEvent {
     data object OnNavigationBackButtonClick : AccountsScreenUIEvent()
     data object OnTopAppBarNavigationButtonClick : AccountsScreenUIEvent()
 
+    sealed class OnAccountsArchiveConfirmationBottomSheet {
+        data object NegativeButtonClick : AccountsScreenUIEvent()
+        data object PositiveButtonClick : AccountsScreenUIEvent()
+    }
+
     sealed class OnAccountsDeleteConfirmationBottomSheet {
         data object NegativeButtonClick : AccountsScreenUIEvent()
         data object PositiveButtonClick : AccountsScreenUIEvent()
     }
 
     sealed class OnAccountsMenuBottomSheet {
+        data class ArchiveButtonClick(
+            val accountId: Int,
+        ) : AccountsScreenUIEvent()
+
         data class DeleteButtonClick(
             val accountId: Int,
         ) : AccountsScreenUIEvent()
@@ -42,6 +51,10 @@ internal sealed class AccountsScreenUIEvent : ScreenUIEvent {
         data class SetAsDefaultButtonClick(
             val accountId: Int,
         ) : AccountsScreenUIEvent()
+
+        data class UnarchiveButtonClick(
+            val accountId: Int,
+        ) : AccountsScreenUIEvent()
     }
 
     sealed class OnAccountsSetAsDefaultConfirmationBottomSheet {
@@ -49,8 +62,15 @@ internal sealed class AccountsScreenUIEvent : ScreenUIEvent {
         data object PositiveButtonClick : AccountsScreenUIEvent()
     }
 
+    sealed class OnAccountsUnarchiveConfirmationBottomSheet {
+        data object NegativeButtonClick : AccountsScreenUIEvent()
+        data object PositiveButtonClick : AccountsScreenUIEvent()
+    }
+
     sealed class OnAccountsListItemContent {
         data class Click(
+            val isArchiveEnabled: Boolean,
+            val isArchived: Boolean,
             val isDeleteEnabled: Boolean,
             val isDefault: Boolean,
             val accountId: Int?,

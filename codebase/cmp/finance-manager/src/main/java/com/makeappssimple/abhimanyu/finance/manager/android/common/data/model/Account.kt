@@ -22,6 +22,7 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.
 internal fun Account.asEntity(): AccountEntity {
     return AccountEntity(
         balanceAmount = balanceAmount.asEntity(),
+        isArchived = isArchived,
         id = id,
         type = type,
         minimumAccountBalanceAmount = minimumAccountBalanceAmount?.asEntity(),

@@ -21,6 +21,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.resources.Res
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_account_balance_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_account_balance_wallet_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_add_rounded_filled_24dp
+import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_archive_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_arrow_back_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_attach_money_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_backup_rounded_filled_24dp
@@ -52,6 +53,7 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_s
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_settings_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_swap_vert_rounded_filled_24dp
 import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_text_snippet_rounded_filled_24dp
+import com.makeappssimple.abhimanyu.cosmos.design.system.resources.cosmos_icon_unarchive_rounded_filled_24dp
 
 public object CosmosIcons {
     public val AccountBalance: CosmosIconResource = CosmosIconResource.Drawable(
@@ -63,6 +65,9 @@ public object CosmosIcons {
         )
     public val Add: CosmosIconResource = CosmosIconResource.Drawable(
         resource = Res.drawable.cosmos_icon_add_rounded_filled_24dp,
+    )
+    public val Archive: CosmosIconResource = CosmosIconResource.Drawable(
+        resource = Res.drawable.cosmos_icon_archive_rounded_filled_24dp,
     )
     public val ArrowBack: CosmosIconResource = CosmosIconResource.Drawable(
         resource = Res.drawable.cosmos_icon_arrow_back_rounded_filled_24dp,
@@ -158,5 +163,8 @@ public object CosmosIcons {
     )
     public val TextSnippet: CosmosIconResource = CosmosIconResource.Drawable(
         resource = Res.drawable.cosmos_icon_text_snippet_rounded_filled_24dp,
+    )
+    public val Unarchive: CosmosIconResource = CosmosIconResource.Drawable(
+        resource = Res.drawable.cosmos_icon_unarchive_rounded_filled_24dp,
     )
 }

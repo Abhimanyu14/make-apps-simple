@@ -30,13 +30,19 @@ internal fun CategoriesDeleteConfirmationBottomSheet(
     MyConfirmationBottomSheet(
         data = MyConfirmationBottomSheetData(
             messageStringResource = CosmosStringResource.Text(
-                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_delete_message),
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_delete_message,
+                ),
             ),
             negativeButtonTextStringResource = CosmosStringResource.Text(
-                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_delete_negative_button_text),
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_delete_negative_button_text,
+                ),
             ),
             positiveButtonTextStringResource = CosmosStringResource.Text(
-                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_delete_positive_button_text),
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_delete_positive_button_text,
+                ),
             ),
             titleStringResource = CosmosStringResource.Text(
                 value = FinanceManagerStrings.get(

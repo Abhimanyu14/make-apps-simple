@@ -46,6 +46,9 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.common.
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.common.state.rememberCommonScreenUIState
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account.AccountsDeleteConfirmationBottomSheet
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account.AccountsDeleteConfirmationBottomSheetEvent
+import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.common.MyConfirmationBottomSheet
+import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.common.MyConfirmationBottomSheetData
+import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.common.MyConfirmationBottomSheetEvent
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account.AccountsMenuBottomSheet
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account.AccountsSetAsDefaultConfirmationBottomSheet
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account.AccountsSetAsDefaultConfirmationBottomSheetEvent
@@ -84,6 +87,44 @@ internal fun AccountsScreenUI(
             .fillMaxSize(),
         sheetContent = {
             when (uiState.screenBottomSheetType) {
+                is AccountsScreenBottomSheetType.ArchiveConfirmation -> {
+                    MyConfirmationBottomSheet(
+                        data = MyConfirmationBottomSheetData(
+                            messageStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_archive_message,
+                                ),
+                            ),
+                            negativeButtonTextStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_archive_negative_button_text,
+                                ),
+                            ),
+                            positiveButtonTextStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_archive_positive_button_text,
+                                ),
+                            ),
+                            titleStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_archive_title,
+                                ),
+                            ),
+                        ),
+                        handleEvent = { event ->
+                            when (event) {
+                                MyConfirmationBottomSheetEvent.OnNegativeButtonClick -> {
+                                    handleUIEvent(AccountsScreenUIEvent.OnAccountsArchiveConfirmationBottomSheet.NegativeButtonClick)
+                                }
+
+                                MyConfirmationBottomSheetEvent.OnPositiveButtonClick -> {
+                                    handleUIEvent(AccountsScreenUIEvent.OnAccountsArchiveConfirmationBottomSheet.PositiveButtonClick)
+                                }
+                            }
+                        },
+                    )
+                }
+
                 is AccountsScreenBottomSheetType.DeleteConfirmation -> {
                     AccountsDeleteConfirmationBottomSheet(
                         handleEvent = { event ->
@@ -120,13 +161,60 @@ internal fun AccountsScreenUI(
                     )
                 }
 
+                is AccountsScreenBottomSheetType.UnarchiveConfirmation -> {
+                    MyConfirmationBottomSheet(
+                        data = MyConfirmationBottomSheetData(
+                            messageStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_unarchive_message,
+                                ),
+                            ),
+                            negativeButtonTextStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_unarchive_negative_button_text,
+                                ),
+                            ),
+                            positiveButtonTextStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_unarchive_positive_button_text,
+                                ),
+                            ),
+                            titleStringResource = CosmosStringResource.Text(
+                                value = FinanceManagerStrings.get(
+                                    template = FinanceManagerStrings.finance_manager_screen_accounts_bottom_sheet_unarchive_title,
+                                ),
+                            ),
+                        ),
+                        handleEvent = { event ->
+                            when (event) {
+                                MyConfirmationBottomSheetEvent.OnNegativeButtonClick -> {
+                                    handleUIEvent(AccountsScreenUIEvent.OnAccountsUnarchiveConfirmationBottomSheet.NegativeButtonClick)
+                                }
+
+                                MyConfirmationBottomSheetEvent.OnPositiveButtonClick -> {
+                                    handleUIEvent(AccountsScreenUIEvent.OnAccountsUnarchiveConfirmationBottomSheet.PositiveButtonClick)
+                                }
+                            }
+                        },
+                    )
+                }
+
                 is AccountsScreenBottomSheetType.Menu -> {
                     val bottomSheetData = uiState.screenBottomSheetType
 
                     AccountsMenuBottomSheet(
+                        isArchiveVisible = bottomSheetData.isArchiveVisible,
                         isDeleteVisible = bottomSheetData.isDeleteVisible,
                         isEditVisible = bottomSheetData.isEditVisible,
                         isSetAsDefaultVisible = bottomSheetData.isSetAsDefaultVisible,
+                        isUnarchiveVisible = bottomSheetData.isUnarchiveVisible,
+                        onArchiveClick = {
+                            handleUIEvent(
+                                AccountsScreenUIEvent.OnAccountsMenuBottomSheet.ArchiveButtonClick(
+                                    accountId = bottomSheetData.accountId,
+                                )
+                            )
+                        },
                         onDeleteClick = {
                             handleUIEvent(
                                 AccountsScreenUIEvent.OnAccountsMenuBottomSheet.DeleteButtonClick(
@@ -144,6 +232,13 @@ internal fun AccountsScreenUI(
                         onSetAsDefaultClick = {
                             handleUIEvent(
                                 AccountsScreenUIEvent.OnAccountsMenuBottomSheet.SetAsDefaultButtonClick(
+                                    accountId = bottomSheetData.accountId,
+                                )
+                            )
+                        },
+                        onUnarchiveClick = {
+                            handleUIEvent(
+                                AccountsScreenUIEvent.OnAccountsMenuBottomSheet.UnarchiveButtonClick(
                                     accountId = bottomSheetData.accountId,
                                 )
                             )
@@ -271,6 +366,8 @@ private fun LazyListScope.accountsListUI(
                             is AccountsListItemContentEvent.OnClick -> {
                                 handleUIEvent(
                                     AccountsScreenUIEvent.OnAccountsListItemContent.Click(
+                                        isArchiveEnabled = listItem.isArchiveEnabled,
+                                        isArchived = listItem.isArchived,
                                         isDeleteEnabled = listItem.isDeleteEnabled,
                                         isDefault = listItem.isDefault,
                                         accountId = listItem.accountId,

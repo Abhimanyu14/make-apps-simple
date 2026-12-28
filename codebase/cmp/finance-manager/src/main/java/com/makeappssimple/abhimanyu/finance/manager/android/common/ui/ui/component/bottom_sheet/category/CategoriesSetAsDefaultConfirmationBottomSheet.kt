@@ -55,13 +55,19 @@ internal fun CategoriesSetAsDefaultConfirmationBottomSheet(
                 ),
             ),
             negativeButtonTextStringResource = CosmosStringResource.Text(
-                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_negative_button_text),
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_negative_button_text,
+                ),
             ),
             positiveButtonTextStringResource = CosmosStringResource.Text(
-                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_positive_button_text),
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_positive_button_text,
+                ),
             ),
             titleStringResource = CosmosStringResource.Text(
-                value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_title),
+                value = FinanceManagerStrings.get(
+                    template = FinanceManagerStrings.finance_manager_screen_categories_bottom_sheet_set_as_default_title,
+                ),
             ),
         ),
         handleEvent = { event ->

@@ -185,7 +185,9 @@ private fun OverviewCardUI(
                 // TODO(Abhi): Disable the buttons conditionally
                 CosmosIconButton(
                     onClickLabelStringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_overview_card_previous_button_content_description),
+                        value = FinanceManagerStrings.get(
+                            template = FinanceManagerStrings.finance_manager_overview_card_previous_button_content_description,
+                        ),
                     ),
                     onClick = {
                         handleEvent(
@@ -220,7 +222,9 @@ private fun OverviewCardUI(
                 )
                 CosmosIconButton(
                     onClickLabelStringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_overview_card_next_button_content_description),
+                        value = FinanceManagerStrings.get(
+                            template = FinanceManagerStrings.finance_manager_overview_card_next_button_content_description,
+                        ),
                     ),
                     onClick = {
                         handleEvent(

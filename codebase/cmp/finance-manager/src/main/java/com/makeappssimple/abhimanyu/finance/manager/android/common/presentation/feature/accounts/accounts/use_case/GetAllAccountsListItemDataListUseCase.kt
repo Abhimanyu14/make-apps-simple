@@ -44,10 +44,13 @@ internal class GetAllAccountsListItemDataListUseCase(
     ): ImmutableList<AccountsListItemData> {
         val updatedAccountsListItemDataList =
             mutableListOf<AccountsListItemData>()
+        val (archivedAccounts, activeAccounts) = allAccounts.partition {
+            it.isArchived
+        }
         val allAccountTypes = AccountType.entries.sortedBy {
             it.sortOrder
         }
-        val allAccountsGroupedByType = allAccounts.groupBy {
+        val allAccountsGroupedByType = activeAccounts.groupBy {
             it.type
         }
         allAccountTypes.forEach { accountType ->
@@ -76,6 +79,8 @@ internal class GetAllAccountsListItemDataListUseCase(
                                 defaultAccountId == account.id
                             }
                             AccountsListItemContentData(
+                                isArchiveEnabled = !isDefault && !account.isArchived && account.balanceAmount.value == 0L,
+                                isArchived = account.isArchived,
                                 isDefault = isDefault,
                                 isDeleteEnabled = !isDefaultAccount(
                                     account = account.name,
@@ -90,6 +95,40 @@ internal class GetAllAccountsListItemDataListUseCase(
                         }.orEmpty()
                 )
             }
+        }
+        if (archivedAccounts.isNotEmpty()) {
+            updatedAccountsListItemDataList.add(
+                AccountsListItemHeaderData(
+                    isHeading = true,
+                    balance = "",
+                    name = "Archived",
+                )
+            )
+            updatedAccountsListItemDataList.addAll(
+                archivedAccounts
+                    .sortedBy { account ->
+                        account.name
+                    }.map { account ->
+                        val isDeleteEnabled =
+                            !checkIfAccountIsUsedInTransactionsUseCase(
+                                accountId = account.id,
+                            )
+                        AccountsListItemContentData(
+                            isArchiveEnabled = false,
+                            isArchived = true,
+                            isDefault = false,
+                            isDeleteEnabled = !isDefaultAccount(
+                                account = account.name,
+                            ) && isDeleteEnabled,
+                            isLowBalance = false,
+                            isMoreOptionsIconButtonVisible = true,
+                            iconResource = account.type.iconResource,
+                            accountId = account.id,
+                            balance = account.balanceAmount.toDefaultString(),
+                            name = account.name,
+                        )
+                    }
+            )
         }
         return updatedAccountsListItemDataList.toImmutableList()
     }

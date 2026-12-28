@@ -240,7 +240,9 @@ internal fun AnalysisFilterBottomSheetUI(
             ) {
                 CosmosText(
                     stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_reset),
+                        value = FinanceManagerStrings.get(
+                            template = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_reset,
+                        ),
                     ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )
@@ -257,7 +259,9 @@ internal fun AnalysisFilterBottomSheetUI(
             ) {
                 CosmosText(
                     stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_apply),
+                        value = FinanceManagerStrings.get(
+                            template = FinanceManagerStrings.finance_manager_bottom_sheet_analysis_filter_apply,
+                        ),
                     ),
                     style = CosmosAppTheme.typography.labelLarge,
                 )

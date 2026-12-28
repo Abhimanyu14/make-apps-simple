@@ -66,6 +66,8 @@ internal data class AccountsListItemContentDataAndEventHandler(
 @Immutable
 internal data class AccountsListItemContentData(
     override val type: AccountsListItemType = AccountsListItemType.Content,
+    val isArchiveEnabled: Boolean = false,
+    val isArchived: Boolean = false,
     val isDefault: Boolean = false,
     val isDeleteEnabled: Boolean = false,
     val isHeading: Boolean = false,

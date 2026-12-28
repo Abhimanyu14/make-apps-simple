@@ -308,7 +308,9 @@ internal fun EditAccountScreenUI(
                     isEnabled = uiState.isCtaButtonEnabled,
                     isLoading = uiState.isLoading,
                     stringResource = CosmosStringResource.Text(
-                        value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_edit_account_floating_action_button_content_description),
+                        value = FinanceManagerStrings.get(
+                            template = FinanceManagerStrings.finance_manager_screen_edit_account_floating_action_button_content_description,
+                        ),
                     ),
                 ),
                 handleEvent = { event ->

@@ -305,6 +305,10 @@ internal class AddTransactionScreenViewModel(
         joinAll(
             coroutineScope.launch {
                 accounts = getAllAccountsUseCase()
+                    .filter { account ->
+                        !account.isArchived
+                    }
+                    .toImmutableList()
             },
             coroutineScope.launch {
                 categories = getAllCategoriesUseCase()

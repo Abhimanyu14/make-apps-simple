@@ -21,10 +21,12 @@ import com.makeappssimple.abhimanyu.core.coroutines.getCompletedJob
 import com.makeappssimple.abhimanyu.core.log.kit.LogKit
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.model.Account
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.repository.preferences.FinanceManagerPreferencesRepository
+import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.ArchiveAccountUseCase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.DeleteAccountByIdUseCase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.GetAllAccountsFlowUseCase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.GetAllAccountsTotalBalanceAmountValueUseCase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.GetAllAccountsTotalMinimumBalanceAmountValueUseCase
+import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.UnarchiveAccountUseCase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.bottom_sheet.AccountsScreenBottomSheetType
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.state.AccountsScreenUIState
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.state.AccountsScreenUIStateEvents
@@ -47,6 +49,7 @@ import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 internal class AccountsScreenViewModel(
+    private val archiveAccountUseCase: ArchiveAccountUseCase,
     private val coroutineScope: CoroutineScope,
     private val deleteAccountByIdUseCase: DeleteAccountByIdUseCase,
     private val financeManagerPreferencesRepository: FinanceManagerPreferencesRepository,
@@ -56,6 +59,7 @@ internal class AccountsScreenViewModel(
     private val getAllAccountsListItemDataListUseCase: GetAllAccountsListItemDataListUseCase,
     private val getDefaultAccountIdFlowUseCase: GetDefaultAccountIdFlowUseCase,
     private val navigationKit: NavigationKit,
+    private val unarchiveAccountUseCase: UnarchiveAccountUseCase,
     internal val logKit: LogKit,
 ) : ViewModel(
     viewModelScope = coroutineScope,
@@ -85,11 +89,13 @@ internal class AccountsScreenViewModel(
     // region uiStateEvents
     internal val uiStateEvents: AccountsScreenUIStateEvents =
         AccountsScreenUIStateEvents(
+            archiveAccount = ::archiveAccount,
             deleteAccount = ::deleteAccount,
             navigateToAddAccountScreen = navigationKit::navigateToAddAccountScreen,
             navigateToEditAccountScreen = navigationKit::navigateToEditAccountScreen,
             navigateUp = navigationKit::navigateUp,
             resetScreenBottomSheetType = ::resetScreenBottomSheetType,
+            unarchiveAccount = ::unarchiveAccount,
             updateClickedItemId = ::updateClickedItemId,
             updateDefaultAccountIdInDataStore = ::updateDefaultAccountIdInDataStore,
             updateScreenBottomSheetType = ::updateScreenBottomSheetType,
@@ -182,6 +188,24 @@ internal class AccountsScreenViewModel(
     // endregion
 
     // region state events
+    private fun archiveAccount(): Job {
+        val id = requireNotNull(
+            value = clickedItemId,
+            lazyMessage = {
+                "Clicked item ID should not be null when archiving an account."
+            },
+        )
+        return coroutineScope.launch {
+            archiveAccountUseCase(
+                id = id,
+            )
+            updateClickedItemId(
+                updatedClickedItemId = null,
+                shouldRefresh = false,
+            )
+        }
+    }
+
     private fun deleteAccount(): Job {
         val id = requireNotNull(
             value = clickedItemId,
@@ -204,6 +228,24 @@ internal class AccountsScreenViewModel(
         return updateScreenBottomSheetType(
             updatedAccountsScreenBottomSheetType = AccountsScreenBottomSheetType.None,
         )
+    }
+
+    private fun unarchiveAccount(): Job {
+        val id = requireNotNull(
+            value = clickedItemId,
+            lazyMessage = {
+                "Clicked item ID should not be null when unarchiving an account."
+            },
+        )
+        return coroutineScope.launch {
+            unarchiveAccountUseCase(
+                id = id,
+            )
+            updateClickedItemId(
+                updatedClickedItemId = null,
+                shouldRefresh = false,
+            )
+        }
     }
 
     private fun updateClickedItemId(

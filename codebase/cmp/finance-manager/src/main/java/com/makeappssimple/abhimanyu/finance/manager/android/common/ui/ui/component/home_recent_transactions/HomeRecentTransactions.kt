@@ -86,7 +86,9 @@ internal fun HomeRecentTransactions(
         if (data.isTrailingTextVisible) {
             CosmosText(
                 stringResource = CosmosStringResource.Text(
-                    value = FinanceManagerStrings.get(template = FinanceManagerStrings.finance_manager_screen_home_view_all_transactions),
+                    value = FinanceManagerStrings.get(
+                        template = FinanceManagerStrings.finance_manager_screen_home_view_all_transactions,
+                    ),
                 ),
                 style = CosmosAppTheme.typography.headlineMedium
                     .copy(
