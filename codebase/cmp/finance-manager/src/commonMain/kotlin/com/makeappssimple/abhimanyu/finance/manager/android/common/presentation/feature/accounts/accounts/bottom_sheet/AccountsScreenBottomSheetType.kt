@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Abhimanyu
+ * Copyright 2025-2027 Abhimanyu
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,6 +29,7 @@ internal sealed class AccountsScreenBottomSheetType : ScreenBottomSheetType {
         val isArchiveVisible: Boolean = false,
         val isDeleteVisible: Boolean,
         val isEditVisible: Boolean,
+        val isMarkTalliedVisible: Boolean,
         val isSetAsDefaultVisible: Boolean,
         val isUnarchiveVisible: Boolean = false,
         val accountId: Int,

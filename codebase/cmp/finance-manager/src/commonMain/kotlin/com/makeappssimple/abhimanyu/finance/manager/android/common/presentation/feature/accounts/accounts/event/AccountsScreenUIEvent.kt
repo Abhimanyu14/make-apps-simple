@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Abhimanyu
+ * Copyright 2025-2027 Abhimanyu
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,6 +21,7 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.
 
 @Immutable
 internal sealed class AccountsScreenUIEvent : ScreenUIEvent {
+    data object OnTallyFeedbackShown : AccountsScreenUIEvent()
     data object OnFloatingActionButtonClick : AccountsScreenUIEvent()
     data object OnNavigationBackButtonClick : AccountsScreenUIEvent()
     data object OnTopAppBarNavigationButtonClick : AccountsScreenUIEvent()
@@ -45,6 +46,10 @@ internal sealed class AccountsScreenUIEvent : ScreenUIEvent {
         ) : AccountsScreenUIEvent()
 
         data class EditButtonClick(
+            val accountId: Int,
+        ) : AccountsScreenUIEvent()
+
+        data class MarkTalliedButtonClick(
             val accountId: Int,
         ) : AccountsScreenUIEvent()
 
@@ -73,6 +78,7 @@ internal sealed class AccountsScreenUIEvent : ScreenUIEvent {
             val isArchived: Boolean,
             val isDeleteEnabled: Boolean,
             val isDefault: Boolean,
+            val isMarkTalliedEnabled: Boolean,
             val accountId: Int?,
         ) : AccountsScreenUIEvent()
     }

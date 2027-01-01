@@ -24,6 +24,8 @@ import kotlinx.coroutines.Job
 @Immutable
 internal data class AccountsScreenUIStateEvents(
     val archiveAccount: () -> Job,
+    val markAccountTallied: (Int) -> Job,
+    val clearTallyFeedback: () -> Job,
     val deleteAccount: () -> Job,
     val navigateToAddAccountScreen: () -> Job,
     val navigateToEditAccountScreen: (accountId: Int) -> Job,

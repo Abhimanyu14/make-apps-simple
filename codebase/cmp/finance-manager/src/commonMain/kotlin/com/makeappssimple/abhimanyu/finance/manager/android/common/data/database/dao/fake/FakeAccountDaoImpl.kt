@@ -115,6 +115,25 @@ internal class FakeAccountDaoImpl : AccountDao {
         return result
     }
 
+    override suspend fun updateLastTalliedTimestamp(
+        id: Int,
+        timestamp: Long,
+    ): Int {
+        val index = accounts.indexOfFirst {
+            it.id == id
+        }
+        if (index == -1) {
+            return 0
+        }
+        accounts[index] = accounts[index].copy(
+            lastTalliedTimestamp = timestamp,
+        )
+        accountsFlow.value = accounts.sortedBy {
+            it.id
+        }
+        return 1
+    }
+
     override suspend fun updateAccounts(
         vararg accounts: AccountEntity,
     ): Int {

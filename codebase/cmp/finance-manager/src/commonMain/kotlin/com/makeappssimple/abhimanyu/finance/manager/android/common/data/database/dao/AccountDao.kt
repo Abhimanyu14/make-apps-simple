@@ -97,6 +97,13 @@ internal interface AccountDao {
         vararg accounts: AccountEntity,
     ): List<Long>
 
+    /** Update only the last tallied timestamp for the specified account. */
+    @Query(value = "UPDATE account_table SET last_tallied_timestamp = :timestamp WHERE id = :id")
+    suspend fun updateLastTalliedTimestamp(
+        id: Int,
+        timestamp: Long,
+    ): Int
+
     /**
      * Update accounts in the table.
      * Only updates the existing rows using the primary key

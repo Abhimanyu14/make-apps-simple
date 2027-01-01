@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Abhimanyu
+ * Copyright 2025-2027 Abhimanyu
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,6 +16,7 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.use_case
 
+import com.makeappssimple.abhimanyu.core.date.time.DateTimeKit
 import com.makeappssimple.abhimanyu.core.kotlin.extensions.isNotNull
 import com.makeappssimple.abhimanyu.core.kotlin.extensions.isNull
 import com.makeappssimple.abhimanyu.core.kotlin.extensions.orEmpty
@@ -37,6 +38,7 @@ import org.koin.core.annotation.Single
 @Single
 internal class GetAllAccountsListItemDataListUseCase(
     private val checkIfAccountIsUsedInTransactionsUseCase: CheckIfAccountIsUsedInTransactionsUseCase,
+    private val dateTimeKit: DateTimeKit,
 ) {
     suspend operator fun invoke(
         allAccounts: ImmutableList<Account>,
@@ -66,7 +68,8 @@ internal class GetAllAccountsListItemDataListUseCase(
                     allAccountsGroupedByType[accountType]
                         ?.sortedByDescending { account ->
                             account.balanceAmount.value
-                        }?.map { account ->
+                        }
+                        ?.map { account ->
                             val isDeleteEnabled =
                                 !checkIfAccountIsUsedInTransactionsUseCase(
                                     accountId = account.id,
@@ -86,13 +89,20 @@ internal class GetAllAccountsListItemDataListUseCase(
                                     account = account.name,
                                 ) && isDeleteEnabled,
                                 isLowBalance = account.balanceAmount < account.minimumAccountBalanceAmount.orEmpty(),
+                                isMarkTalliedEnabled = !account.isArchived,
                                 isMoreOptionsIconButtonVisible = true,
                                 iconResource = account.type.iconResource,
                                 accountId = account.id,
                                 balance = account.balanceAmount.toDefaultString(),
                                 name = account.name,
+                                lastTalliedTimestamp = account.lastTalliedTimestamp?.let {
+                                    dateTimeKit.getReadableDateAndTime(
+                                        timestamp = it,
+                                    )
+                                },
                             )
-                        }.orEmpty()
+                        }
+                        .orEmpty()
                 )
             }
         }
@@ -108,7 +118,8 @@ internal class GetAllAccountsListItemDataListUseCase(
                 archivedAccounts
                     .sortedBy { account ->
                         account.name
-                    }.map { account ->
+                    }
+                    .map { account ->
                         val isDeleteEnabled =
                             !checkIfAccountIsUsedInTransactionsUseCase(
                                 accountId = account.id,
@@ -126,6 +137,11 @@ internal class GetAllAccountsListItemDataListUseCase(
                             accountId = account.id,
                             balance = account.balanceAmount.toDefaultString(),
                             name = account.name,
+                            lastTalliedTimestamp = account.lastTalliedTimestamp?.let {
+                                dateTimeKit.getReadableDateAndTime(
+                                    timestamp = it,
+                                )
+                            },
                         )
                     }
             )

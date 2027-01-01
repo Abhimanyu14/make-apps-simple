@@ -27,6 +27,8 @@ import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_ca
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.GetAllAccountsTotalBalanceAmountValueUseCase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.GetAllAccountsTotalMinimumBalanceAmountValueUseCase
 import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.UnarchiveAccountUseCase
+import com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.UpdateAccountLastTalliedUseCase
+import kotlinx.coroutines.CancellationException
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.bottom_sheet.AccountsScreenBottomSheetType
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.state.AccountsScreenUIState
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.feature.accounts.accounts.state.AccountsScreenUIStateEvents
@@ -60,12 +62,15 @@ internal class AccountsScreenViewModel(
     private val getDefaultAccountIdFlowUseCase: GetDefaultAccountIdFlowUseCase,
     private val navigationKit: NavigationKit,
     private val unarchiveAccountUseCase: UnarchiveAccountUseCase,
+    private val updateAccountLastTalliedUseCase: UpdateAccountLastTalliedUseCase,
     internal val logKit: LogKit,
 ) : ViewModel(
     viewModelScope = coroutineScope,
 ) {
     // region data
     private var isLoading: Boolean = true
+    private var isTallyUpdateInProgress = false
+    private var isTallyUpdateFailed = false
     private var allAccounts: ImmutableList<Account> = persistentListOf()
     private var defaultAccountId: Int? = null
     private var allAccountsTotalBalanceAmountValue: Long = 0L
@@ -90,6 +95,8 @@ internal class AccountsScreenViewModel(
     internal val uiStateEvents: AccountsScreenUIStateEvents =
         AccountsScreenUIStateEvents(
             archiveAccount = ::archiveAccount,
+            markAccountTallied = ::markAccountTallied,
+            clearTallyFeedback = ::clearTallyFeedback,
             deleteAccount = ::deleteAccount,
             navigateToAddAccountScreen = navigationKit::navigateToAddAccountScreen,
             navigateToEditAccountScreen = navigationKit::navigateToEditAccountScreen,
@@ -126,6 +133,7 @@ internal class AccountsScreenViewModel(
                 screenBottomSheetType = screenBottomSheetType,
                 isBottomSheetVisible = screenBottomSheetType != AccountsScreenBottomSheetType.None,
                 isLoading = isLoading,
+                isTallyUpdateFailed = isTallyUpdateFailed,
                 accountsListItemDataList = allAccountsListItemDataList,
                 accountsTotalBalanceAmountValue = allAccountsTotalBalanceAmountValue,
                 allAccountsTotalMinimumBalanceAmountValue = allAccountsTotalMinimumBalanceAmountValue,
@@ -188,6 +196,40 @@ internal class AccountsScreenViewModel(
     // endregion
 
     // region state events
+    @Suppress("TooGenericExceptionCaught")
+    private fun markAccountTallied(
+        id: Int,
+    ): Job {
+        if (isTallyUpdateInProgress) {
+            return getCompletedJob()
+        }
+        isTallyUpdateInProgress = true
+        return coroutineScope.launch {
+            try {
+                isTallyUpdateFailed = !updateAccountLastTalliedUseCase(
+                    id = id,
+                )
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                logKit.logError(
+                    message = "Failed to update last tallied timestamp: ${exception.message}",
+                )
+                isTallyUpdateFailed = true
+            } finally {
+                isTallyUpdateInProgress = false
+            }
+            clickedItemId = null
+            screenBottomSheetType = AccountsScreenBottomSheetType.None
+            updateUiState()
+        }
+    }
+
+    private fun clearTallyFeedback(): Job {
+        isTallyUpdateFailed = false
+        return refreshUiState()
+    }
+
     private fun archiveAccount(): Job {
         val id = requireNotNull(
             value = clickedItemId,

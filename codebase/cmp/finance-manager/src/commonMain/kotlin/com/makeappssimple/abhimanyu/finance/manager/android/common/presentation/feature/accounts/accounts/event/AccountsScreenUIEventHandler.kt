@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Abhimanyu
+ * Copyright 2025-2027 Abhimanyu
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -64,6 +64,16 @@ internal class AccountsScreenUIEventHandler internal constructor(
                 uiStateEvents.navigateToEditAccountScreen(uiEvent.accountId)
             }
 
+            is AccountsScreenUIEvent.OnAccountsMenuBottomSheet.MarkTalliedButtonClick -> {
+                uiStateEvents.markAccountTallied(
+                    uiEvent.accountId,
+                )
+            }
+
+            is AccountsScreenUIEvent.OnTallyFeedbackShown -> {
+                uiStateEvents.clearTallyFeedback()
+            }
+
             is AccountsScreenUIEvent.OnAccountsMenuBottomSheet.SetAsDefaultButtonClick -> {
                 uiStateEvents.updateScreenBottomSheetType(
                     AccountsScreenBottomSheetType.SetAsDefaultConfirmation
@@ -104,6 +114,7 @@ internal class AccountsScreenUIEventHandler internal constructor(
                             isArchiveVisible = uiEvent.isArchiveEnabled,
                             isDeleteVisible = uiEvent.isDeleteEnabled,
                             isEditVisible = true,
+                            isMarkTalliedVisible = uiEvent.isMarkTalliedEnabled,
                             isSetAsDefaultVisible = !uiEvent.isDefault && !uiEvent.isArchived,
                             isUnarchiveVisible = uiEvent.isArchived,
                             accountId = accountId,

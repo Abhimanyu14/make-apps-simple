@@ -232,9 +232,16 @@ description: Kotlin coding conventions for the project.
 ## Parameters and Returns
 
 1. **Named Parameters:**
-    - Always use named parameters when calling pure Kotlin functions except when the parameter has vararg.
-    - Always put each named argument on a separate line even for a single named argument.
-    - Do NOT use named parameters for Java method calls.
+    - Use named arguments for Kotlin function and constructor calls when the declaration supports them.
+    - Put each argument on its own line, including calls with a single argument. Keep the opening and closing parentheses on separate lines from the arguments.
+    - Use a trailing comma after the last argument in multiline calls wherever Kotlin permits it.
+    - Pass vararg elements positionally when needed. Java methods and function types do not support named arguments.
+
+    ```kotlin
+    updateAccount(
+        accountId = id,
+    )
+    ```
 
 2. **Trailing Lambda:** Avoid using trailing lambdas. Prefer using named parameters instead.
 

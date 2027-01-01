@@ -40,6 +40,11 @@ internal class AccountsScreenViewModelTest {
         testDependencies = TestDependencies()
         accountsScreenViewModel = AccountsScreenViewModel(
             archiveAccountUseCase = ArchiveAccountUseCase(testDependencies.accountRepository),
+            updateAccountLastTalliedUseCase = com.makeappssimple.abhimanyu.finance.manager.android.common.domain.use_case.account.UpdateAccountLastTalliedUseCase(
+                accountRepository = testDependencies.accountRepository,
+                dateTimeKit = testDependencies.dateTimeKit,
+                financeManagerPreferencesRepository = testDependencies.financeManagerPreferencesRepository,
+            ),
             unarchiveAccountUseCase = UnarchiveAccountUseCase(testDependencies.accountRepository),
             navigationKit = testDependencies.navigationKit,
             coroutineScope = testDependencies.testScope.backgroundScope,
@@ -60,6 +65,44 @@ internal class AccountsScreenViewModelTest {
         testDependencies.testScope.cancel()
     }
     // endregion
+
+    @Test
+    fun markAccountTallied_updatesSelectedAccount() = testDependencies.runTestWithTimeout {
+        accountsScreenViewModel.uiState.test {
+            awaitItem()
+            val accountId = testDependencies.testAccountEntity1.id
+            accountsScreenViewModel.uiStateEvents.markAccountTallied(
+                accountId,
+            ).join()
+            testDependencies.accountRepository.getAccountById(
+                id = accountId,
+            )?.lastTalliedTimestamp.shouldBe(
+                expected = testDependencies.dateTimeKit.getCurrentTimeMillis(),
+            )
+            testDependencies.accountRepository.getAccountById(
+                id = testDependencies.testAccountEntity2.id,
+            )
+                ?.lastTalliedTimestamp.shouldBe(
+                    expected = null,
+                )
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun markAccountTallied_missingAccountShowsFailure() = testDependencies.runTestWithTimeout {
+        accountsScreenViewModel.uiState.test {
+            awaitItem()
+            accountsScreenViewModel.uiStateEvents.markAccountTallied(
+                99999,
+            ).join()
+            var state = awaitItem()
+            while (!state.isTallyUpdateFailed) {
+                state = awaitItem()
+            }
+            state.isBottomSheetVisible.shouldBeFalse()
+        }
+    }
 
     // region initial state
     @Test

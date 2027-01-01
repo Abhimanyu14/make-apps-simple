@@ -350,6 +350,7 @@ internal class TestDependencies {
     val getAllAccountsListItemDataListUseCase =
         GetAllAccountsListItemDataListUseCase(
             checkIfAccountIsUsedInTransactionsUseCase = checkIfAccountIsUsedInTransactionsUseCase,
+            dateTimeKit = dateTimeKit,
         )
     val getDefaultAccountIdFlowUseCase = GetDefaultAccountIdFlowUseCase(
         financeManagerPreferencesRepository = financeManagerPreferencesRepository,

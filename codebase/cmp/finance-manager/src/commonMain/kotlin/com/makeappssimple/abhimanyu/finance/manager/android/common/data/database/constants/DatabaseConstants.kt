@@ -18,5 +18,5 @@ package com.makeappssimple.abhimanyu.finance.manager.android.common.data.databas
 
 internal object DatabaseConstants {
     const val DATABASE_NAME: String = "finance_manager_database"
-    const val DATABASE_CURRENT_VERSION_NUMBER: Int = 1
+    const val DATABASE_CURRENT_VERSION_NUMBER: Int = 2
 }

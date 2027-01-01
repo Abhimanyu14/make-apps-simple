@@ -71,6 +71,45 @@ internal class AccountDaoTest {
     }
 
     @Test
+    fun updateLastTalliedTimestamp_updatesOnlySelectedAccount() = runTestWithTimeout {
+        val first = getAccountEntity(
+            id = 1,
+        )
+        val second = getAccountEntity(
+            id = 2,
+        )
+        accountDao.insertAccounts(
+            first,
+            second,
+        )
+
+        accountDao.updateLastTalliedTimestamp(
+            id = 1,
+            timestamp = 1_700_000_000_000L,
+        ).shouldBe(
+            expected = 1,
+        )
+        accountDao.getAccountById(
+            id = 1,
+        ).shouldBe(
+            expected = first.copy(
+                lastTalliedTimestamp = 1_700_000_000_000L,
+            ),
+        )
+        accountDao.getAccountById(
+            id = 2,
+        ).shouldBe(
+            expected = second,
+        )
+        accountDao.updateLastTalliedTimestamp(
+            id = 999,
+            timestamp = 1L,
+        ).shouldBe(
+            expected = 0,
+        )
+    }
+
+    @Test
     fun deleteAccountById_validId_returnsCountOfDeletedAccounts() =
         runTestWithTimeout {
             val accountId = 10

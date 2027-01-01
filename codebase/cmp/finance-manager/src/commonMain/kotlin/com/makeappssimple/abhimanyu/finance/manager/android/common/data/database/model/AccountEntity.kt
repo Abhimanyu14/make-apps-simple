@@ -66,6 +66,11 @@ internal data class AccountEntity(
     @EncodeDefault
     @SerialName(value = "name")
     val name: String,
+
+    @ColumnInfo(name = "last_tallied_timestamp")
+    @EncodeDefault
+    @SerialName(value = "last_tallied_timestamp")
+    val lastTalliedTimestamp: Long? = null,
 )
 
 internal fun AccountEntity.updateBalanceAmount(
@@ -86,5 +91,6 @@ internal fun AccountEntity.asExternalModel(): Account {
         type = type,
         minimumAccountBalanceAmount = minimumAccountBalanceAmount?.asExternalModel(),
         name = name,
+        lastTalliedTimestamp = lastTalliedTimestamp,
     )
 }

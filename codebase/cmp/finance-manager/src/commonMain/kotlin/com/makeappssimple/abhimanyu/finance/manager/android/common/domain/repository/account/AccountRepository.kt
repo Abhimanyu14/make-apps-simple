@@ -45,6 +45,11 @@ internal interface AccountRepository {
         accountsBalanceAmountChange: ImmutableList<Pair<Int, Long>>,
     ): Int
 
+    suspend fun updateLastTalliedTimestamp(
+        id: Int,
+        timestamp: Long,
+    ): Int
+
     suspend fun updateAccounts(
         vararg accounts: Account,
     ): Int

@@ -16,10 +16,10 @@
 
 @file:Suppress("UnstableApiUsage")
 
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import io.gitlab.arturbosch.detekt.Detekt
 import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
 import io.gitlab.arturbosch.detekt.extensions.DetektExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.plugin.android.lint)
@@ -50,7 +50,8 @@ kotlin {
     explicitApi()
 
     android {
-        namespace = "com.makeappssimple.abhimanyu.library.finance.manager.android"
+        namespace =
+            "com.makeappssimple.abhimanyu.library.finance.manager.android"
         compileSdk {
             version = release(libs.versions.android.compile.sdk.get().toInt()) {
                 minorApiLevel = 1
@@ -158,6 +159,7 @@ kotlin {
                 implementation(project(":core:build-config"))
                 implementation(libs.koin.android)
                 implementation(libs.koin.core)
+                implementation(libs.androidx.sqlite.bundled)
                 implementation(libs.test.androidx.core)
                 implementation(libs.test.androidx.ext.junit)
                 implementation(libs.test.androidx.runner)
@@ -170,8 +172,14 @@ kotlin {
 }
 
 dependencies {
-    add("kspAndroid", libs.androidx.room3.compiler)
-    add("detektPlugins", libs.detekt.compose.rules)
+    add(
+        "kspAndroid",
+        libs.androidx.room3.compiler
+    )
+    add(
+        "detektPlugins",
+        libs.detekt.compose.rules
+    )
 }
 
 configurations.all {
@@ -188,7 +196,12 @@ room3 {
 }
 
 tasks.named<Detekt>("detekt") {
-    setSource(files("src/commonMain/kotlin", "src/androidMain/kotlin"))
+    setSource(
+        files(
+            "src/commonMain/kotlin",
+            "src/androidMain/kotlin"
+        )
+    )
     basePath = rootDir.absolutePath
 }
 
@@ -197,6 +210,11 @@ extensions.configure<DetektExtension> {
 }
 
 tasks.named<DetektCreateBaselineTask>("detektBaseline") {
-    setSource(files("src/commonMain/kotlin", "src/androidMain/kotlin"))
+    setSource(
+        files(
+            "src/commonMain/kotlin",
+            "src/androidMain/kotlin"
+        )
+    )
     basePath = rootDir.absolutePath
 }

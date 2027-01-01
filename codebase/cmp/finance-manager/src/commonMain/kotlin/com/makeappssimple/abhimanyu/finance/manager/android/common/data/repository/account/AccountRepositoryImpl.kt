@@ -174,6 +174,26 @@ internal class AccountRepositoryImpl(
         }
     }
 
+    override suspend fun updateLastTalliedTimestamp(
+        id: Int,
+        timestamp: Long,
+    ): Int {
+        return coroutineDispatcherProvider.executeOnIoDispatcher {
+            try {
+                accountDao.updateLastTalliedTimestamp(
+                    id = id,
+                    timestamp = timestamp,
+                )
+            } catch (
+                sqliteException: SQLiteException,
+            ) {
+                error(
+                    message = "Database Error: ${sqliteException.localizedMessage}",
+                )
+            }
+        }
+    }
+
     override suspend fun updateAccounts(
         vararg accounts: Account,
     ): Int {

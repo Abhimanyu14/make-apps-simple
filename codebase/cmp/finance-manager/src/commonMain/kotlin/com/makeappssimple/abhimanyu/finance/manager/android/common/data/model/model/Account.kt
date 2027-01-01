@@ -27,5 +27,6 @@ internal fun Account.asEntity(): AccountEntity {
         type = type,
         minimumAccountBalanceAmount = minimumAccountBalanceAmount?.asEntity(),
         name = name,
+        lastTalliedTimestamp = lastTalliedTimestamp,
     )
 }

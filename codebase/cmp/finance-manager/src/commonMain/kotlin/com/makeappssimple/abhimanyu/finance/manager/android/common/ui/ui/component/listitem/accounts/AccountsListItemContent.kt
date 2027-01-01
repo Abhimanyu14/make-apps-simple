@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Abhimanyu
+ * Copyright 2025-2027 Abhimanyu
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,13 +16,11 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.listitem.accounts
 
-import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
-import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_account_list_item_more_options_content_description
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -51,6 +49,10 @@ import com.makeappssimple.abhimanyu.cosmos.design.system.theme.CosmosAppTheme
 import com.makeappssimple.abhimanyu.finance.manager.android.common.presentation.ui.util.minimumListItemHeight
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.common.getLogoUrl
 import com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.default_tag.MyDefaultTag
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_account_list_item_more_options_content_description
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_account_tallied_at
+import org.jetbrains.compose.resources.stringResource
 
 private object AccountsListItemContentConstants {
     val loadingUIHeight = 40.dp
@@ -74,12 +76,14 @@ internal data class AccountsListItemContentData(
     val isHeading: Boolean = false,
     val isLoading: Boolean = false,
     val isLowBalance: Boolean = false,
+    val isMarkTalliedEnabled: Boolean = false,
     val isMoreOptionsIconButtonVisible: Boolean = false,
     val isSelected: Boolean = false,
     val iconResource: CosmosIconResource? = null,
     val accountId: Int? = null,
     val balance: String? = null,
     val name: String,
+    val lastTalliedTimestamp: String? = null,
 ) : AccountsListItemData
 
 @Immutable
@@ -198,34 +202,49 @@ private fun AccountsListItemContentUI(
                 )
             }
         }
-        CosmosText(
-            modifier = Modifier
-                .padding(
-                    end = 16.dp,
-                ),
-            stringResource = CosmosStringResource.Text(
-                value = data.name,
+        Column(
+            modifier = Modifier.weight(
+                weight = 1F,
             ),
-            style = CosmosAppTheme.typography.headlineLarge
-                .copy(
-                    color = if (data.isSelected) {
-                        CosmosAppTheme.colorScheme.primary
-                    } else {
-                        CosmosAppTheme.colorScheme.onBackground
-                    },
+        ) {
+            CosmosText(
+                modifier = Modifier
+                    .padding(
+                        end = 16.dp,
+                    ),
+                stringResource = CosmosStringResource.Text(
+                    value = data.name,
                 ),
-        )
+                style = CosmosAppTheme.typography.headlineLarge
+                    .copy(
+                        color = if (data.isSelected) {
+                            CosmosAppTheme.colorScheme.primary
+                        } else {
+                            CosmosAppTheme.colorScheme.onBackground
+                        },
+                    ),
+            )
+            if (data.isMarkTalliedEnabled) {
+                data.lastTalliedTimestamp?.let { timestamp ->
+                    CosmosText(
+                        stringResource = CosmosStringResource.Text(
+                            value = stringResource(
+                                resource = Res.string.finance_manager_account_tallied_at,
+                                formatArgs = arrayOf(
+                                    timestamp,
+                                ),
+                            ),
+                        ),
+                        style = CosmosAppTheme.typography.bodySmall,
+                    )
+                }
+            }
+        }
         AnimatedVisibility(
             visible = data.isDefault,
         ) {
             MyDefaultTag()
         }
-        Spacer(
-            modifier = Modifier
-                .weight(
-                    weight = 1F,
-                ),
-        )
         data.balance?.let {
             CosmosText(
                 stringResource = CosmosStringResource.Text(
@@ -247,8 +266,8 @@ private fun AccountsListItemContentUI(
             CosmosIcon(
                 iconResource = CosmosIcons.MoreVert,
                 contentDescriptionStringResource = CosmosStringResource.Id(
-            resource = Res.string.finance_manager_account_list_item_more_options_content_description,
-        ),
+                    resource = Res.string.finance_manager_account_list_item_more_options_content_description,
+                ),
                 tint = CosmosAppTheme.colorScheme.onBackground,
                 modifier = Modifier
                     .padding(

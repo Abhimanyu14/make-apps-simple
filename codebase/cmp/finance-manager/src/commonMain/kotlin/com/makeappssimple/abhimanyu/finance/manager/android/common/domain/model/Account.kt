@@ -46,6 +46,10 @@ internal data class Account(
     val minimumAccountBalanceAmount: Amount? = null,
 
     val name: String,
+
+    @EncodeDefault
+    @SerialName(value = "last_tallied_timestamp")
+    val lastTalliedTimestamp: Long? = null,
 )
 
 internal fun Account.updateBalanceAmount(

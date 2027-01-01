@@ -373,4 +373,7 @@
     <string name="finance_manager_screen_accounts_bottom_sheet_unarchive_negative_button_text">Cancel</string>
     <string name="finance_manager_screen_accounts_bottom_sheet_unarchive_positive_button_text">Unarchive</string>
     <string name="finance_manager_screen_accounts_bottom_sheet_unarchive_title">Unarchive Account</string>
+    <string name="finance_manager_account_tallied_at">Tallied at %1$s</string>
+    <string name="finance_manager_bottom_sheet_accounts_menu_mark_tallied">Mark as tallied</string>
+    <string name="finance_manager_account_tally_update_failed">Could not update the tally time. Please try again.</string>
 </resources>

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Abhimanyu
+ * Copyright 2025-2027 Abhimanyu
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,15 +16,16 @@
 
 package com.makeappssimple.abhimanyu.finance.manager.android.common.ui.ui.component.bottom_sheet.account
 
+import androidx.compose.runtime.Composable
+import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
+import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import com.makeappssimple.abhimanyu.library.finance.manager.resources.Res
 import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_accounts_menu_archive
 import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_accounts_menu_delete
 import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_accounts_menu_edit
+import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_accounts_menu_mark_tallied
 import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_accounts_menu_set_as_default_account
 import com.makeappssimple.abhimanyu.library.finance.manager.resources.finance_manager_bottom_sheet_accounts_menu_unarchive
-import androidx.compose.runtime.Composable
-import com.makeappssimple.abhimanyu.cosmos.design.system.icons.CosmosIcons
-import com.makeappssimple.abhimanyu.cosmos.design.system.resource.CosmosStringResource
 import kotlinx.collections.immutable.toImmutableList
 
 @Composable
@@ -32,11 +33,13 @@ internal fun AccountsMenuBottomSheet(
     isArchiveVisible: Boolean = false,
     isDeleteVisible: Boolean,
     isEditVisible: Boolean,
+    isMarkTalliedVisible: Boolean,
     isSetAsDefaultVisible: Boolean,
     isUnarchiveVisible: Boolean = false,
     onArchiveClick: () -> Unit = {},
     onDeleteClick: () -> Unit,
     onEditClick: () -> Unit,
+    onMarkTalliedClick: () -> Unit,
     onSetAsDefaultClick: () -> Unit,
     onUnarchiveClick: () -> Unit = {},
 ) {
@@ -46,8 +49,8 @@ internal fun AccountsMenuBottomSheet(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Edit,
                 stringResource = CosmosStringResource.Id(
-            resource = Res.string.finance_manager_bottom_sheet_accounts_menu_edit,
-        ),
+                    resource = Res.string.finance_manager_bottom_sheet_accounts_menu_edit,
+                ),
                 onClick = onEditClick,
             )
         )
@@ -57,10 +60,21 @@ internal fun AccountsMenuBottomSheet(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.CheckCircle,
                 stringResource = CosmosStringResource.Id(
-            resource = Res.string.finance_manager_bottom_sheet_accounts_menu_set_as_default_account,
-        ),
+                    resource = Res.string.finance_manager_bottom_sheet_accounts_menu_set_as_default_account,
+                ),
                 onClick = onSetAsDefaultClick,
             )
+        )
+    }
+    if (isMarkTalliedVisible) {
+        items.add(
+            AccountsMenuBottomSheetItemData(
+                iconResource = CosmosIcons.Calculate,
+                stringResource = CosmosStringResource.Id(
+                    resource = Res.string.finance_manager_bottom_sheet_accounts_menu_mark_tallied,
+                ),
+                onClick = onMarkTalliedClick,
+            ),
         )
     }
     if (isArchiveVisible) {
@@ -68,8 +82,8 @@ internal fun AccountsMenuBottomSheet(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Archive,
                 stringResource = CosmosStringResource.Id(
-            resource = Res.string.finance_manager_bottom_sheet_accounts_menu_archive,
-        ),
+                    resource = Res.string.finance_manager_bottom_sheet_accounts_menu_archive,
+                ),
                 onClick = onArchiveClick,
             )
         )
@@ -79,8 +93,8 @@ internal fun AccountsMenuBottomSheet(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Unarchive,
                 stringResource = CosmosStringResource.Id(
-            resource = Res.string.finance_manager_bottom_sheet_accounts_menu_unarchive,
-        ),
+                    resource = Res.string.finance_manager_bottom_sheet_accounts_menu_unarchive,
+                ),
                 onClick = onUnarchiveClick,
             )
         )
@@ -90,8 +104,8 @@ internal fun AccountsMenuBottomSheet(
             AccountsMenuBottomSheetItemData(
                 iconResource = CosmosIcons.Delete,
                 stringResource = CosmosStringResource.Id(
-            resource = Res.string.finance_manager_bottom_sheet_accounts_menu_delete,
-        ),
+                    resource = Res.string.finance_manager_bottom_sheet_accounts_menu_delete,
+                ),
                 onClick = onDeleteClick,
             )
         )
